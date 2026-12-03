@@ -1,0 +1,366 @@
+{
+  "at": "2026-12-03T13:42:01.884Z",
+  "lineGraph": "gr_8d692c9a4dd18d9b",
+  "justifyGraph": "gr_9261ec0d2d37014e",
+  "cases": {
+    "line: graph id that does not exist": {
+      "ms": 1361,
+      "rows": 10,
+      "allowable": 0,
+      "graphFailed": 10,
+      "unheldWithoutAnswer": [],
+      "servError": "The graph run failed (SERV graph 404).",
+      "outcomes": [
+        "L-1101:error (SERV graph 404)",
+        "L-1102:error (SERV graph 404)",
+        "L-1103:error (SERV graph 404)",
+        "L-1104:error (SERV graph 404)",
+        "L-1105:error (SERV graph 404)",
+        "L-1106:error (SERV graph 404)",
+        "L-1107:error (SERV graph 404)",
+        "L-1108:error (SERV graph 404)",
+        "L-1109:error (SERV graph 404)",
+        "L-1110:error (SERV graph 404)"
+      ],
+      "perRow": [
+        {
+          "id": "L-1101",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1102",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1103",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1104",
+          "allowability": null,
+          "held": [
+            "OVER_CATEGORY_BUDGET",
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1105",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1106",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1107",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1108",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1109",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        },
+        {
+          "id": "L-1110",
+          "allowability": null,
+          "held": [
+            "EQUIPMENT_THRESHOLD",
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 404)."
+        }
+      ]
+    },
+    "line: wrong graph (justification graph gets a line input)": {
+      "ms": 19487,
+      "rows": 10,
+      "allowable": 0,
+      "graphFailed": 10,
+      "unheldWithoutAnswer": [],
+      "servError": "The graph run failed (SERV graph 502).",
+      "outcomes": [
+        "L-1101:error (SERV graph 502)",
+        "L-1101:error (SERV graph 502)",
+        "L-1102:error (SERV graph 502)",
+        "L-1102:error (SERV graph 502)",
+        "L-1103:error (SERV graph 502)",
+        "L-1103:error (SERV graph 502)",
+        "L-1104:error (SERV graph 502)",
+        "L-1104:error (SERV graph 502)",
+        "L-1105:error (SERV graph 502)",
+        "L-1105:error (SERV graph 502)",
+        "L-1106:error (SERV graph 502)",
+        "L-1106:error (SERV graph 502)",
+        "L-1107:error (SERV graph 502)",
+        "L-1107:error (SERV graph 502)",
+        "L-1108:error (SERV graph 502)",
+        "L-1108:error (SERV graph 502)",
+        "L-1109:error (SERV graph 502)",
+        "L-1109:error (SERV graph 502)",
+        "L-1110:error (SERV graph 502)",
+        "L-1110:error (SERV graph 502)"
+      ],
+      "perRow": [
+        {
+          "id": "L-1101",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1102",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1103",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1104",
+          "allowability": null,
+          "held": [
+            "OVER_CATEGORY_BUDGET",
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1105",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1106",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1107",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1108",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1109",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        },
+        {
+          "id": "L-1110",
+          "allowability": null,
+          "held": [
+            "EQUIPMENT_THRESHOLD",
+            "GRAPH_FAILED"
+          ],
+          "error": "The graph run failed (SERV graph 502)."
+        }
+      ]
+    },
+    "line: review time budget runs out (22 s for 10 lines)": {
+      "ms": 12975,
+      "rows": 10,
+      "allowable": 1,
+      "graphFailed": 4,
+      "unheldWithoutAnswer": [],
+      "servError": null,
+      "outcomes": [
+        "L-1101:ok",
+        "L-1102:ok",
+        "L-1103:ok",
+        "L-1104:ok",
+        "L-1105:ok",
+        "L-1106:ok"
+      ],
+      "perRow": [
+        {
+          "id": "L-1101",
+          "allowability": "needs_review",
+          "held": [
+            "NEEDS_REVIEW"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1102",
+          "allowability": "needs_review",
+          "held": [
+            "NEEDS_REVIEW"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1103",
+          "allowability": "needs_review",
+          "held": [
+            "NEEDS_REVIEW"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1104",
+          "allowability": "needs_review",
+          "held": [
+            "OVER_CATEGORY_BUDGET",
+            "DOCUMENT_MISMATCH",
+            "NEEDS_REVIEW"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1105",
+          "allowability": "allowable",
+          "held": [
+            "PARTIAL_UNALLOWABLE"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1106",
+          "allowability": "needs_review",
+          "held": [
+            "NEEDS_REVIEW"
+          ],
+          "error": null
+        },
+        {
+          "id": "L-1107",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "Drawwell's time budget for this review ran out before this line finished."
+        },
+        {
+          "id": "L-1108",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "Drawwell's time budget for this review ran out before this line finished."
+        },
+        {
+          "id": "L-1109",
+          "allowability": null,
+          "held": [
+            "GRAPH_FAILED"
+          ],
+          "error": "Drawwell's time budget for this review ran out before this line finished."
+        },
+        {
+          "id": "L-1110",
+          "allowability": null,
+          "held": [
+            "EQUIPMENT_THRESHOLD",
+            "GRAPH_FAILED"
+          ],
+          "error": "Drawwell's time budget for this review ran out before this line finished."
+        }
+      ]
+    },
+    "transport: 3 s timeout on one graph call": {
+      "ms": 3004,
+      "error": "The operation was aborted due to timeout",
+      "status": null,
+      "afterMs": 3004
+    },
+    "justify: graph id that does not exist": {
+      "ms": 198,
+      "source": "template",
+      "graphSource": null,
+      "servError": "The justification graph failed (SERV graph 404).",
+      "text": "Upward Bound P047A26DEMO: Personnel $6,461.54; Fringe Benefits $1,938.46; Supplies $4,188; Contractual $1,850; Training Stipends $1,240. Planned disbursements for expenses 10/25/26-11/13/26.",
+      "outcomes": [
+        "error (SERV graph 404)"
+      ],
+      "failedChecks": []
+    },
+    "justify: wrong graph (line-review graph gets a justification input)": {
+      "ms": 6569,
+      "source": "template",
+      "graphSource": null,
+      "servError": "The justification graph failed (SERV graph 502).",
+      "text": "Upward Bound P047A26DEMO: Personnel $6,461.54; Fringe Benefits $1,938.46; Supplies $4,188; Contractual $1,850; Training Stipends $1,240. Planned disbursements for expenses 10/25/26-11/13/26.",
+      "outcomes": [
+        "error (SERV graph 502)",
+        "error (SERV graph 502)"
+      ],
+      "failedChecks": []
+    },
+    "justify: the real graph": {
+      "ms": 3315,
+      "source": "graph",
+      "graphSource": "draft",
+      "servError": null,
+      "text": "Upward Bound: Personnel $6,461.54; Fringe Benefits $1,938.46; Supplies $4,188; Contractual $1,850; Training Stipends $1,240. Planned, immediate disbursements for program activities, 10/25/26-11/13/26.",
+      "outcomes": [
+        "ok"
+      ],
+      "failedChecks": []
+    }
+  }
+}

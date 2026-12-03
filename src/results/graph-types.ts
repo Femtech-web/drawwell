@@ -25,6 +25,7 @@ export interface SingleGraphRun {
 export interface FailureCase {
   ms: number; rows?: number; allowable?: number; graphFailed?: number; servError?: string | null; outcomes?: string[]; error?: string; source?: string;
   graphSource?: string | null; failedChecks?: string[];
+  perRow?: { id: string; allowability: Allow | null; held: string[]; error: string | null }[];
 }
 export interface FailureRun { file: string; at: string; cases: Record<string, FailureCase> }
 interface PhaseTokens { calls: number; prompt: number; completion: number }

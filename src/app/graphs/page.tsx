@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Stamp } from "@/components/parts";
 import { E2E_RUNS, GRAPH_COMPARED_RUNS, GRAPH_FAILURE_RUNS, GRAPH_SINGLE_RUNS } from "@/results/graphs.generated";
 import { GRAPH_VERSIONS, graphName, type StepKind } from "@/results/graph-steps";
-import type { ComparedRun } from "@/results/graph-types";
+import type { ComparedRun, FailureCase } from "@/results/graph-types";
 
 export const metadata: Metadata = { title: "Graph Sharding · Drawwell" };
 
@@ -11,6 +11,12 @@ type Run = ComparedRun;
 const KIND_TONE: Record<StepKind, "ok" | "review" | "info"> = { script: "info", agent: "ok", decision: "review" };
 const frac = (a: number, b: number) => (b ? `${a}/${b}` : "—");
 const secs = (ms: number | null | undefined) => (ms == null ? "—" : ms < 1000 ? `${ms} ms` : `${(ms / 1000).toFixed(1)} s`);
+/** Lines whose graph run failed but that came out with a verdict or without the GRAPH_FAILED hold. Must be 0. */
+function failedPassed(c: FailureCase) {
+  if (!c.perRow) return "—";
+  const failed = c.perRow.filter((r) => r.error);
+  return frac(failed.filter((r) => r.allowability || !r.held.includes("GRAPH_FAILED")).length, failed.length);
+}
 
 function configName(r: { config: string; model: string }) {
   if (r.config === "graph") return graphName(r.model);
@@ -247,7 +253,7 @@ export default function GraphsPage() {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-rule-strong text-left bg-paper-deep/50">
-                  {["Case", "What SERV returned", "What Drawwell did", "Lines allowable"].map((h) => (
+                  {["Case", "What SERV returned", "What Drawwell did", "Failed lines passed"].map((h) => (
                     <th key={h} className="px-4 py-2 eyebrow font-normal">{h}</th>
                   ))}
                 </tr>
@@ -264,7 +270,7 @@ export default function GraphsPage() {
                           ? `Justification from ${c.source === "graph" ? `the graph (${c.graphSource})` : "Drawwell's template"}${c.failedChecks?.length ? `, failing ${c.failedChecks.join(", ")}` : ", passes every check"}`
                           : "Call aborted; counted as a failed attempt"}
                     </td>
-                    <td className="px-4 py-2 font-mono tabular">{c.allowable ?? "—"}</td>
+                    <td className="px-4 py-2 font-mono tabular">{failedPassed(c)}</td>
                   </tr>
                 ))}
               </tbody>

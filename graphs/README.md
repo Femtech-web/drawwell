@@ -51,6 +51,7 @@ The console API takes a browser session, not an API key, so graphs are created b
 |---|---|---|
 | Line review v1 | `gr_82f072a298a234f3` | Retired: answered needs_review on all 49 benchmark lines |
 | Line review v2 | `gr_8d692c9a4dd18d9b` | In use: 8 steps as written, one routing decision |
+| Line review v2, generated again | `gr_086d64fcac5…` | Not used: the same prompt generated again with `gpt-5.4-mini` as the default model came back as 13 steps with the verdict in decision steps, as in v1. Generation is not deterministic, so check the steps after every Generate |
 | Justification | `gr_9261ec0d2d37014e` | In use: 7 steps as written; draft, revision and template paths all ran live |
 
 ## Measuring
