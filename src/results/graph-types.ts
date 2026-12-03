@@ -36,3 +36,12 @@ export interface E2ERun {
     failedLines: number; reviewError: string | null; justification: { source: string; graphSource: string | null; passes: boolean; error: string | null };
   }[];
 }
+export interface TraceLine {
+  request: string; id: string; acceptable: Allow[]; partialCents: number | null; route: string | null; reviewer: string | null; reviewed: Allow | null;
+  final: Allow | null; held: string[]; reason: string | null; missing: string | null; partial: { cents: number; appKept: boolean } | null;
+}
+export interface TraceRun { file: string; at: string; graphId: string; set: string; which: string; lines: TraceLine[] }
+export interface ControlRun {
+  file: string; at: string; graphId: string;
+  results: { case: string; expect: string; run: number; reviewed: Allow | null; final: Allow | null; held: string[]; reason: string | null }[];
+}

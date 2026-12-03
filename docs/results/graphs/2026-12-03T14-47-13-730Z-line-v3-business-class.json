@@ -1,0 +1,86 @@
+{
+  "graphId": "gr_52544dba11d50336",
+  "kind": "line",
+  "input": "graphs/samples/line-review.business-class.json",
+  "at": "2026-12-03T14:47:05.555Z",
+  "status": "completed",
+  "responseId": "resp_619ca441-15d4-48a0-9483-2e3a91dfc7c5",
+  "requestId": "619ca441-15d4-48a0-9483-2e3a91dfc7c5",
+  "latencyMs": 8166,
+  "usage": {
+    "promptTokens": 13841,
+    "completionTokens": 1304,
+    "totalTokens": 15145
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1108",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Travel",
+      "allowability": "needs_review",
+      "reason": "Business-class airfare is restricted to coach fare unless a medical need or other listed exception is documented. The receipt shows business class and no exception for the excess over coach fare.",
+      "citations": [
+        {
+          "section": "200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "kept": true
+        },
+        {
+          "section": "200.403",
+          "quote": "costs must meet the following criteria to be allowable under Federal awards:",
+          "kept": true
+        }
+      ],
+      "term_refs": [
+        {
+          "term_id": "T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "kept": true
+        }
+      ],
+      "partial_quote": "Fare                                                 612.00",
+      "partial_cents": 61200,
+      "partial_reason": "Business-class airfare exceeds the lowest available coach fare and is unallowable unless a listed exception or medical need is documented.",
+      "partial_kept": true,
+      "missing_information": "Whether the traveler had documented medical need or another listed exception supporting business-class airfare.",
+      "would_change": "Documentation showing a qualifying exception or a medical need for business-class airfare would change the conclusion."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "matches",
+      "document_total_cents": 68420,
+      "document_total_quote": "                                                  Total charged                                        $684.20",
+      "document_difference_cents": null,
+      "kept_lines": [
+        {
+          "quote": "Fare                                                 612.00",
+          "amount_cents": 61200,
+          "item": "Fare"
+        },
+        {
+          "quote": "Taxes and fees                                        72.20",
+          "amount_cents": 7220,
+          "item": "Taxes and fees"
+        },
+        {
+          "quote": "Lowest available economy fare at booking: $238.00 (shown for reference)",
+          "amount_cents": 23800,
+          "item": "Economy fare reference"
+        }
+      ],
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": true,
+      "citations_kept": 2,
+      "citations_dropped": 0
+    },
+    "authority": "NONE"
+  }
+}

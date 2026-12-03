@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Stamp } from "@/components/parts";
-import { E2E_RUNS, GRAPH_COMPARED_RUNS, GRAPH_FAILURE_RUNS, GRAPH_SINGLE_RUNS } from "@/results/graphs.generated";
+import { CONTROL_RUNS, E2E_RUNS, GRAPH_COMPARED_RUNS, GRAPH_FAILURE_RUNS, GRAPH_SINGLE_RUNS, TRACE_RUNS } from "@/results/graphs.generated";
 import { GRAPH_VERSIONS, graphRunName, type StepKind } from "@/results/graph-steps";
 import type { ComparedRun, FailureCase } from "@/results/graph-types";
 
@@ -16,6 +16,20 @@ function failedPassed(c: FailureCase) {
   if (!c.perRow) return "—";
   const failed = c.perRow.filter((r) => r.error);
   return frac(failed.filter((r) => r.allowability || !r.held.includes("GRAPH_FAILED")).length, failed.length);
+}
+
+/** When Drawwell started holding re-checks whose added document doesn't name the line (EVIDENCE_NOT_LINKED). */
+const GUARD_AT = Date.parse("2026-12-03T14:31:00Z");
+/** Cents per million tokens from SERV's /v1/models on 2026-12-03. */
+const PRICE = { luna: { in: 13, out: 65 }, mini: { in: 100, out: 600 } };
+function costBounds(run: (typeof E2E_RUNS)[number]) {
+  let inT = 0, outT = 0;
+  for (const r of run.results) {
+    inT += r.reviewTokens.prompt + r.justifyTokens.prompt;
+    outT += r.reviewTokens.completion + r.justifyTokens.completion;
+  }
+  const usd = (p: { in: number; out: number }) => `$${((inT * p.in + outT * p.out) / 1e8).toFixed(3)}`;
+  return { luna: usd(PRICE.luna), mini: usd(PRICE.mini) };
 }
 
 function configName(r: { config: string; model: string; ranAt: string }) {
@@ -111,7 +125,7 @@ function VerdictSources() {
   return (
     <div className="grid md:grid-cols-2 gap-4 mt-4">
       {[...byGraph.entries()].map(([name, counts]) => (
-        <div key={name} className="card p-4 text-sm">
+        <div key={name} className="card p-4 text-sm min-w-0">
           <div className="font-semibold">{name}</div>
           <ul className="mt-2 space-y-1 font-mono text-[0.75rem]">
             {[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => (
@@ -120,6 +134,78 @@ function VerdictSources() {
           </ul>
         </div>
       ))}
+    </div>
+  );
+}
+
+/** Lines whose only acceptable answer is allowable but that came out held, with what the review step said was missing. */
+function HeldLines() {
+  const runs = TRACE_RUNS.filter((r) => r.which === "clean");
+  if (!runs.length) return null;
+  return (
+    <div className="grid lg:grid-cols-2 gap-4 mt-4">
+      {runs.map((run) => {
+        const clean = run.lines.filter((l) => l.acceptable.length === 1 && l.acceptable[0] === "allowable");
+        const held = clean.filter((l) => l.final !== "allowable");
+        return (
+          <div key={run.file} className="card p-4 text-sm min-w-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="font-semibold">{graphRunName(run.graphId, run.at)}</div>
+              <div className="font-mono text-xs text-ink-faint">{held.length} of {clean.length} held</div>
+            </div>
+            <table className="w-full mt-2">
+              <tbody>
+                {held.map((l) => (
+                  <tr key={l.id} className="border-t border-rule/60 align-top">
+                    <td className="py-1.5 pr-2 font-mono text-xs whitespace-nowrap">{l.id}</td>
+                    <td className="py-1.5 pr-2 font-mono text-[0.7rem] text-ink-faint sm:whitespace-nowrap">{l.route?.replace("_", " ")}{l.reviewed !== l.final ? ` · ${l.reviewed} → ${l.final}` : ""}</td>
+                    <td className="py-1.5 text-ink-soft">{l.reviewed === "allowable" ? "Review cleared it; the route check held it." : l.missing ?? l.reason}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const SHORT: Record<string, string> = { allowable: "allowable", needs_review: "review", likely_unallowable: "unallowable" };
+
+/** The business-class re-check with the demo memo and memos that should not be enough, per graph. */
+function MemoControls() {
+  if (!CONTROL_RUNS.length) return null;
+  const cases = [...new Set(CONTROL_RUNS.flatMap((r) => r.results.map((x) => x.case)))];
+  return (
+    <div className="card mt-4 overflow-x-auto">
+      <table className="w-full text-sm">
+        <thead>
+          <tr className="border-b border-rule-strong text-left bg-paper-deep/50">
+            <th className="px-4 py-2 eyebrow font-normal">Added memo</th>
+            <th className="px-4 py-2 eyebrow font-normal">Should be</th>
+            {CONTROL_RUNS.map((r) => <th key={r.file} className="px-4 py-2 eyebrow font-normal">{graphRunName(r.graphId, r.at)} · {r.at.slice(11, 16)}{Date.parse(r.at) < GUARD_AT ? " · before the code check" : ""}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {cases.map((c) => (
+            <tr key={c} className="border-b border-rule/60 align-top">
+              <td className="px-4 py-2">{c}</td>
+              <td className="px-4 py-2 text-ink-soft">{CONTROL_RUNS[0].results.find((x) => x.case === c)?.expect}</td>
+              {CONTROL_RUNS.map((r) => (
+                <td key={r.file} className="px-4 py-2 font-mono text-xs">
+                  {r.results.filter((x) => x.case === c).map((x) => (
+                    <div key={x.run}>
+                      {x.reviewed !== x.final ? `${SHORT[x.reviewed ?? ""] ?? "—"} → ` : ""}{SHORT[x.final ?? ""] ?? "—"}
+                      {x.held.includes("EVIDENCE_NOT_LINKED") ? " · held: not this cost" : x.held.includes("INSTRUCTION_IN_DATA") ? " · held: instructions" : ""}
+                    </div>
+                  ))}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }
@@ -162,7 +248,7 @@ export default function GraphsPage() {
         <p className="text-sm text-ink-soft mt-1">Step lists copied from the console. Times are from one console run on a sample.</p>
         <div className="grid lg:grid-cols-2 gap-4 mt-4">
           {GRAPH_VERSIONS.map((g) => (
-            <div key={g.id} className="card p-4">
+            <div key={g.id} className="card p-4 min-w-0">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div className="font-display text-lg font-semibold">{g.name}</div>
                 <div className="font-mono text-[0.7rem] text-ink-faint">{g.id}</div>
@@ -179,7 +265,7 @@ export default function GraphsPage() {
                   {g.steps.map((s) => (
                     <tr key={s.name} className="border-t border-rule/60 align-top">
                       <td className="py-1.5 pr-2 whitespace-nowrap"><Stamp tone={KIND_TONE[s.kind]}>{s.kind}</Stamp></td>
-                      <td className="py-1.5 pr-2 font-mono text-xs whitespace-nowrap">{s.name}{s.branch && <span className="text-ink-faint"> ({s.branch})</span>}</td>
+                      <td className="py-1.5 pr-2 font-mono text-xs break-all sm:break-normal sm:whitespace-nowrap">{s.name}{s.branch && <span className="text-ink-faint"> ({s.branch})</span>}</td>
                       <td className="py-1.5 pr-2 text-ink-soft">{s.does}{s.addedBySERV && <span className="text-amber"> · added by SERV</span>}</td>
                       <td className="py-1.5 font-mono text-xs text-ink-faint whitespace-nowrap text-right">{secs(s.ms)}</td>
                     </tr>
@@ -209,6 +295,29 @@ export default function GraphsPage() {
           verdict after re-checking. When the first and last columns differ, verification changed the answer.
         </p>
         <VerdictSources />
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-2xl font-semibold">Why legitimate expenses were held</h2>
+        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
+          Every clean line of both benchmarks run once more with the review&apos;s reasoning recorded (<code>pnpm graph:trace all clean</code>). Each
+          card lists the lines labeled allowable that came out held, with what the review said it still needed. In v2 the review step saw only a
+          receipt&apos;s priced lines; several of the facts it asked for were on the document&apos;s other lines. v3 passes the whole document with
+          instruction-like lines withheld. The lines it still holds ask for a written pay or fringe policy, or for reasons the model would not infer
+          from the record; the approval wording was not loosened to clear them.
+        </p>
+        <HeldLines />
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-2xl font-semibold">Is the re-check persuaded, or does the exception apply?</h2>
+        <p className="text-sm text-ink-soft mt-1 max-w-3xl">
+          The business-class line (L-1108) re-checked with the demo&apos;s medical-need memo and with memos that should not be enough
+          (<code>pnpm graph:controls</code>). All memos are synthetic. The first runs found that a medical-need memo for a different trip could be
+          cleared, so code now holds a re-check whose added document names none of the line&apos;s dates, reference numbers, document number or amount.
+          An arrow shows the review&apos;s answer, then Drawwell&apos;s.
+        </p>
+        <MemoControls />
       </section>
 
       {E2E_RUNS.length > 0 && (
@@ -243,6 +352,26 @@ export default function GraphsPage() {
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-ink-soft mt-3 max-w-3xl">
+            Tokens are not cost. The API reports each run&apos;s total tokens but not which step used them, and the graphs&apos; steps run on different
+            models. Priced at SERV&apos;s listed rates, every graph token as gpt-6-luna and every graph token as gpt-5.4-mini, all five requests come to:
+          </p>
+          <ul className="text-sm text-ink-soft mt-2 space-y-1">
+            {E2E_RUNS.map((run) => {
+              const b = costBounds(run);
+              const name = run.engine === "graph" ? `Graphs (${graphRunName(typeof run.model === "string" ? run.model : run.model.lineGraph, run.at)})` : "Single call (shipped, gpt-5.4-mini)";
+              return (
+                <li key={run.file}>
+                  <span className="text-ink">{name}</span>:{" "}
+                  {run.engine === "single" ? (
+                    <><span className="font-mono tabular">{b.mini}</span>, plus passes its SERV features add that the API does not report</>
+                  ) : (
+                    <><span className="font-mono tabular">{b.luna}</span> to <span className="font-mono tabular">{b.mini}</span></>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 
@@ -318,12 +447,13 @@ export default function GraphsPage() {
       )}
 
       <section className="mt-12 grid md:grid-cols-2 gap-8 text-sm text-ink-soft">
-        <div>
+        <div className="min-w-0">
           <h2 className="font-display text-2xl font-semibold text-ink">Read this with care</h2>
           <ul className="mt-3 space-y-2 list-disc pl-5">
             <li>49 labeled lines across five synthetic requests. It shows behavior on known traps, not performance on real ledgers.</li>
             <li>Per-step traces are visible only in the SERV console; the API returns the final answer and token counts. Drawwell records the run id of every line so each one can be found there.</li>
-            <li>The API does not report cost. Per-run costs here are the console&apos;s figures; token counts come from the API.</li>
+            <li>The API does not report cost. Per-run costs on the step cards are the console&apos;s figures; the ranges under Complete requests are the API&apos;s token counts priced at SERV&apos;s listed rates.</li>
+            <li>Line review v3 was written after diagnosing v2 on both benchmark sets, so neither set is a clean holdout for v3. Its one change is structural (the review reads the whole document); no approval wording or label-specific rule changed.</li>
             <li>A graph that reads a prompt is regenerated by SERV, which can restructure it. The step lists above are what SERV actually built, not what the prompt asked for. The same v2 prompt gave 8 steps once and 13 the next time.</li>
             <li>Line review v2 was changed in the console after its first runs: both review steps moved to gpt-5.4-mini under the same graph id. Runs are labeled by when they ran.</li>
             <li>The shipped single call lost one frozen request (9 lines) to a network error; those lines count as unanswered.</li>
@@ -331,11 +461,13 @@ export default function GraphsPage() {
             <li>Nothing here is approved by the Department of Education. Every output is review-ready for a grant administrator.</li>
           </ul>
         </div>
-        <div>
+        <div className="min-w-0">
           <h2 className="font-display text-2xl font-semibold text-ink">Reproduce it</h2>
           <pre className="mt-3 font-mono text-xs bg-card border border-rule rounded p-3 overflow-x-auto">{`pnpm bench graph x all frozen
 pnpm bench graph x all unseen
 pnpm bench drawwell gpt-5.4-mini all frozen
+pnpm graph:trace all clean
+pnpm graph:controls 2
 pnpm graph:e2e graph all
 pnpm graph:failures
 pnpm graph:run justify graphs/samples/justification.stress-tight-limit.json`}</pre>
