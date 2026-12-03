@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Stamp } from "@/components/parts";
 import { ALL_RUN_FILES, BENCHMARK_RUNS } from "@/results/data.generated";
 
@@ -17,7 +18,8 @@ type RowResult = { id: string; expected: string; got: string | null; acceptable:
 const frac = (a: number, b: number) => (b ? `${a}/${b}` : "—");
 
 export default function EvaluationPage() {
-  const runs: Run[] = [...BENCHMARK_RUNS].sort((a, b) => ORDER.indexOf(a.config) - ORDER.indexOf(b.config));
+  const runs: Run[] = BENCHMARK_RUNS.filter((r) => ORDER.includes(r.config) && !(r.labels ?? "").includes("unseen"))
+    .sort((a, b) => ORDER.indexOf(a.config) - ORDER.indexOf(b.config));
   const metrics: { label: string; hint: string; get: (r: Run) => string }[] = [
     { label: "Defensible answer", hint: "Allowability within the labeled acceptable set", get: (r) => frac(r.summary.acceptable, r.summary.rows) },
     { label: "Best answer", hint: "Matches the labeled best answer", get: (r) => frac(r.summary.exact, r.summary.rows) },
@@ -53,7 +55,8 @@ export default function EvaluationPage() {
         Four synthetic drawdown requests, 37 labeled expense rows: duplicates, budget overruns, out-of-period costs, receipts that disagree with the
         ledger, alcohol inside catering and hotel bills, costs that depend on award terms, an invented citation and planted instructions. Labels were
         written from the 2 CFR 200 snapshot and the award terms before any SERV run. The Charter Schools Program request was held out of prompt
-        development. Every run is listed, failures included.
+        development. Every run is listed, failures included. The SERV graph version of the pipeline is compared on its own page:{" "}
+        <Link href="/graphs" className="underline decoration-rule-strong underline-offset-2 hover:text-ink">Graph Sharding</Link>.
       </p>
 
       {runs.length === 0 ? (

@@ -38,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link className="px-2.5 py-1.5 rounded whitespace-nowrap hover:bg-paper-deep hover:text-ink" href="/reviewer">For state reviewers</Link>
               <Link className="px-2.5 py-1.5 rounded whitespace-nowrap hover:bg-paper-deep hover:text-ink" href="/how-it-works">How it works</Link>
               <Link className="px-2.5 py-1.5 rounded whitespace-nowrap hover:bg-paper-deep hover:text-ink" href="/evaluation">Evaluation</Link>
+              <Link className="px-2.5 py-1.5 rounded whitespace-nowrap hover:bg-paper-deep hover:text-ink" href="/graphs">Graphs</Link>
               <Link className="px-2.5 py-1.5 rounded whitespace-nowrap hover:bg-paper-deep hover:text-ink" href="/sources">Sources</Link>
             </nav>
           </div>

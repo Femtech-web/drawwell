@@ -1,0 +1,59 @@
+// What SERV generated for each graph, copied from the console (step names, kinds, and times from one console run).
+export type StepKind = "script" | "agent" | "decision";
+export interface GraphStep { name: string; kind: StepKind; ms: number | null; does: string; addedBySERV?: boolean; branch?: string }
+export interface GraphVersion {
+  id: string;
+  name: string;
+  role: "line-review" | "justify";
+  prompt: string;
+  steps: GraphStep[];
+  consoleRun: { sample: string; steps: number; seconds: number; usd: number } | null;
+  verdict: string;
+}
+
+export const GRAPH_VERSIONS: GraphVersion[] = [
+  {
+    id: "gr_82f072a298a234f3",
+    name: "Line review v1",
+    role: "line-review",
+    prompt: "graphs/v1/line-review.prompt.txt",
+    consoleRun: { sample: "business-class airfare (L-1108)", steps: 14, seconds: 12.0, usd: 0.003 },
+    verdict: "Retired. SERV moved the allowability verdict into a decision step, and the graph answered needs_review on every line.",
+    steps: [
+      { name: "inventory", kind: "script", ms: 9, does: "Document presence, instruction-like lines, keyword flags, equipment threshold, must-read-rules flag" },
+      { name: "read_document", kind: "agent", ms: 2600, does: "Copy the printed total and priced lines from the receipt" },
+      { name: "check_document", kind: "script", ms: 29, does: "Keep only quotes found in the document; matches, mismatch or unverified" },
+      { name: "route", kind: "decision", ms: 202, does: "routine or read_rules" },
+      { name: "quick_review", kind: "agent", ms: null, does: "Ordinary costs (routine branch)", branch: "routine" },
+      { name: "rule_review", kind: "agent", ms: 4200, does: "Gathers evidence only: \"without selecting consequential judgments\"", branch: "read_rules" },
+      { name: "review_context", kind: "script", ms: 27, does: "Pick the branch that ran", addedBySERV: true },
+      { name: "extract_useful_life", kind: "agent", ms: 1100, does: "Useful-life numbers per item", addedBySERV: true },
+      { name: "compare_useful_life", kind: "script", ms: 7, does: "Over one year?", addedBySERV: true },
+      { name: "compute_review_comparisons", kind: "script", ms: 8, does: "Item cost against the equipment threshold", addedBySERV: true },
+      { name: "select_partial", kind: "decision", ms: 215, does: "Which receipt line is unallowable", addedBySERV: true },
+      { name: "judge_review", kind: "decision", ms: 189, does: "Category fit and allowability", addedBySERV: true },
+      { name: "write_review", kind: "agent", ms: 2100, does: "Write the answer and citations \"without reconsidering those judgments\"", addedBySERV: true },
+      { name: "verify", kind: "script", ms: 23, does: "Citation, term and partial checks; downgrades" },
+      { name: "assemble", kind: "script", ms: 34, does: "Final answer, authority NONE" },
+    ],
+  },
+  {
+    id: "gr_9261ec0d2d37014e",
+    name: "Justification",
+    role: "justify",
+    prompt: "graphs/justification.prompt.txt",
+    consoleRun: { sample: "Upward Bound request", steps: 5, seconds: 8.7, usd: 0.001 },
+    verdict: "In use. Generated as written; draft, revision and template paths all ran live.",
+    steps: [
+      { name: "prepare", kind: "script", ms: 9, does: "Total and the exact \"Category $amount\" phrases" },
+      { name: "draft", kind: "agent", ms: 8200, does: "Write up to 255 characters" },
+      { name: "check_draft", kind: "script", ms: 16, does: "Length, program, every category and amount, no extra categories, dates, no personal data" },
+      { name: "route", kind: "decision", ms: 215, does: "accept or revise" },
+      { name: "revise", kind: "agent", ms: null, does: "Fix exactly the failed checks", branch: "revise" },
+      { name: "check_revision", kind: "script", ms: null, does: "The same six checks", branch: "revise" },
+      { name: "finalize", kind: "script", ms: 23, does: "Draft, else revision, else template; review-ready, not approved" },
+    ],
+  },
+];
+
+export const graphName = (id: string) => GRAPH_VERSIONS.find((g) => g.id === id)?.name ?? id;
