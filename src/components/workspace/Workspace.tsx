@@ -11,6 +11,8 @@ import { SAMPLE_SOURCES } from "@/samples/data.generated";
 import { Money, SectionHeader, Stamp } from "../parts";
 import { ExpenseTable } from "./ExpenseTable";
 import { FindingsPanel, type Resolution } from "./FindingsPanel";
+import type { RecheckEntry } from "./WhyPanel";
+import type { AddedEvidence } from "@/engine/graph-review";
 import { JustificationPanel } from "./JustificationPanel";
 import { ReportView } from "./ReportView";
 import { UploadPanel, type UploadResult } from "./UploadPanel";
@@ -31,6 +33,8 @@ interface Status {
   servConfigured: boolean;
   model: string;
   features: { multipath: boolean; promptGuard: boolean; shadowAgent: boolean };
+  engine?: "graph" | "single";
+  graphs?: { lineReview: string; justify: string | null } | null;
 }
 
 function loadSample(id: string): Loaded {
@@ -54,6 +58,8 @@ export function Workspace() {
   const [justification, setJustification] = useState<JustifyResult | null>(null);
   const [justText, setJustText] = useState("");
   const [showReport, setShowReport] = useState(false);
+  const [rechecks, setRechecks] = useState<Record<string, RecheckEntry[]>>({});
+  const [recheckingRow, setRecheckingRow] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/status").then((r) => r.json()).then(setStatus).catch(() => setStatus(null));
@@ -119,6 +125,7 @@ export function Workspace() {
     setReviewError(null);
     setReview(null);
     setResolutions({});
+    setRechecks({});
     setJustification(null);
     setJustText("");
     try {
@@ -139,6 +146,30 @@ export function Workspace() {
       setReviewError(e instanceof Error ? e.message : String(e));
     } finally {
       setReviewing(false);
+    }
+  }
+
+  async function recheck(rowId: string, evidence: AddedEvidence) {
+    if (!data) return;
+    setRecheckingRow(rowId);
+    const entry: RecheckEntry = { at: new Date().toISOString(), evidence, result: null, error: null };
+    try {
+      const res = await fetch("/api/recheck", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          award: data.award, budgetCsv: data.budgetCsv, ledgerCsv: data.ledgerCsv, terms: data.terms,
+          documents: data.documents, selectedRowIds: [...selected], rowId, evidence,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? `Re-check failed (${res.status})`);
+      entry.result = json as ReviewResult;
+    } catch (e) {
+      entry.error = e instanceof Error ? e.message : String(e);
+    } finally {
+      setRechecks((prev) => ({ ...prev, [rowId]: [...(prev[rowId] ?? []), entry] }));
+      setRecheckingRow(null);
     }
   }
 
@@ -244,8 +275,14 @@ export function Workspace() {
                   {reviewing ? `Reviewing… ${elapsed}s` : review ? "Run the review again" : "Run the review"}
                 </button>
                 <span className="text-sm text-ink-faint">
-                  Code checks run first, then one live SERV Reasoning call
-                  {status ? ` (${status.model}${status.features.multipath ? ", Multipath" : ""}${status.features.shadowAgent ? ", Shadow Agent" : ""}${status.features.promptGuard ? ", Prompt Guard" : ""})` : ""}.
+                  {status?.engine === "graph" && status.graphs ? (
+                    <>Code checks run first, then each line runs through Drawwell&apos;s line-review graph on SERV (<span className="font-mono">{status.graphs.lineReview}</span>), and code checks every answer.</>
+                  ) : (
+                    <>
+                      Code checks run first, then one live SERV Reasoning call
+                      {status ? ` (${status.model}${status.features.multipath ? ", Multipath" : ""}${status.features.shadowAgent ? ", Shadow Agent" : ""}${status.features.promptGuard ? ", Prompt Guard" : ""})` : ""}.
+                    </>
+                  )}
                 </span>
               </div>
               {reviewing && <ReviewProgress elapsed={elapsed} />}
@@ -254,7 +291,10 @@ export function Workspace() {
 
             {review && (
               <section id="findings" className="scroll-mt-20">
-                <FindingsPanel review={review} data={data} resolutions={resolutions} excluded={excluded} onResolve={resolve} />
+                <FindingsPanel
+                  review={review} data={data} resolutions={resolutions} excluded={excluded} onResolve={resolve}
+                  recheck={review.engine === "graph" ? { rechecks, recheckingRow, onRecheck: recheck } : undefined}
+                />
               </section>
             )}
 

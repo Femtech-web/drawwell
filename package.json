@@ -12,7 +12,9 @@
     "test": "vitest run",
     "rules": "tsx scripts/rules/fetch-ecfr.ts",
     "smoke": "tsx --env-file=.env scripts/smoke/serv.ts",
-    "bench": "tsx --env-file=.env scripts/eval/run.ts"
+    "bench": "tsx --env-file=.env scripts/eval/run.ts",
+    "graph:samples": "tsx scripts/graphs/samples.ts",
+    "graph:run": "tsx --env-file=.env scripts/graphs/run.ts"
   },
   "dependencies": {
     "next": "16.4.6",

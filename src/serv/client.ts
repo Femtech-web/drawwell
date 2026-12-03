@@ -104,3 +104,49 @@ export async function servChat(req: ServRequest): Promise<ServResponse> {
     finishReason: choice?.finish_reason ?? null,
   };
 }
+
+export const GRAPH_ID_PATTERN = /^gr_[A-Za-z0-9]{6,64}$/;
+
+export interface GraphResponse {
+  content: string;
+  graphId: string;
+  responseId: string | null;
+  requestId: string | null;
+  status: string;
+  latencyMs: number;
+  usage: { promptTokens: number; completionTokens: number; totalTokens: number } | null;
+}
+
+/** Runs a SERV graph: the gr_ id is the model and the run input goes in `instructions` (user messages are ignored). */
+export async function servGraph(graphId: string, input: unknown, timeoutMs = 120_000): Promise<GraphResponse> {
+  const key = process.env.SERV_API_KEY;
+  if (!key) throw new ServError("SERV_API_KEY is not set", 0, "");
+  if (!GRAPH_ID_PATTERN.test(graphId)) throw new ServError("Not a graph id", 0, "");
+  const started = Date.now();
+  const res = await fetch(`${BASE_URL}/responses`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: graphId, instructions: JSON.stringify(input) }),
+    signal: AbortSignal.timeout(timeoutMs),
+    redirect: "error",
+  });
+  const text = await res.text();
+  if (!res.ok) throw new ServError(`SERV graph ${res.status}`, res.status, text.slice(0, 2000));
+  const json = JSON.parse(text);
+  const fromOutput = Array.isArray(json.output)
+    ? json.output.flatMap((o: { content?: { type?: string; text?: string }[] }) =>
+        (o.content ?? []).filter((c) => c.type === "output_text").map((c) => c.text ?? ""),
+      ).join("")
+    : "";
+  return {
+    content: json.output_text ?? fromOutput ?? "",
+    graphId,
+    responseId: json.id ?? null,
+    requestId: res.headers.get("x-openserv-request-id"),
+    status: json.status ?? "unknown",
+    latencyMs: Date.now() - started,
+    usage: json.usage
+      ? { promptTokens: json.usage.input_tokens ?? 0, completionTokens: json.usage.output_tokens ?? 0, totalTokens: json.usage.total_tokens ?? 0 }
+      : null,
+  };
+}

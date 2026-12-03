@@ -2,22 +2,46 @@
 
 import { formatMoney } from "@/engine/money";
 import type { ReviewResult } from "@/engine/review";
+import type { AddedEvidence } from "@/engine/graph-review";
 import type { Finding } from "@/engine/types";
 import { CitationList, SectionHeader, SourceBadge, Stamp } from "../parts";
+import { RecheckPanel, WhyPanel, type RecheckEntry } from "./WhyPanel";
 import type { Loaded } from "./Workspace";
+
+export interface RecheckProps {
+  rechecks: Record<string, RecheckEntry[]>;
+  recheckingRow: string | null;
+  onRecheck: (rowId: string, evidence: AddedEvidence) => void;
+}
 
 export type Resolution = "exclude" | "keep" | "accept";
 
 const ORDER = (f: Finding) => f.rowIds[0] ?? "~";
 
+function LineTrace({ rowId, review, data, recheck }: { rowId: string; review: ReviewResult; data: Loaded; recheck?: RecheckProps }) {
+  const e = review.explanations?.[rowId];
+  const row = data.ledger.find((r) => r.id === rowId);
+  if (!e || !row) return null;
+  const codeFindings = review.findings.filter((f) => f.source === "code" && f.rowIds.includes(rowId) && f.code !== "GRAPH_FAILED");
+  return (
+    <>
+      <WhyPanel e={e} row={row} codeFindings={codeFindings} />
+      {recheck && e.ok && (
+        <RecheckPanel rowId={rowId} before={e} entries={recheck.rechecks[rowId] ?? []} busy={recheck.recheckingRow === rowId} onRecheck={recheck.onRecheck} />
+      )}
+    </>
+  );
+}
+
 function FindingCard({
-  f, data, resolution, onResolve, tone,
+  f, data, resolution, onResolve, tone, trace,
 }: {
   f: Finding;
   data: Loaded;
   resolution?: Resolution;
   onResolve?: (f: Finding, r: Resolution | null) => void;
   tone: "error" | "review" | "info";
+  trace?: React.ReactNode;
 }) {
   const row = data.ledger.find((r) => r.id === f.rowIds[0]);
   const border = tone === "error" ? "border-l-seal" : tone === "review" ? "border-l-amber" : "border-l-slate";
@@ -34,6 +58,7 @@ function FindingCard({
       {row && <div className="text-sm text-ink-faint mt-0.5">{row.payee} · {row.description}</div>}
       <p className="text-sm mt-2 text-ink">{f.detail}</p>
       <CitationList citations={f.citations} />
+      {trace}
       {tone === "error" && (
         <p className="mt-3 text-xs text-seal font-medium">Removed from this request. Correct the record and include it in a later draw.</p>
       )}
@@ -69,13 +94,14 @@ function FindingCard({
 }
 
 export function FindingsPanel({
-  review, data, resolutions, excluded, onResolve,
+  review, data, resolutions, excluded, onResolve, recheck,
 }: {
   review: ReviewResult;
   data: Loaded;
   resolutions: Record<string, Resolution>;
   excluded: Set<string>;
   onResolve: (f: Finding, r: Resolution | null) => void;
+  recheck?: RecheckProps;
 }) {
   const errors = review.findings.filter((f) => f.severity === "error").sort((a, b) => ORDER(a).localeCompare(ORDER(b)));
   const reviews = review.findings
@@ -84,6 +110,16 @@ export function FindingsPanel({
   const infos = review.findings.filter((f) => f.severity === "info");
   const flagged = new Set(review.findings.filter((f) => f.severity !== "info").flatMap((f) => f.rowIds));
   const clear = Object.values(review.assessments).filter((a) => a.allowability === "allowable" && !flagged.has(a.rowId));
+  // One trace per line, on the first card that mentions it.
+  const traced = new Set<string>();
+  const traceFor = (f: Finding) => {
+    const id = f.rowIds.length === 1 ? f.rowIds[0] : null;
+    if (!id || traced.has(id) || !review.explanations?.[id]) return undefined;
+    traced.add(id);
+    return <LineTrace rowId={id} review={review} data={data} recheck={recheck} />;
+  };
+  const errorCards = errors.map((f) => <FindingCard key={f.id} f={f} data={data} tone="error" trace={traceFor(f)} />);
+  const reviewCards = reviews.map((f) => <FindingCard key={f.id} f={f} data={data} tone="review" resolution={resolutions[f.id]} onResolve={onResolve} trace={traceFor(f)} />);
 
   return (
     <div>
@@ -100,7 +136,7 @@ export function FindingsPanel({
           <h3 className="font-display text-lg font-semibold">Fix before submitting</h3>
           <p className="text-sm text-ink-soft mb-3">Proven by code against your own records, or found by SERV and confirmed by code in the document text.</p>
           {errors.length ? (
-            <div className="space-y-3">{errors.map((f) => <FindingCard key={f.id} f={f} data={data} tone="error" />)}</div>
+            <div className="space-y-3">{errorCards}</div>
           ) : (
             <p className="text-sm text-ledger">Nothing to fix. No duplicates, out-of-period costs, payment-method problems or document mismatches.</p>
           )}
@@ -113,7 +149,7 @@ export function FindingsPanel({
           </p>
           {reviews.length ? (
             <div className="space-y-3">
-              {reviews.map((f) => <FindingCard key={f.id} f={f} data={data} tone="review" resolution={resolutions[f.id]} onResolve={onResolve} />)}
+              {reviewCards}
             </div>
           ) : (
             <p className="text-sm text-ledger">No judgment calls.</p>
@@ -138,6 +174,7 @@ export function FindingsPanel({
                     <div className="px-4 pb-4 pl-[4.5rem]">
                       <p className="text-sm">{a.reason}</p>
                       <CitationList citations={a.citations} />
+                      <LineTrace rowId={a.rowId} review={review} data={data} recheck={recheck} />
                     </div>
                   </details>
                 );

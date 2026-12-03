@@ -1,0 +1,70 @@
+{
+  "row": {
+    "row_id": "L-1108",
+    "incurred": "2026-11-03",
+    "payee_type": "vendor",
+    "payee": "United Airlines",
+    "description": "Director airfare - regional TRIO conference",
+    "account": "6300 Travel",
+    "coded_category": "Travel",
+    "amount_cents": 68420,
+    "document_id": "ITIN-UA-7731",
+    "shared_document_total_cents": null
+  },
+  "award": {
+    "program": "Upward Bound",
+    "payment_basis": "advance",
+    "budget_period": "2026-09-01 to 2027-08-31",
+    "equipment_threshold_cents": 500000
+  },
+  "document_text": "UNITED AIRLINES - Receipt / Itinerary\nConfirmation: 7731QX           Issued: 11/03/2026\nPassenger: Project Director, Riverbend CLC\n\nCMH - CHI  11/09/2026  UA 2214   Fare class: Business (J)\nCHI - CMH  11/11/2026  UA 2391   Fare class: Business (J)\n\nFare                                                 612.00\nTaxes and fees                                        72.20\n                                                  ----------\nTotal charged                                        $684.20\nLowest available economy fare at booking: $238.00 (shown for reference)",
+  "award_terms": [
+    {
+      "id": "T-1",
+      "title": "Payment method",
+      "text": "Payments under this award are made in advance through G5. Request funds only for immediate cash needs and disburse them promptly under the recipient's written cash management procedures, which allow up to three business days between receipt and disbursement."
+    },
+    {
+      "id": "T-2",
+      "title": "Activities in the approved budget narrative",
+      "text": "The approved budget narrative includes meals or light refreshments for participants and their family members at college-planning workshops (Other), cultural enrichment field trips for participants (Other), and monthly participant stipends (Training Stipends)."
+    },
+    {
+      "id": "T-3",
+      "title": "Equipment",
+      "text": "No equipment is included in the approved budget. Any purchase of equipment requires prior written approval from the program officer."
+    },
+    {
+      "id": "T-4",
+      "title": "Travel",
+      "text": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need."
+    }
+  ],
+  "rules": [
+    {
+      "section": "200.403",
+      "heading": "§ 200.403 Factors affecting allowability of costs.",
+      "text": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:\n(a) Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.\n(b) Conform to any limitations or exclusions set forth in these principles or in the Federal award as to types or amount of cost items.\n(c) Be consistent with policies and procedures that apply uniformly to both federally financed and other activities of the recipient or subrecipient.\n(d) Be accorded consistent treatment. For example, a cost must not be assigned to a Federal award as a direct cost if any other cost incurred for the same purpose in like circumstances has been allocated to the Federal award as an indirect cost.\n(e) Be determined in accordance with generally accepted accounting principles (GAAP), except, for State and local governments and Indian Tribes only, as otherwise provided for in this part.\n(f) Not be included as a cost or used to meet cost sharing requirements of any other federally-financed program in either the current or a prior period. See § 200.306(b).\n(g) Be adequately documented. See §§ 200.300 through 200.309.\n(h) Administrative closeout costs may be incurred until the due date of the final report(s). If incurred, these costs must be liquidated prior to the due date of the final report(s) and charged to the final budget period of the award unless otherwise specified by the Federal agency. All other costs must be incurred during the approved budget period. At its discretion, the Federal agency is authorized to waive prior written approvals to carry forward unobligated balances to subsequent budget periods. See § 200.308(g)(3)."
+    },
+    {
+      "section": "200.404",
+      "heading": "§ 200.404 Reasonable costs.",
+      "text": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost. In determining the reasonableness of a given cost, consideration must be given to the following:\n(a) Whether the cost is generally recognized as ordinary and necessary for the recipient's or subrecipient's operation or the proper and efficient performance of the Federal award;\n(b) The restraints or requirements imposed by such factors as sound business practices; arm's-length bargaining; Federal, State, local, tribal, and other laws and regulations; and terms and conditions of the Federal award;\n(c) Market prices for comparable costs for the geographic area;\n(d) Whether the individuals concerned acted with prudence in the circumstances considering their responsibilities to the recipient or subrecipient, its employees, its students or membership (if applicable), the public at large, and the Federal Government; and\n(e) Whether the cost represents a deviation from the recipient's or subrecipient's established written policies and procedures for incurring costs."
+    },
+    {
+      "section": "200.475",
+      "heading": "§ 200.475 Travel costs.",
+      "text": "(a) General. Travel costs include the transportation, lodging, subsistence, and related items incurred by employees who are in travel status on official business of the recipient or subrecipient. These costs may be charged on an actual cost basis, on a per diem or mileage basis, or on a combination of the two, provided the method used is applied to an entire trip and not to selected days of the trip. The method used must be consistent with those normally allowed in like circumstances in the recipient's or subrecipient's other activities and in accordance with the recipient's or subrecipient's established written policies. Notwithstanding the provisions of § 200.444, travel costs of officials covered by that section are allowable with the prior written approval of the Federal agency or pass-through entity when they are specifically related to the Federal award.\n(b) Lodging and subsistence. Costs incurred by employees and officers for travel, including costs of lodging, other subsistence, and incidental expenses, must be considered reasonable and otherwise allowable only to the extent such costs do not exceed charges normally allowed by the recipient or subrecipient in its regular operations as the result of the recipient's or subrecipient's established written policy. In addition, if these costs are charged directly to the Federal award documentation must justify that:\n(1) Participation of the individual is necessary for the Federal award; and\n(2) The costs are reasonable and consistent with the recipient's or subrecipient's established written policy.\n(c) Dependents. (1) Temporary dependent care costs (dependent is defined in 26 U.S.C. 152) above and beyond regular dependent care are allowable provided that these costs:\n(i) Are a direct result of the individual's travel to a conference for the Federal award;\n(ii) Are consistent with the recipient's or subrecipient's established written policy for all travel; and\n(iii) Are only temporary during the travel period.\n(2) Travel costs for dependents are unallowable, except for travel of six months or more with prior approval of the Federal agency. See § 200.432.\n(d) Establishing rates and amounts. In the absence of an established written policy regarding travel costs, the rates and amounts established under 5 U.S.C. 5701-11 (“Travel and Subsistence Expenses; Mileage Allowances”), by the Administrator of General Services, or by the President (or their designee) pursuant to any provisions of such subchapter must apply to travel under Federal awards (48 CFR 31.205-46(a)).\n(e) Commercial air travel. (1) Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:\n(i) Require circuitous routing;\n(ii) Require travel during unreasonable hours;\n(iii) Excessively prolong travel;\n(iv) Result in additional costs that would offset the transportation savings; or\n(v) Offer accommodations not reasonably adequate for the traveler's medical needs. The recipient or subrecipient must justify and document these conditions on a case-by-case basis for the use of first-class or business-class airfare to be allowable in such cases.\n(2) Unless a pattern of avoidance is detected, the Federal Government will generally not question a recipient's or subrecipient's determinations that customary standard airfare or other discount airfare is unavailable for specific trips if the recipient or subrecipient can demonstrate that such airfare was not available in the specific case.\n(f) Air travel by other than commercial carrier. Travel costs by recipient or subrecipient-owned, -leased, or -chartered aircraft include the cost of the lease, charter, operation (including personnel costs), maintenance, depreciation, insurance, and other related costs. The portion of these costs that exceeds the cost of airfare, as provided for in paragraph (d), is unallowable."
+    },
+    {
+      "section": "200.474",
+      "heading": "§ 200.474 Transportation costs.",
+      "text": "Costs incurred for freight, express, cartage, postage, and other transportation services relating to goods purchased, in process, or delivered, are allowable. When the costs can be readily identified with the items involved, they may be charged directly as transportation costs or added to the cost of such items. When identification with the materials received cannot be readily made, the inbound transportation cost may be charged to the appropriate indirect cost accounts if the recipient or subrecipient follows a consistent, equitable procedure in this respect. If reimbursable under the terms and conditions of the Federal award, outbound freight should be treated as a direct cost."
+    },
+    {
+      "section": "200.432",
+      "heading": "§ 200.432 Conferences.",
+      "text": "A conference means an event whose primary purpose is to disseminate technical information beyond the recipient or subrecipient and is necessary and reasonable for successful performance under the Federal award. Allowable conference costs may include the rental of facilities, speakers' fees, attendance fees, costs of meals and refreshments, local transportation, and other items incidental to such conferences unless further restricted by the terms and conditions of the Federal award. The costs of identifying and providing locally available dependent-care resources for participants are allowable as needed. Conference hosts/sponsors must exercise discretion and judgment in ensuring that conference costs are appropriate, necessary, and managed to minimize costs to the Federal award. The Federal agency may authorize exceptions for programs including Indian Tribes, children, and the elderly. See also §§ 200.438, 200.456, and 200.475."
+    }
+  ]
+}

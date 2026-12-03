@@ -92,7 +92,7 @@ export function ReportView({
             <>
               <p className="comment-box mt-2 rounded border border-slate/30 px-3 text-[0.86rem]">{justification}</p>
               <p className="text-xs text-ink-faint mt-1">
-                {justification.length}/255 characters · {justificationMeta?.source === "serv" ? `Drafted by SERV (attempt ${justificationMeta.attempts})` : justificationMeta ? "Plain version from verified numbers" : "Written by the user"}
+                {justification.length}/255 characters · {justificationMeta?.source === "graph" ? `Written by the justification graph (${justificationMeta.graphSource}), checked by Drawwell` : justificationMeta?.source === "serv" ? `Drafted by SERV (attempt ${justificationMeta.attempts})` : justificationMeta ? "Plain version from verified numbers" : "Written by the user"}
                 {" · "}{checks.filter((c) => c.pass).length}/{checks.length} checks pass
                 {checks.some((c) => !c.pass) ? `: failing ${checks.filter((c) => !c.pass).map((c) => c.label.toLowerCase()).join(", ")}` : ""}
               </p>

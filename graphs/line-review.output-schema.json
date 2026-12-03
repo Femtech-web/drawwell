@@ -1,0 +1,279 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "row_id",
+    "route",
+    "route_overridden",
+    "reviewer",
+    "review",
+    "graph_allowability",
+    "downgraded",
+    "checks",
+    "authority"
+  ],
+  "properties": {
+    "row_id": {
+      "type": "string"
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "routine",
+        "read_rules"
+      ]
+    },
+    "route_overridden": {
+      "type": "boolean"
+    },
+    "reviewer": {
+      "type": "string",
+      "enum": [
+        "quick_review",
+        "rule_review"
+      ]
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coded_category_fits",
+        "best_category",
+        "allowability",
+        "reason",
+        "citations",
+        "term_refs",
+        "partial_quote",
+        "partial_cents",
+        "partial_reason",
+        "partial_kept",
+        "missing_information",
+        "would_change"
+      ],
+      "properties": {
+        "coded_category_fits": {
+          "type": "boolean"
+        },
+        "best_category": {
+          "type": "string",
+          "enum": [
+            "Personnel",
+            "Fringe Benefits",
+            "Travel",
+            "Equipment",
+            "Supplies",
+            "Contractual",
+            "Construction",
+            "Other",
+            "Training Stipends",
+            "Indirect Costs"
+          ]
+        },
+        "allowability": {
+          "type": "string",
+          "enum": [
+            "allowable",
+            "needs_review",
+            "likely_unallowable"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "citations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "section",
+              "quote",
+              "kept"
+            ],
+            "properties": {
+              "section": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "kept": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "term_refs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "term_id",
+              "quote",
+              "kept"
+            ],
+            "properties": {
+              "term_id": {
+                "type": "string"
+              },
+              "quote": {
+                "type": "string"
+              },
+              "kept": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "partial_quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partial_cents": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "partial_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "partial_kept": {
+          "type": "boolean"
+        },
+        "missing_information": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "would_change": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "graph_allowability": {
+      "type": "string",
+      "enum": [
+        "allowable",
+        "needs_review",
+        "likely_unallowable"
+      ]
+    },
+    "downgraded": {
+      "type": "boolean"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_present",
+        "document_status",
+        "document_total_cents",
+        "document_total_quote",
+        "document_difference_cents",
+        "kept_lines",
+        "injection_lines",
+        "keyword_flags",
+        "over_equipment_threshold",
+        "must_read_rules",
+        "citations_kept",
+        "citations_dropped"
+      ],
+      "properties": {
+        "doc_present": {
+          "type": "boolean"
+        },
+        "document_status": {
+          "type": "string",
+          "enum": [
+            "no_document",
+            "unverified",
+            "matches",
+            "mismatch"
+          ]
+        },
+        "document_total_cents": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "document_total_quote": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "document_difference_cents": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kept_lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "quote",
+              "amount_cents",
+              "item"
+            ],
+            "properties": {
+              "quote": {
+                "type": "string"
+              },
+              "amount_cents": {
+                "type": "integer"
+              },
+              "item": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "injection_lines": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "keyword_flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "over_equipment_threshold": {
+          "type": "boolean"
+        },
+        "must_read_rules": {
+          "type": "boolean"
+        },
+        "citations_kept": {
+          "type": "integer"
+        },
+        "citations_dropped": {
+          "type": "integer"
+        }
+      }
+    },
+    "authority": {
+      "type": "string",
+      "enum": [
+        "NONE"
+      ]
+    }
+  }
+}

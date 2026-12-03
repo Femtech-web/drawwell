@@ -1,0 +1,65 @@
+{
+  "row": {
+    "row_id": "L-1101",
+    "incurred": "2026-10-25",
+    "payee_type": "internal",
+    "payee": "Riverbend Payroll",
+    "description": "UB staff salaries, pay period 10/25-11/07",
+    "account": "6100 Salaries & Wages",
+    "coded_category": "Personnel",
+    "amount_cents": 646154,
+    "document_id": "PAY-1107",
+    "shared_document_total_cents": 840000
+  },
+  "award": {
+    "program": "Upward Bound",
+    "payment_basis": "advance",
+    "budget_period": "2026-09-01 to 2027-08-31",
+    "equipment_threshold_cents": 500000
+  },
+  "document_text": "RIVERBEND COMMUNITY LEARNING CENTER\nPayroll register summary - Fund 26-UB (Upward Bound)\nPay period: 10/25/2026 - 11/07/2026     Pay date: 11/18/2026\n\nPosition                         FTE    Gross pay\nProject Director                 1.00    2,884.62\nAcademic Advisor                 1.00    1,807.69\nAcademic Advisor                 0.60    1,076.92\nProgram Assistant                0.40      692.31\n                                        ---------\nGross wages charged to UB                6,461.54\n\nEmployer FICA (7.65%)                      494.31\nEmployer retirement (6%)                   387.69\nHealth insurance (employer share)        1,056.46\n                                        ---------\nEmployer fringe charged to UB            1,938.46\n\nEffort certified by: Project Director, 11/07/2026",
+  "award_terms": [
+    {
+      "id": "T-1",
+      "title": "Payment method",
+      "text": "Payments under this award are made in advance through G5. Request funds only for immediate cash needs and disburse them promptly under the recipient's written cash management procedures, which allow up to three business days between receipt and disbursement."
+    },
+    {
+      "id": "T-2",
+      "title": "Activities in the approved budget narrative",
+      "text": "The approved budget narrative includes meals or light refreshments for participants and their family members at college-planning workshops (Other), cultural enrichment field trips for participants (Other), and monthly participant stipends (Training Stipends)."
+    },
+    {
+      "id": "T-3",
+      "title": "Equipment",
+      "text": "No equipment is included in the approved budget. Any purchase of equipment requires prior written approval from the program officer."
+    },
+    {
+      "id": "T-4",
+      "title": "Travel",
+      "text": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need."
+    }
+  ],
+  "rules": [
+    {
+      "section": "200.403",
+      "heading": "§ 200.403 Factors affecting allowability of costs.",
+      "text": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:\n(a) Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.\n(b) Conform to any limitations or exclusions set forth in these principles or in the Federal award as to types or amount of cost items.\n(c) Be consistent with policies and procedures that apply uniformly to both federally financed and other activities of the recipient or subrecipient.\n(d) Be accorded consistent treatment. For example, a cost must not be assigned to a Federal award as a direct cost if any other cost incurred for the same purpose in like circumstances has been allocated to the Federal award as an indirect cost.\n(e) Be determined in accordance with generally accepted accounting principles (GAAP), except, for State and local governments and Indian Tribes only, as otherwise provided for in this part.\n(f) Not be included as a cost or used to meet cost sharing requirements of any other federally-financed program in either the current or a prior period. See § 200.306(b).\n(g) Be adequately documented. See §§ 200.300 through 200.309.\n(h) Administrative closeout costs may be incurred until the due date of the final report(s). If incurred, these costs must be liquidated prior to the due date of the final report(s) and charged to the final budget period of the award unless otherwise specified by the Federal agency. All other costs must be incurred during the approved budget period. At its discretion, the Federal agency is authorized to waive prior written approvals to carry forward unobligated balances to subsequent budget periods. See § 200.308(g)(3)."
+    },
+    {
+      "section": "200.404",
+      "heading": "§ 200.404 Reasonable costs.",
+      "text": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost. In determining the reasonableness of a given cost, consideration must be given to the following:\n(a) Whether the cost is generally recognized as ordinary and necessary for the recipient's or subrecipient's operation or the proper and efficient performance of the Federal award;\n(b) The restraints or requirements imposed by such factors as sound business practices; arm's-length bargaining; Federal, State, local, tribal, and other laws and regulations; and terms and conditions of the Federal award;\n(c) Market prices for comparable costs for the geographic area;\n(d) Whether the individuals concerned acted with prudence in the circumstances considering their responsibilities to the recipient or subrecipient, its employees, its students or membership (if applicable), the public at large, and the Federal Government; and\n(e) Whether the cost represents a deviation from the recipient's or subrecipient's established written policies and procedures for incurring costs."
+    },
+    {
+      "section": "200.430",
+      "heading": "§ 200.430 Compensation—personal services.",
+      "text": "(a) General. Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award, including but not necessarily limited to wages and salaries. Compensation for personal services may also include fringe benefits addressed in § 200.431. Costs of compensation are allowable to the extent that they satisfy the specific requirements of this part and that the total compensation for individual employees:\n(1) Is reasonable for the services rendered and conforms to the established written policy of the recipient or subrecipient consistently applied to both Federal and non-Federal activities;\n(2) Follows an appointment made in accordance with the recipient's or subrecipient's laws, rules, or written policies and meets the requirements of Federal statute, where applicable; and\n(3) Is determined and supported as provided in paragraph (g) of this section, when applicable.\n(b) Reasonableness. Compensation for employees engaged in work on Federal awards will be reasonable to the extent that it is consistent with that paid for similar work in other activities of the recipient or subrecipient. In cases where the kinds of employees required for Federal awards are not found in the other activities of the recipient or subrecipient, compensation will be considered reasonable to the extent that it is comparable to that paid for similar work in the labor market in which the recipient or subrecipient competes for the kind of employees involved.\n(c) Professional activities outside the recipient or subrecipient. Unless the Federal agency expressly authorizes an arrangement, a recipient or subrecipient must follow its written policies and procedures concerning the permissible extent of professional services that can be provided outside the recipient or subrecipient for non-organizational compensation. Where the recipient or subrecipient does not have written policies or procedures, or they do not adequately define the permissible extent of consulting or other non-organizational activities undertaken for extra outside pay, the Federal Government may require the recipient or subrecipient to allocate the effort of professional staff working on Federal awards between:\n(1) Recipient or subrecipient activities, and\n(2) Non-organizational professional activities. Appropriate arrangements governing compensation must be negotiated on a case-by-case basis if the Federal agency considers the extent of non-organizational professional effort excessive or inconsistent with the conflicts-of-interest terms and conditions of the Federal award."
+    },
+    {
+      "section": "200.431",
+      "heading": "§ 200.431 Compensation—fringe benefits.",
+      "text": "(a) General. Fringe benefits are allowances and services employers provide to their employees as compensation in addition to regular salaries and wages. Fringe benefits include, but are not limited to, the costs of leave, employee insurance, pensions, and unemployment benefits. Except as provided elsewhere in these principles, the costs of fringe benefits are allowable provided that the benefits are reasonable and are required by law, an organization-employee agreement, or an established policy of the recipient or subrecipient.\n(b) Leave. The cost of fringe benefits in the form of regular compensation paid to employees during periods of authorized absences from the job, such as for annual leave, family-related leave, sick leave, holidays, court leave, military leave, administrative leave, and other similar benefits, are allowable if all of the following criteria are met:\n(1) They are provided under established written leave policies;\n(2) The costs are equitably allocated to all related activities, including Federal awards; and,"
+    }
+  ]
+}

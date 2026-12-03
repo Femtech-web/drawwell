@@ -1,0 +1,162 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "row",
+    "award",
+    "document_text",
+    "award_terms",
+    "rules"
+  ],
+  "properties": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row_id",
+        "incurred",
+        "payee_type",
+        "payee",
+        "description",
+        "account",
+        "coded_category",
+        "amount_cents",
+        "document_id",
+        "shared_document_total_cents"
+      ],
+      "properties": {
+        "row_id": {
+          "type": "string"
+        },
+        "incurred": {
+          "type": "string"
+        },
+        "payee_type": {
+          "type": "string",
+          "enum": [
+            "vendor",
+            "employee",
+            "participant",
+            "internal"
+          ]
+        },
+        "payee": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "account": {
+          "type": "string"
+        },
+        "coded_category": {
+          "type": "string",
+          "enum": [
+            "Personnel",
+            "Fringe Benefits",
+            "Travel",
+            "Equipment",
+            "Supplies",
+            "Contractual",
+            "Construction",
+            "Other",
+            "Training Stipends",
+            "Indirect Costs"
+          ]
+        },
+        "amount_cents": {
+          "type": "integer"
+        },
+        "document_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "shared_document_total_cents": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "award": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "program",
+        "payment_basis",
+        "budget_period",
+        "equipment_threshold_cents"
+      ],
+      "properties": {
+        "program": {
+          "type": "string"
+        },
+        "payment_basis": {
+          "type": "string",
+          "enum": [
+            "advance",
+            "reimbursement"
+          ]
+        },
+        "budget_period": {
+          "type": "string"
+        },
+        "equipment_threshold_cents": {
+          "type": "integer"
+        }
+      }
+    },
+    "document_text": {
+      "type": "string"
+    },
+    "award_terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section",
+          "heading",
+          "text"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "heading": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

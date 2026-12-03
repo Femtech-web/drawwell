@@ -1,0 +1,98 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "program_name",
+    "award_number",
+    "payment_basis",
+    "categories",
+    "expense_start",
+    "expense_end",
+    "purposes",
+    "personal_names",
+    "limit"
+  ],
+  "properties": {
+    "program_name": {
+      "type": "string"
+    },
+    "award_number": {
+      "type": "string"
+    },
+    "payment_basis": {
+      "type": "string",
+      "enum": [
+        "advance",
+        "reimbursement"
+      ]
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "amount_cents"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "Personnel",
+              "Fringe Benefits",
+              "Travel",
+              "Equipment",
+              "Supplies",
+              "Contractual",
+              "Construction",
+              "Other",
+              "Training Stipends",
+              "Indirect Costs"
+            ]
+          },
+          "amount_cents": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "expense_start": {
+      "type": "string"
+    },
+    "expense_end": {
+      "type": "string"
+    },
+    "purposes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "category",
+          "examples"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "personal_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limit": {
+      "type": "integer"
+    }
+  }
+}

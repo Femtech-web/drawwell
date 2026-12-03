@@ -138,7 +138,9 @@ export function JustificationPanel({
             </button>
             {result && (
               <span className="text-xs text-ink-faint">
-                {result.source === "serv"
+                {result.source === "graph"
+                  ? `Written by the justification graph (${result.graphSource === "draft" ? "first draft passed its checks" : result.graphSource === "revision" ? "revised after its checks failed" : "graph's own code template"}), then checked again by Drawwell.`
+                  : result.source === "serv"
                   ? `SERV draft, passed every check on attempt ${result.attempts} of 3.`
                   : `SERV's drafts did not pass the checks${result.servError ? ` (${result.servError})` : ""}; showing a plain version built from the verified numbers.`}
               </span>

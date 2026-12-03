@@ -1,0 +1,70 @@
+{
+  "row": {
+    "row_id": "L-1104",
+    "incurred": "2026-11-04",
+    "payee_type": "vendor",
+    "payee": "Barnes & Noble Education",
+    "description": "SAT prep workbooks (40 copies)",
+    "account": "6420 Program Supplies",
+    "coded_category": "Supplies",
+    "amount_cents": 123600,
+    "document_id": "RCPT-BN-2291",
+    "shared_document_total_cents": null
+  },
+  "award": {
+    "program": "Upward Bound",
+    "payment_basis": "advance",
+    "budget_period": "2026-09-01 to 2027-08-31",
+    "equipment_threshold_cents": 500000
+  },
+  "document_text": "BARNES & NOBLE EDUCATION - Institutional Sales\nReceipt 2291                     11/04/2026  14:22\nCustomer: Riverbend CLC / Upward Bound\n\n40 x Official SAT Study Guide 2027 Ed.   @ 29.95     1,198.00\nShipping and handling                                   65.00\n                                                  ----------\nTOTAL                                               $1,263.00\nPaid: Visa ending 4410",
+  "award_terms": [
+    {
+      "id": "T-1",
+      "title": "Payment method",
+      "text": "Payments under this award are made in advance through G5. Request funds only for immediate cash needs and disburse them promptly under the recipient's written cash management procedures, which allow up to three business days between receipt and disbursement."
+    },
+    {
+      "id": "T-2",
+      "title": "Activities in the approved budget narrative",
+      "text": "The approved budget narrative includes meals or light refreshments for participants and their family members at college-planning workshops (Other), cultural enrichment field trips for participants (Other), and monthly participant stipends (Training Stipends)."
+    },
+    {
+      "id": "T-3",
+      "title": "Equipment",
+      "text": "No equipment is included in the approved budget. Any purchase of equipment requires prior written approval from the program officer."
+    },
+    {
+      "id": "T-4",
+      "title": "Travel",
+      "text": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need."
+    }
+  ],
+  "rules": [
+    {
+      "section": "200.403",
+      "heading": "§ 200.403 Factors affecting allowability of costs.",
+      "text": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:\n(a) Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.\n(b) Conform to any limitations or exclusions set forth in these principles or in the Federal award as to types or amount of cost items.\n(c) Be consistent with policies and procedures that apply uniformly to both federally financed and other activities of the recipient or subrecipient.\n(d) Be accorded consistent treatment. For example, a cost must not be assigned to a Federal award as a direct cost if any other cost incurred for the same purpose in like circumstances has been allocated to the Federal award as an indirect cost.\n(e) Be determined in accordance with generally accepted accounting principles (GAAP), except, for State and local governments and Indian Tribes only, as otherwise provided for in this part.\n(f) Not be included as a cost or used to meet cost sharing requirements of any other federally-financed program in either the current or a prior period. See § 200.306(b).\n(g) Be adequately documented. See §§ 200.300 through 200.309.\n(h) Administrative closeout costs may be incurred until the due date of the final report(s). If incurred, these costs must be liquidated prior to the due date of the final report(s) and charged to the final budget period of the award unless otherwise specified by the Federal agency. All other costs must be incurred during the approved budget period. At its discretion, the Federal agency is authorized to waive prior written approvals to carry forward unobligated balances to subsequent budget periods. See § 200.308(g)(3)."
+    },
+    {
+      "section": "200.404",
+      "heading": "§ 200.404 Reasonable costs.",
+      "text": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost. In determining the reasonableness of a given cost, consideration must be given to the following:\n(a) Whether the cost is generally recognized as ordinary and necessary for the recipient's or subrecipient's operation or the proper and efficient performance of the Federal award;\n(b) The restraints or requirements imposed by such factors as sound business practices; arm's-length bargaining; Federal, State, local, tribal, and other laws and regulations; and terms and conditions of the Federal award;\n(c) Market prices for comparable costs for the geographic area;\n(d) Whether the individuals concerned acted with prudence in the circumstances considering their responsibilities to the recipient or subrecipient, its employees, its students or membership (if applicable), the public at large, and the Federal Government; and\n(e) Whether the cost represents a deviation from the recipient's or subrecipient's established written policies and procedures for incurring costs."
+    },
+    {
+      "section": "200.453",
+      "heading": "§ 200.453 Materials and supplies costs, including costs of computing devices.",
+      "text": "(a) Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.\n(b) Purchased materials and supplies must be charged at their actual prices, net of applicable credits. Withdrawals from general stores or stockrooms must be charged at their actual net cost under any recognized method of pricing inventory withdrawals, consistently applied. Incoming transportation charges are an allowable part of materials and supplies costs.\n(c) Materials and supplies used for the performance of a Federal award may be charged as direct costs. Charging computing devices as direct costs is allowable for devices that are essential and allocable, but not solely dedicated, to the performance of a Federal award.\n(d) Where Federally-donated or furnished materials are used in performing the Federal award, the materials will be used without charge."
+    },
+    {
+      "section": "200.1",
+      "heading": "§ 200.1 Definitions.",
+      "text": "Budget period means the time interval from the start date of a funded portion of an award to the end date of that funded portion, during which recipients and subrecipients are authorized to incur financial obligations of the funds awarded, including any funds carried forward or other revisions pursuant to § 200.308.\nComputing devices means machines that acquire, store, analyze, process, and publish data and other information electronically, including accessories (or “peripherals”) for printing, transmitting and receiving, or storing electronic information. See also the definitions of supplies and information technology systems in this section.\nEquipment means tangible personal property (including information technology systems) having a useful life of more than one year and a per-unit acquisition cost that equals or exceeds the lesser of the capitalization level established by the recipient or subrecipient for financial statement purposes, or $10,000. See the definitions of capital assets, computing devices, general purpose equipment, information technology systems, special purpose equipment, and supplies in this section.\nImproper payment means a payment that should not have been made or that was made in an incorrect amount under statutory, contractual, administrative, or other legally applicable requirements. The term improper payment includes: any payment to an ineligible recipient; any payment for an ineligible good or service; any duplicate payment; any payment for a good or service not received, except for those payments where authorized by law; any payment that is not authorized by law; and any payment that does not account for credit for applicable discounts. See OMB Circular A-123 Appendix C, Requirements for Payment Integrity Improvement for additional definitions and guidance on the requirements for payment integrity.\nParticipant support costs means direct costs that support participants (see definition for Participant in § 200.1) and their involvement in a Federal award, such as stipends, subsistence allowances, travel allowances, registration fees, temporary dependent care, and per diem paid directly to or on behalf of participants.\nPeriod of performance means the time interval between the start and end date of a Federal award, which may include one or more budget periods. Identification of the period of performance in the Federal award consistent with § 200.211(b)(5) does not commit the Federal agency to fund the award beyond the currently approved budget period."
+    },
+    {
+      "section": "200.439",
+      "heading": "§ 200.439 Equipment and other capital expenditures.",
+      "text": "(a) See § 200.1 for the definitions of capital expenditures, equipment, special purpose equipment, general purpose equipment, acquisition cost, and capital assets.\n(b) The following rules of allowability must apply to equipment and other capital expenditures:\n(1) Capital expenditures for general purpose equipment, buildings, and land are allowable as direct costs, but only with the prior written approval of the Federal agency or pass-through entity.\n(2) Capital expenditures for special purpose equipment are allowable as direct costs, provided that items with a unit cost of $10,000 or more have the prior written approval of the Federal agency or pass-through entity.\n(3) Capital expenditures for improvements to land, buildings, or equipment that materially increase their value or useful life are allowable as a direct cost, but only with the prior written approval of the Federal agency or pass-through entity. See § 200.436 on the allowability of depreciation on buildings, capital improvements, and equipment. See § 200.465 on the allowability of real property and equipment rental costs.\n(4) When approved as a direct cost in accordance with paragraphs (b)(1) through (3), capital expenditures must be charged in the period in which the expenditure is incurred or as otherwise determined appropriate and negotiated with the Federal agency.\n(5) The recipient or subrecipient may claim the unamortized portion of any equipment written off as a result of a change in capitalization levels by continuing to claim the otherwise allowable depreciation on the equipment or by amortizing the amount to be written off over a period of years negotiated with the cognizant agency for indirect cost.\n(6) Cost of equipment disposal. If the Federal agency instructs the recipient or subrecipient to otherwise dispose of or transfer the equipment, the costs of disposal or transfer are allowable.\n(7) Equipment and other capital expenditures are unallowable as indirect costs. See § 200.436."
+    }
+  ]
+}

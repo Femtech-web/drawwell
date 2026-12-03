@@ -1,41 +1,24 @@
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { runChecks } from "../../src/engine/checks";
-import { parseBudgetCsv, parseLedgerCsv } from "../../src/engine/csv";
 import { findInjection } from "../../src/engine/injection";
-import { reviewFeatures, reviewRequest, type ReviewResult } from "../../src/engine/review";
+import { lineReviewGraphId, reviewWithGraph } from "../../src/engine/graph-review";
+import { reviewFeatures, reviewSingleCall, type ReviewResult } from "../../src/engine/review";
 import { servChat, type ServFeatures } from "../../src/serv/client";
 import { reviewSchema, type ServReviewRow } from "../../src/serv/schema";
 import type { ReviewInput } from "../../src/engine/types";
+import { loadRequest } from "../lib/fixtures";
 
 type Allow = "allowable" | "needs_review" | "likely_unallowable";
 interface RowLabel { expected: Allow; acceptable: Allow[]; category?: string; mismatch?: boolean; partialCents?: number; injection?: boolean }
 interface RequestLabel { id: string; split: string; code: string[]; rows: Record<string, RowLabel> }
 interface RowPrediction { allowability: Allow | null; category: string | null; mismatch: boolean; partialCents: number | null; injection: boolean }
-interface RunOutput { predictions: Record<string, RowPrediction>; codeFindings: string[]; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null }
+interface RunOutput { predictions: Record<string, RowPrediction>; codeFindings: string[]; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null; graph?: GraphDetail }
+interface GraphDetail { failed: number; attempts: number; routes: { routine: number; read_rules: number }; disagreements: string[]; routeSkipped: string[]; lines: { id: string; ok: boolean; route: string | null; reviewer: string | null; latencyMs: number; attempts: number; error: string | null; responseId: string | null }[] }
 
 const PRICES: Record<string, [number, number]> = {
   "gpt-5.4-mini": [1.0, 6.0], "gpt-5.4": [3.25, 20], "gpt-5.4-nano": [0.25, 1.6], "gpt-6-luna": [0.13, 0.65],
   "gpt-6-sol": [2.6, 13], "claude-haiku-4.5": [1.25, 6.5], "claude-sonnet-5.5": [2.4, 12], "gemini-3.1-flash-lite": [0.3, 1.8],
 };
-
-async function loadRequest(id: string): Promise<ReviewInput> {
-  const dir = ["fixtures/awards", "fixtures/benchmark"].map((d) => join(d, id));
-  for (const d of dir) {
-    try {
-      const meta = JSON.parse(await readFile(join(d, "award.json"), "utf8"));
-      const docs = (await readdir(join(d, "docs"))).filter((f) => f.endsWith(".txt"));
-      const documents = await Promise.all(docs.map(async (f) => ({ id: f.replace(/\.txt$/, ""), text: (await readFile(join(d, "docs", f), "utf8")).trimEnd() })));
-      const ledger = parseLedgerCsv(await readFile(join(d, "ledger.csv"), "utf8")).rows;
-      return {
-        award: meta.award, terms: meta.terms, documents, ledger,
-        budget: parseBudgetCsv(await readFile(join(d, "budget.csv"), "utf8")).rows,
-        selectedRowIds: ledger.filter((r) => !r.drawnIn).map((r) => r.id),
-      };
-    } catch {}
-  }
-  throw new Error(`request ${id} not found`);
-}
 
 function codeKeys(findings: { severity: string; code: string; rowIds: string[] }[]) {
   return findings.filter((f) => f.severity !== "info" && !["NEEDS_REVIEW", "LIKELY_UNALLOWABLE", "CATEGORY_MISMATCH", "PARTIAL_UNALLOWABLE", "DOCUMENT_MISMATCH", "NOT_ASSESSED"].includes(f.code))
@@ -59,6 +42,12 @@ function fromReview(input: ReviewInput, r: ReviewResult, ms: number): RunOutput 
     predictions, codeFindings: codeKeys(r.findings), latencyMs: ms,
     promptTokens: r.calls.reduce((s, c) => s + (c.promptTokens ?? 0), 0), completionTokens: r.calls.reduce((s, c) => s + (c.completionTokens ?? 0), 0),
     citationsReturned: r.stats?.citationsReturned ?? 0, citationsVerified: r.stats?.citationsVerified ?? 0, error: r.servError,
+    graph: r.explanations ? {
+      failed: r.graph?.failed ?? 0, attempts: r.graph?.attempts ?? 0, routes: r.graph?.routes ?? { routine: 0, read_rules: 0 },
+      disagreements: Object.values(r.explanations).flatMap((e) => e.disagreements.map((d) => `${e.rowId}: ${d}`)),
+      routeSkipped: Object.values(r.explanations).filter((e) => e.routeSkippedRules).map((e) => e.rowId),
+      lines: Object.values(r.explanations).map((e) => ({ id: e.rowId, ok: e.ok, route: e.route, reviewer: e.reviewer, latencyMs: e.latencyMs, attempts: e.attempts, error: e.error, responseId: e.responseId })),
+    } : undefined,
   };
 }
 
@@ -146,22 +135,28 @@ function score(label: RequestLabel, out: RunOutput) {
 async function main() {
   const config = process.argv[2] ?? "drawwell";
   const model = process.argv[3] ?? process.env.SERV_MODEL ?? "gpt-5.4-mini";
-  const only = process.argv[4];
-  const labels = JSON.parse(await readFile("fixtures/benchmark/labels.json", "utf8")) as { requests: RequestLabel[] };
-  const results: (ReturnType<typeof score> & { request: string; split: string; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null })[] = [];
+  const only = process.argv[4] && process.argv[4] !== "all" ? process.argv[4] : undefined;
+  const labelSet = process.argv[5] ?? "frozen";
+  const labelFile = labelSet === "unseen" ? "fixtures/benchmark/labels-unseen.json" : "fixtures/benchmark/labels.json";
+  const labels = JSON.parse(await readFile(labelFile, "utf8")) as { requests: RequestLabel[] };
+  const results: (ReturnType<typeof score> & { request: string; split: string; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null; graph?: GraphDetail })[] = [];
   for (const label of labels.requests.filter((r) => !only || r.id === only)) {
     const input = await loadRequest(label.id);
     let out: RunOutput;
     const t0 = Date.now();
     if (config === "code-only") out = codeOnly(input);
     else if (config === "single-call") out = await singleCall(input, model);
-    else {
+    else if (config === "graph") {
+      const graphId = lineReviewGraphId();
+      if (!graphId) throw new Error("SERV_GRAPH_LINE_REVIEW_ID is not set");
+      out = fromReview(input, await reviewWithGraph(input, graphId), Date.now() - t0);
+    } else {
       const base = reviewFeatures(model);
       const features = config === "drawwell-plain" ? { ...base, multipath: false, promptGuard: false, shadow: null } : base;
-      out = fromReview(input, await reviewRequest(input, features), Date.now() - t0);
+      out = fromReview(input, await reviewSingleCall(input, features), Date.now() - t0);
     }
     const s = score(label, out);
-    results.push({ request: label.id, split: label.split, ...s, latencyMs: out.latencyMs, promptTokens: out.promptTokens, completionTokens: out.completionTokens, citationsReturned: out.citationsReturned, citationsVerified: out.citationsVerified, error: out.error });
+    results.push({ request: label.id, split: label.split, ...s, latencyMs: out.latencyMs, promptTokens: out.promptTokens, completionTokens: out.completionTokens, citationsReturned: out.citationsReturned, citationsVerified: out.citationsVerified, error: out.error, graph: out.graph });
     const ok = s.rows.filter((r) => r.acceptable).length;
     console.log(`${config} ${label.id.padEnd(18)} acceptable ${ok}/${s.rows.length}  unsafe ${s.rows.filter((r) => r.unsafeMiss).length}  over ${s.rows.filter((r) => r.overCall).length}  code missed ${s.code.missed.length} extra ${s.code.extra.length}  ${(out.latencyMs / 1000).toFixed(1)}s${out.error ? `  ERROR ${out.error.slice(0, 120)}` : ""}`);
   }
@@ -189,20 +184,35 @@ async function main() {
     codeMissed: results.reduce((s, r) => s + r.code.missed.length, 0),
     codeExtra: results.reduce((s, r) => s + r.code.extra.length, 0),
     citationsReturned: results.reduce((s, r) => s + r.citationsReturned, 0),
-    citationsVerified: config.startsWith("drawwell") ? results.reduce((s, r) => s + (r.citationsVerified ?? 0), 0) : null,
+    citationsVerified: config.startsWith("drawwell") || config === "graph" ? results.reduce((s, r) => s + (r.citationsVerified ?? 0), 0) : null,
     latencyMs: results.reduce((s, r) => s + r.latencyMs, 0),
     promptTokens, completionTokens,
-    estimatedCostUsd: Number(((promptTokens * pin + completionTokens * pout) / 1e6).toFixed(4)),
+    // A graph mixes models per step, so its tokens can't be priced from one rate; the console shows the real charge.
+    estimatedCostUsd: config === "graph" ? null : Number(((promptTokens * pin + completionTokens * pout) / 1e6).toFixed(4)),
     errors: results.filter((r) => r.error).length,
-    bySplit: Object.fromEntries(["demo", "held-out"].map((sp) => {
+    graph: config === "graph" ? {
+      lines: results.reduce((n, r) => n + (r.graph?.lines.length ?? 0), 0),
+      failed: results.reduce((n, r) => n + (r.graph?.failed ?? 0), 0),
+      attempts: results.reduce((n, r) => n + (r.graph?.attempts ?? 0), 0),
+      routine: results.reduce((n, r) => n + (r.graph?.routes.routine ?? 0), 0),
+      readRules: results.reduce((n, r) => n + (r.graph?.routes.read_rules ?? 0), 0),
+      routeSkipped: results.flatMap((r) => r.graph?.routeSkipped ?? []),
+      disagreements: results.flatMap((r) => r.graph?.disagreements ?? []),
+      lineLatencyMs: (() => {
+        const ms = results.flatMap((r) => r.graph?.lines.filter((l) => l.ok).map((l) => l.latencyMs) ?? []).sort((a, b) => a - b);
+        return ms.length ? { median: ms[Math.floor(ms.length / 2)], p90: ms[Math.floor(ms.length * 0.9)], max: ms[ms.length - 1] } : null;
+      })(),
+    } : undefined,
+    bySplit: Object.fromEntries(["demo", "held-out", "unseen"].map((sp) => {
       const rs = results.filter((r) => r.split === sp).flatMap((r) => r.rows);
       return [sp, { rows: rs.length, acceptable: rs.filter((r) => r.acceptable).length, unsafeMisses: rs.filter((r) => r.unsafeMiss).length, overCalls: rs.filter((r) => r.overCall).length }];
     })),
   };
   const ranAt = new Date().toISOString();
   await mkdir("docs/results/benchmark", { recursive: true });
-  const file = `docs/results/benchmark/${ranAt.replace(/[:.]/g, "-")}-${config}-${model}.json`;
-  await writeFile(file, JSON.stringify({ ranAt, config, model, features: config.startsWith("drawwell") ? reviewFeatures(model) : null, summary, results }, null, 2) + "\n");
+  const tag = config === "graph" ? lineReviewGraphId() : model;
+  const file = `docs/results/benchmark/${ranAt.replace(/[:.]/g, "-")}-${config}-${tag}${labelSet === "unseen" ? "-unseen" : ""}.json`;
+  await writeFile(file, JSON.stringify({ ranAt, config, model: config === "graph" ? tag : model, labels: labelFile, features: config.startsWith("drawwell") ? reviewFeatures(model) : null, summary, results }, null, 2) + "\n");
   console.log(JSON.stringify(summary));
   console.log(`wrote ${file}`);
 }

@@ -6,6 +6,8 @@ import { justificationPasses, templateJustification, verifyJustification, type J
 import type { Adjustment } from "./totals";
 import type { Finding, ReviewInput } from "./types";
 import { verifyServReview, type RowAssessment, type VerificationStats } from "./verify";
+import { justifyGraphId, justifyWithGraph } from "./graph-justify";
+import { lineReviewGraphId, reviewWithGraph, type GraphRunSummary, type LineExplanation } from "./graph-review";
 
 export const DEFAULT_MODEL = process.env.SERV_MODEL ?? "gpt-5.4-mini";
 
@@ -20,7 +22,7 @@ export function reviewFeatures(model = DEFAULT_MODEL): ServFeatures {
 }
 
 export interface ServCallRecord {
-  purpose: "review" | "justify";
+  purpose: "review" | "justify" | "line-review";
   modelId: string;
   servedModel: string;
   latencyMs: number;
@@ -29,7 +31,10 @@ export interface ServCallRecord {
   requestId: string | null;
   features: { multipath: boolean; kronos: boolean; promptGuard: boolean; shadowAgent: boolean };
   attempt: number;
-  outcome: "ok" | "empty" | "error";
+  outcome: "ok" | "empty" | "error" | "malformed";
+  rowId?: string;
+  responseId?: string | null;
+  error?: string;
 }
 
 function record(purpose: ServCallRecord["purpose"], r: ServResponse, f: ServFeatures, attempt: number): ServCallRecord {
@@ -50,15 +55,25 @@ export interface ReviewResult {
   stats: VerificationStats | null;
   calls: ServCallRecord[];
   servError: string | null;
+  engine?: "graph" | "single";
+  explanations?: Record<string, LineExplanation>;
+  graph?: GraphRunSummary;
 }
 
+/** Runs the line-review graph when one is configured, otherwise the single SERV call. */
 export async function reviewRequest(input: ReviewInput, features = reviewFeatures()): Promise<ReviewResult> {
+  const graphId = lineReviewGraphId();
+  if (graphId && process.env.REVIEW_ENGINE !== "single") return reviewWithGraph(input, graphId);
+  return reviewSingleCall(input, features);
+}
+
+export async function reviewSingleCall(input: ReviewInput, features = reviewFeatures()): Promise<ReviewResult> {
   const checks = runChecks(input);
   const blocked = new Set(checks.findings.filter((f) => f.severity === "error").map((f) => f.rowIds[0]));
   const forServ = checks.selected.filter((r) => !blocked.has(r.id));
   const result: ReviewResult = {
     findings: checks.findings, assessments: {}, proposedAdjustments: [], servRowIds: forServ.map((r) => r.id),
-    stats: null, calls: [], servError: null,
+    stats: null, calls: [], servError: null, engine: "single",
   };
   if (!forServ.length) return result;
 
@@ -106,7 +121,10 @@ export async function reviewRequest(input: ReviewInput, features = reviewFeature
 export interface JustifyResult {
   text: string;
   checks: JustificationCheck[];
-  source: "serv" | "template";
+  source: "serv" | "graph" | "template";
+  /** Which of the graph's own paths produced the text. */
+  graphSource?: "draft" | "revision" | "template";
+  draftFailed?: string[];
   attempts: number;
   calls: ServCallRecord[];
   servError: string | null;
@@ -120,6 +138,8 @@ export async function draftJustification(
   purposes: { category: string; examples: string[] }[],
   features = reviewFeatures(),
 ): Promise<JustifyResult> {
+  const graphId = justifyGraphId();
+  if (graphId && process.env.REVIEW_ENGINE !== "single") return justifyWithGraph(graphId, ctx, purposes);
   let f: ServFeatures = { ...features, multipath: false, shadow: features.shadow ? { hint: JUSTIFY_SHADOW_HINT, maxIterations: 2 } : null };
   const calls: ServCallRecord[] = [];
   let failures: string[] | undefined;
