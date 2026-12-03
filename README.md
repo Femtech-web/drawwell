@@ -137,6 +137,17 @@ Every review is a live call to SERV's OpenAI-compatible endpoint (`inference-api
 
 Rule text travels in the user message as data, not in the system prompt, so Multipath's rewrite of the instructions cannot paraphrase the regulation SERV must quote. Every feature combination was tested against the live API before use ([`docs/results/serv-smoke-gpt-5.4-mini.json`](docs/results/serv-smoke-gpt-5.4-mini.json)). **What we hit live:** full features were the most accurate configuration on the benchmark but slow (one request took 296 s) and sometimes answered HTTP 200 with empty content; parallel runs got HTTP 400. So each review tries full features for up to 150 s, then without Prompt Guard for up to 90 s, then the measured features-off configuration (about 10 s), and records every attempt with the features it used. A review always ends inside the route's 300 s.
 
+## Graph Sharding
+
+For the Expansion Round, the review and the justification also run as two SERV graphs: system prompts that SERV split into code, decision and agent steps, called by their `gr_` id like a model. Drawwell uses them whenever `SERV_GRAPH_LINE_REVIEW_ID` and `SERV_GRAPH_JUSTIFY_ID` are set; `REVIEW_ENGINE=single` switches back to the single call.
+
+| Graph | Runs | Steps |
+|---|---|---|
+| Line review | once per expense line the code checks did not block, in parallel | code inventory → agent reads the receipt → code checks its quotes → Jev routes → agent reviews → code verifies citations → code assembles |
+| Justification | once per request | code builds the phrases → agent drafts → code checks → Jev routes → agent revises → code checks → code falls back to the template |
+
+A graph's answer gets the same checks as the single call's, and the blocking checks run before any graph. What SERV built, how it compared with the single call on the same benchmark, complete-request timings, and the failure paths run live: [`docs/graph-sharding.md`](docs/graph-sharding.md), [`/graphs`](https://drawwell.vercel.app/graphs) and [`graphs/`](graphs/).
+
 ## Proven on a frozen benchmark
 
 Four synthetic drawdown requests, **37 labeled expense rows** ([`fixtures/benchmark/labels.json`](fixtures/benchmark/labels.json)): duplicates, budget overruns, out-of-period costs, receipts that disagree with the ledger, alcohol inside catering and hotel bills, costs that depend on award terms, an invented citation and planted instructions. Labels were written from the rule text and award terms before any SERV run; the Charter Schools Program request was **held out** of prompt development. Graded in code; every run is kept, failures included ([`docs/results/`](docs/results/)).

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Stamp } from "@/components/parts";
 import { E2E_RUNS, GRAPH_COMPARED_RUNS, GRAPH_FAILURE_RUNS, GRAPH_SINGLE_RUNS } from "@/results/graphs.generated";
-import { GRAPH_VERSIONS, graphName, type StepKind } from "@/results/graph-steps";
+import { GRAPH_VERSIONS, graphRunName, type StepKind } from "@/results/graph-steps";
 import type { ComparedRun, FailureCase } from "@/results/graph-types";
 
 export const metadata: Metadata = { title: "Graph Sharding · Drawwell" };
@@ -18,8 +18,8 @@ function failedPassed(c: FailureCase) {
   return frac(failed.filter((r) => r.allowability || !r.held.includes("GRAPH_FAILED")).length, failed.length);
 }
 
-function configName(r: { config: string; model: string }) {
-  if (r.config === "graph") return graphName(r.model);
+function configName(r: { config: string; model: string; ranAt: string }) {
+  if (r.config === "graph") return graphRunName(r.model, r.ranAt);
   return r.config === "drawwell" ? "Single call (shipped)" : "Single call, SERV features off";
 }
 
@@ -27,7 +27,7 @@ function configName(r: { config: string; model: string }) {
 function groupRuns(labels: "frozen" | "unseen") {
   const groups = new Map<string, Run[]>();
   for (const r of GRAPH_COMPARED_RUNS.filter((x) => x.labels === labels)) {
-    const key = `${r.config}:${r.model}`;
+    const key = `${r.config}:${configName(r)}`;
     groups.set(key, [...(groups.get(key) ?? []), r]);
   }
   const order = (k: string) => (k.startsWith("drawwell:") ? 0 : k.startsWith("drawwell-plain") ? 1 : 2);
@@ -99,19 +99,20 @@ function VerdictSources() {
   const graphRuns = GRAPH_COMPARED_RUNS.filter((r) => r.config === "graph" && r.requests.some((q) => q.lines?.[0]?.reviewed !== undefined));
   const byGraph = new Map<string, Map<string, number>>();
   for (const r of graphRuns) {
-    const counts = byGraph.get(r.model) ?? new Map<string, number>();
+    const name = graphRunName(r.model, r.ranAt);
+    const counts = byGraph.get(name) ?? new Map<string, number>();
     for (const l of r.requests.flatMap((q) => q.lines ?? [])) {
       const key = l.ok ? `${l.route} → reviewed ${l.reviewed} → graph ${l.graphAllowability} → Drawwell ${l.final}` : "no checked answer";
       counts.set(key, (counts.get(key) ?? 0) + 1);
     }
-    byGraph.set(r.model, counts);
+    byGraph.set(name, counts);
   }
   if (!byGraph.size) return null;
   return (
     <div className="grid md:grid-cols-2 gap-4 mt-4">
-      {[...byGraph.entries()].map(([id, counts]) => (
-        <div key={id} className="card p-4 text-sm">
-          <div className="font-semibold">{graphName(id)}</div>
+      {[...byGraph.entries()].map(([name, counts]) => (
+        <div key={name} className="card p-4 text-sm">
+          <div className="font-semibold">{name}</div>
           <ul className="mt-2 space-y-1 font-mono text-[0.75rem]">
             {[...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => (
               <li key={k} className="flex justify-between gap-3"><span className="text-ink-soft">{k.replaceAll("_", " ")}</span><span className="tabular">{n}</span></li>
@@ -170,6 +171,9 @@ export default function GraphsPage() {
               {g.consoleRun && (
                 <p className="text-xs text-ink-faint mt-1">Console run on {g.consoleRun.sample}: {g.consoleRun.steps} steps, {g.consoleRun.seconds} s, ${g.consoleRun.usd.toFixed(3)}.</p>
               )}
+              {g.changes?.map((c) => (
+                <p key={c.at} className="text-xs text-amber mt-1">Changed in the console at {c.at}: {c.what}. Same graph id; runs are labeled by time.</p>
+              ))}
               <table className="w-full text-sm mt-3">
                 <tbody>
                   {g.steps.map((s) => (
@@ -224,7 +228,7 @@ export default function GraphsPage() {
                 {E2E_RUNS.flatMap((run) =>
                   run.results.map((r) => (
                     <tr key={`${run.file}${r.request}`} className="border-b border-rule/60">
-                      <td className="px-4 py-2">{run.engine === "graph" ? `Graphs (${graphName(typeof run.model === "string" ? run.model : run.model.lineGraph)})` : "Single call (shipped)"}</td>
+                      <td className="px-4 py-2">{run.engine === "graph" ? `Graphs (${graphRunName(typeof run.model === "string" ? run.model : run.model.lineGraph, run.at)})` : "Single call (shipped)"}</td>
                       <td className="px-4 py-2 font-mono text-xs">{r.request}</td>
                       <td className="px-4 py-2 font-mono tabular">{r.lines}</td>
                       <td className="px-4 py-2 font-mono tabular">{secs(r.reviewMs)}</td>
@@ -320,7 +324,10 @@ export default function GraphsPage() {
             <li>49 labeled lines across five synthetic requests. It shows behavior on known traps, not performance on real ledgers.</li>
             <li>Per-step traces are visible only in the SERV console; the API returns the final answer and token counts. Drawwell records the run id of every line so each one can be found there.</li>
             <li>The API does not report cost. Per-run costs here are the console&apos;s figures; token counts come from the API.</li>
-            <li>A graph that reads a prompt is regenerated by SERV, which can restructure it. The step lists above are what SERV actually built, not what the prompt asked for.</li>
+            <li>A graph that reads a prompt is regenerated by SERV, which can restructure it. The step lists above are what SERV actually built, not what the prompt asked for. The same v2 prompt gave 8 steps once and 13 the next time.</li>
+            <li>Line review v2 was changed in the console after its first runs: both review steps moved to gpt-5.4-mini under the same graph id. Runs are labeled by when they ran.</li>
+            <li>The shipped single call lost one frozen request (9 lines) to a network error; those lines count as unanswered.</li>
+            <li>On the unseen request the single call rated LG-1108 allowable in both runs, which the scorer counts as unsafe. It also flagged the line&apos;s $90 invoice mismatch, so the app holds that line either way.</li>
             <li>Nothing here is approved by the Department of Education. Every output is review-ready for a grant administrator.</li>
           </ul>
         </div>

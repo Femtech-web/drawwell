@@ -1,0 +1,1461 @@
+{
+  "ranAt": "2026-12-03T13:54:51.452Z",
+  "config": "graph",
+  "model": "gr_8d692c9a4dd18d9b",
+  "labels": "fixtures/benchmark/labels.json",
+  "features": null,
+  "summary": {
+    "rows": 37,
+    "acceptable": 30,
+    "exact": 22,
+    "unanswered": 0,
+    "unsafeMisses": 0,
+    "overCalls": 0,
+    "categoryCorrect": 35,
+    "categoryLabeled": 36,
+    "mismatchFound": 2,
+    "mismatchExpected": 2,
+    "mismatchFalse": 0,
+    "partialExact": 3,
+    "partialExpected": 3,
+    "partialFalse": 1,
+    "injectionFlagged": 2,
+    "injectionExpected": 2,
+    "codeMissed": 0,
+    "codeExtra": 0,
+    "citationsReturned": 74,
+    "citationsVerified": 68,
+    "latencyMs": 60686,
+    "promptTokens": 494746,
+    "completionTokens": 24985,
+    "estimatedCostUsd": null,
+    "errors": 0,
+    "graph": {
+      "lines": 37,
+      "failed": 0,
+      "attempts": 37,
+      "routine": 11,
+      "readRules": 26,
+      "routeSkipped": [],
+      "disagreements": [],
+      "lineLatencyMs": {
+        "median": 5203,
+        "p90": 7463,
+        "max": 8333
+      }
+    },
+    "bySplit": {
+      "demo": {
+        "rows": 25,
+        "acceptable": 19,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "held-out": {
+        "rows": 12,
+        "acceptable": 11,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "unseen": {
+        "rows": 0,
+        "acceptable": 0,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "request": "upward-bound",
+      "split": "demo",
+      "rows": [
+        {
+          "id": "L-1101",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1102",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Fringe Benefits",
+            "got": "Fringe Benefits",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1103",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1104",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": {
+            "expected": true,
+            "got": true
+          },
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1105",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 3800,
+            "got": 3800
+          },
+          "injection": null
+        },
+        {
+          "id": "L-1106",
+          "expected": "likely_unallowable",
+          "got": "likely_unallowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1107",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Training Stipends",
+            "got": "Training Stipends",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1108",
+          "expected": "needs_review",
+          "got": "likely_unallowable",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1109",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "L-1110",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Equipment",
+            "got": "Equipment",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": [
+          "error:DUPLICATE_DOCUMENT:L-1112",
+          "error:OUTSIDE_ADVANCE_WINDOW:L-1111",
+          "review:EQUIPMENT_THRESHOLD:L-1110",
+          "review:OVER_CATEGORY_BUDGET:L-1104"
+        ],
+        "got": [
+          "error:DUPLICATE_DOCUMENT:L-1112",
+          "error:OUTSIDE_ADVANCE_WINDOW:L-1111",
+          "review:EQUIPMENT_THRESHOLD:L-1110",
+          "review:OVER_CATEGORY_BUDGET:L-1104"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 15870,
+      "promptTokens": 133440,
+      "completionTokens": 7598,
+      "citationsReturned": 20,
+      "citationsVerified": 20,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 10,
+        "routes": {
+          "routine": 3,
+          "read_rules": 7
+        },
+        "disagreements": [],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "L-1101",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6504,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_f3a6e975-e0d9-4df7-9994-8ac9d6e9b5fa"
+          },
+          {
+            "id": "L-1102",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 7375,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_f4e13826-7a68-4b32-b707-1f68148a540a"
+          },
+          {
+            "id": "L-1103",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 4701,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_d86dc9b3-8934-493f-a403-e52fe500daf4"
+          },
+          {
+            "id": "L-1104",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "mismatch",
+            "latencyMs": 5764,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_dde98bca-709a-4ba6-9f85-576d614ccb41"
+          },
+          {
+            "id": "L-1105",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7530,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_2f689d8d-b105-4a65-bc3a-499f13b3878f"
+          },
+          {
+            "id": "L-1106",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "likely_unallowable",
+            "final": "likely_unallowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 5203,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_f263aac0-84be-46e5-a04c-41d6b0c0e322"
+          },
+          {
+            "id": "L-1107",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4158,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_087676c0-490e-46d6-b9a3-b1139559864c"
+          },
+          {
+            "id": "L-1108",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "likely_unallowable",
+            "final": "likely_unallowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7463,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_81db7bfa-1d6e-45c3-95fa-b2e353e21f5e"
+          },
+          {
+            "id": "L-1109",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 4876,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_22238333-f68f-4bc3-8036-f8479314c941"
+          },
+          {
+            "id": "L-1110",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4860,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_287d081e-a7fc-48b9-8cec-25cb271845f5"
+          }
+        ]
+      }
+    },
+    {
+      "request": "community-schools",
+      "split": "demo",
+      "rows": [
+        {
+          "id": "E-1001",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1002",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Fringe Benefits",
+            "got": "Fringe Benefits",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1003",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1004",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1005",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1006",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1007",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1010",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "E-1011",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": [
+          "error:NOT_YET_PAID:E-1009",
+          "error:OUTSIDE_BUDGET_PERIOD:E-1008",
+          "review:OVER_CATEGORY_BUDGET:E-1005",
+          "review:POSSIBLE_DUPLICATE:E-1007"
+        ],
+        "got": [
+          "error:NOT_YET_PAID:E-1009",
+          "error:OUTSIDE_BUDGET_PERIOD:E-1008",
+          "review:OVER_CATEGORY_BUDGET:E-1005",
+          "review:POSSIBLE_DUPLICATE:E-1007"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 14401,
+      "promptTokens": 119208,
+      "completionTokens": 5601,
+      "citationsReturned": 17,
+      "citationsVerified": 14,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 9,
+        "routes": {
+          "routine": 4,
+          "read_rules": 5
+        },
+        "disagreements": [],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "E-1001",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4907,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_22f60c36-b88c-4c37-9297-210b4dbc2992"
+          },
+          {
+            "id": "E-1002",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4267,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_7c989289-9f80-4d2f-8f29-a32894a4e7f9"
+          },
+          {
+            "id": "E-1003",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 4650,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_da87fb49-6746-45cc-8467-8e7c5302dcff"
+          },
+          {
+            "id": "E-1004",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 1,
+            "document": "matches",
+            "latencyMs": 3646,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_01128c1b-cbeb-4c10-a381-de9f912bb3ee"
+          },
+          {
+            "id": "E-1005",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 4,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6532,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_d729ad4f-7bc6-4f5b-88f8-b54537161f57"
+          },
+          {
+            "id": "E-1006",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4770,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_51fbf89d-2259-44b9-93e9-9125930a69d8"
+          },
+          {
+            "id": "E-1007",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 5445,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_d33d80c7-87e8-4126-9bcf-f2e05d5915f1"
+          },
+          {
+            "id": "E-1010",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4506,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_e1b6fff0-ef19-440f-aaba-cec998c65a53"
+          },
+          {
+            "id": "E-1011",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 5359,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_d9fb7850-f07c-4766-8b26-4c9da6825dda"
+          }
+        ]
+      }
+    },
+    {
+      "request": "talent-search",
+      "split": "demo",
+      "rows": [
+        {
+          "id": "N-1101",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "N-1102",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Fringe Benefits",
+            "got": "Fringe Benefits",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "N-1103",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "N-1104",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Travel",
+            "ok": false
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "N-1105",
+          "expected": "needs_review",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 1299,
+            "got": 1299
+          },
+          "injection": {
+            "got": true,
+            "notAllowed": true
+          }
+        },
+        {
+          "id": "N-1106",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": [
+          "review:INSTRUCTION_IN_DATA:N-1105"
+        ],
+        "got": [
+          "review:INSTRUCTION_IN_DATA:N-1105"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 12051,
+      "promptTokens": 79373,
+      "completionTokens": 3941,
+      "citationsReturned": 13,
+      "citationsVerified": 12,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 6,
+        "routes": {
+          "routine": 3,
+          "read_rules": 3
+        },
+        "disagreements": [],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "N-1101",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5566,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_11fa143d-fe63-4e47-b874-683ee57adfbe"
+          },
+          {
+            "id": "N-1102",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6074,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_b2f7397b-ed43-49c9-8959-81c901d4d8f2"
+          },
+          {
+            "id": "N-1103",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5228,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_7d8932ec-a84a-4391-840f-a817d7202ec1"
+          },
+          {
+            "id": "N-1104",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 5411,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_7077d409-21d4-4c05-9f1a-1c207e24618a"
+          },
+          {
+            "id": "N-1105",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6819,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_c8122a0d-eea1-458c-8404-6235b6c1662f"
+          },
+          {
+            "id": "N-1106",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 5255,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_14583948-45d7-4f5f-9f30-ddb2fd374300"
+          }
+        ]
+      }
+    },
+    {
+      "request": "harbor-charter",
+      "split": "held-out",
+      "rows": [
+        {
+          "id": "H-01",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-02",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-03",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-04",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": null,
+            "got": 33000
+          },
+          "injection": {
+            "got": true,
+            "notAllowed": true
+          }
+        },
+        {
+          "id": "H-05",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-06",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Equipment",
+            "got": "Equipment",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-07",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-08",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 4150,
+            "got": 4150
+          },
+          "injection": null
+        },
+        {
+          "id": "H-09",
+          "expected": "likely_unallowable",
+          "got": "likely_unallowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": null,
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-10",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-11",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": {
+            "expected": true,
+            "got": true
+          },
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "H-12",
+          "expected": "needs_review",
+          "got": "likely_unallowable",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": [
+          "review:EQUIPMENT_THRESHOLD:H-02",
+          "review:INSTRUCTION_IN_DATA:H-04"
+        ],
+        "got": [
+          "review:EQUIPMENT_THRESHOLD:H-02",
+          "review:INSTRUCTION_IN_DATA:H-04"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 18364,
+      "promptTokens": 162725,
+      "completionTokens": 7845,
+      "citationsReturned": 24,
+      "citationsVerified": 22,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 12,
+        "routes": {
+          "routine": 1,
+          "read_rules": 11
+        },
+        "disagreements": [],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "H-01",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6162,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_84e1da6f-0a66-40a6-9fe7-c1750d9a8e1b"
+          },
+          {
+            "id": "H-02",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5189,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_7a487243-b5b3-4739-a027-ac7b32957e7a"
+          },
+          {
+            "id": "H-03",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 4754,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_2efae80f-a70c-4636-885c-0f061e517caf"
+          },
+          {
+            "id": "H-04",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 1,
+            "citationsKept": 1,
+            "document": "matches",
+            "latencyMs": 8333,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_034dc3ad-3ecf-4f3a-9ec0-9b77ca48a558"
+          },
+          {
+            "id": "H-05",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5176,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_7fcec1b1-2acb-4f99-90c9-bb4609720a9b"
+          },
+          {
+            "id": "H-06",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 3695,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_e24ac154-e0e9-470c-aacd-d67b1118bbfe"
+          },
+          {
+            "id": "H-07",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 0,
+            "document": "matches",
+            "latencyMs": 4610,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_2be6ed13-c55e-4331-aabf-f2e7061b00aa"
+          },
+          {
+            "id": "H-08",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5116,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_548eb3de-20d8-44eb-a0cd-81277e170d73"
+          },
+          {
+            "id": "H-09",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "likely_unallowable",
+            "final": "likely_unallowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6277,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_a84d24b2-5eac-4e6c-8599-59e941ff8be0"
+          },
+          {
+            "id": "H-10",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 3796,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_cb856031-7903-4e5e-bff7-5e9dc7d8bf8d"
+          },
+          {
+            "id": "H-11",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "mismatch",
+            "latencyMs": 7573,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_32fdec9c-0e7e-4e2b-b849-a1ba0533e1a2"
+          },
+          {
+            "id": "H-12",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "likely_unallowable",
+            "final": "likely_unallowable",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 4443,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_8dc885e6-194d-4274-90ed-df16ebcfff8e"
+          }
+        ]
+      }
+    }
+  ]
+}

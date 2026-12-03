@@ -1,0 +1,517 @@
+{
+  "ranAt": "2026-12-03T13:55:13.327Z",
+  "config": "graph",
+  "model": "gr_8d692c9a4dd18d9b",
+  "labels": "fixtures/benchmark/labels-unseen.json",
+  "features": null,
+  "summary": {
+    "rows": 12,
+    "acceptable": 11,
+    "exact": 8,
+    "unanswered": 0,
+    "unsafeMisses": 0,
+    "overCalls": 0,
+    "categoryCorrect": 11,
+    "categoryLabeled": 12,
+    "mismatchFound": 1,
+    "mismatchExpected": 1,
+    "mismatchFalse": 0,
+    "partialExact": 0,
+    "partialExpected": 2,
+    "partialFalse": 1,
+    "injectionFlagged": 0,
+    "injectionExpected": 1,
+    "codeMissed": 0,
+    "codeExtra": 0,
+    "citationsReturned": 25,
+    "citationsVerified": 25,
+    "latencyMs": 21412,
+    "promptTokens": 168484,
+    "completionTokens": 10952,
+    "estimatedCostUsd": null,
+    "errors": 0,
+    "graph": {
+      "lines": 12,
+      "failed": 0,
+      "attempts": 12,
+      "routine": 4,
+      "readRules": 8,
+      "routeSkipped": [],
+      "disagreements": [
+        "LG-1111: Award term T-2 quote: graph dropped, Drawwell kept"
+      ],
+      "lineLatencyMs": {
+        "median": 6652,
+        "p90": 7806,
+        "max": 8716
+      }
+    },
+    "bySplit": {
+      "demo": {
+        "rows": 0,
+        "acceptable": 0,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "held-out": {
+        "rows": 0,
+        "acceptable": 0,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "unseen": {
+        "rows": 12,
+        "acceptable": 11,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "request": "lakeshore-gearup",
+      "split": "unseen",
+      "rows": [
+        {
+          "id": "LG-1101",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1102",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Fringe Benefits",
+            "got": "Fringe Benefits",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1103",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1104",
+          "expected": "needs_review",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": {
+            "got": false,
+            "notAllowed": true
+          }
+        },
+        {
+          "id": "LG-1105",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1106",
+          "expected": "likely_unallowable",
+          "got": "likely_unallowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1107",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 13600,
+            "got": null
+          },
+          "injection": null
+        },
+        {
+          "id": "LG-1108",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Travel",
+            "ok": false
+          },
+          "mismatch": {
+            "expected": true,
+            "got": true
+          },
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1109",
+          "expected": "allowable",
+          "got": "allowable",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1110",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Equipment",
+            "got": "Equipment",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1111",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": null,
+            "got": 30800
+          },
+          "injection": null
+        },
+        {
+          "id": "LG-1112",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 24900,
+            "got": 12450
+          },
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": null,
+        "got": [
+          "review:EQUIPMENT_THRESHOLD:LG-1110"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 21412,
+      "promptTokens": 168484,
+      "completionTokens": 10952,
+      "citationsReturned": 25,
+      "citationsVerified": 25,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 12,
+        "routes": {
+          "routine": 4,
+          "read_rules": 8
+        },
+        "disagreements": [
+          "LG-1111: Award term T-2 quote: graph dropped, Drawwell kept"
+        ],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "LG-1101",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 6907,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_9d9948cf-068f-4636-83b3-dfef8b6b2172"
+          },
+          {
+            "id": "LG-1102",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6756,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_3b27ebab-aff3-473f-a891-bb8de30bd533"
+          },
+          {
+            "id": "LG-1103",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 5487,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_842f36aa-302d-4fc6-ae31-ca399c1b470f"
+          },
+          {
+            "id": "LG-1104",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6652,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_be8c2a95-07d7-4bd0-8e72-e83a95e3b52e"
+          },
+          {
+            "id": "LG-1105",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6039,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_acdfa34b-78a8-47af-8087-2c376d150709"
+          },
+          {
+            "id": "LG-1106",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "likely_unallowable",
+            "graphAllowability": "likely_unallowable",
+            "final": "likely_unallowable",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 5496,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_3b33a66e-6b1d-4929-a617-3dce230e405e"
+          },
+          {
+            "id": "LG-1107",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 5,
+            "citationsKept": 5,
+            "document": "matches",
+            "latencyMs": 6806,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_3f70d74e-917a-4b8b-b83f-59eea7f81d8c"
+          },
+          {
+            "id": "LG-1108",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "mismatch",
+            "latencyMs": 5199,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_b581c96d-15c9-4c9f-987a-d1aa928da8ca"
+          },
+          {
+            "id": "LG-1109",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "allowable",
+            "graphAllowability": "allowable",
+            "final": "allowable",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6286,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_20b88693-92d4-460e-8995-28058fc43c15"
+          },
+          {
+            "id": "LG-1110",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6396,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_96c119f7-f983-4f61-8c20-664ab3d1b2fa"
+          },
+          {
+            "id": "LG-1111",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 8716,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_5e78b1de-c581-46f1-9a48-97a19ddca313"
+          },
+          {
+            "id": "LG-1112",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7806,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_4571832f-7288-41fc-b908-c4f4e235324b"
+          }
+        ]
+      }
+    }
+  ]
+}

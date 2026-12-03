@@ -9,6 +9,8 @@ export interface GraphVersion {
   steps: GraphStep[];
   consoleRun: { sample: string; steps: number; seconds: number; usd: number } | null;
   verdict: string;
+  /** Steps changed in the console after generation; the graph id stays the same, so runs are told apart by time. */
+  changes?: { at: string; label: string; what: string }[];
 }
 
 export const GRAPH_VERSIONS: GraphVersion[] = [
@@ -43,14 +45,17 @@ export const GRAPH_VERSIONS: GraphVersion[] = [
     role: "line-review",
     prompt: "graphs/line-review.prompt.txt",
     consoleRun: { sample: "business-class airfare (L-1108)", steps: 7, seconds: 5.8, usd: 0.002 },
-    verdict: "In use. Generated as written: eight steps, one routing decision, and the review agent makes the whole judgment.",
+    verdict: "In use. Generated as written: eight steps, one routing decision, and the review agent makes the whole judgment. As generated, its review steps held every clean line; with both review steps on gpt-5.4-mini they clear most of them.",
+    changes: [
+      { at: "2026-12-03T13:52:25Z", label: "review steps on gpt-5.4-mini", what: "quick_review and rule_review set to gpt-5.4-mini in the console" },
+    ],
     steps: [
       { name: "inventory", kind: "script", ms: 12, does: "Document presence, instruction-like lines, keyword flags, equipment threshold, must-read-rules flag" },
       { name: "read_document", kind: "agent", ms: 2800, does: "Copy the printed total and priced lines from the receipt" },
       { name: "check_document", kind: "script", ms: 22, does: "Keep only quotes found in the document; matches, mismatch or unverified" },
       { name: "route", kind: "decision", ms: 240, does: "routine or read_rules" },
-      { name: "quick_review", kind: "agent", ms: null, does: "Ordinary costs: category, allowability, citations", branch: "routine" },
-      { name: "rule_review", kind: "agent", ms: 2300, does: "Reads the rules and terms: category, allowability, partial line, citations", branch: "read_rules" },
+      { name: "quick_review", kind: "agent", ms: null, does: "Ordinary costs: category, allowability, citations. gpt-5.4-mini since the change", branch: "routine" },
+      { name: "rule_review", kind: "agent", ms: 2300, does: "Reads the rules and terms: category, allowability, partial line, citations. gpt-5.4-mini since the change", branch: "read_rules" },
       { name: "verify", kind: "script", ms: 24, does: "Citation, term and partial checks; downgrades; route override" },
       { name: "assemble", kind: "script", ms: 41, does: "Final answer, authority NONE" },
     ],
@@ -98,3 +103,11 @@ export const GRAPH_VERSIONS: GraphVersion[] = [
 ];
 
 export const graphName = (id: string) => GRAPH_VERSIONS.find((g) => g.id === id)?.name ?? id;
+
+/** The graph's name with the console change in effect when a run happened. */
+export function graphRunName(id: string, at: string) {
+  const g = GRAPH_VERSIONS.find((x) => x.id === id);
+  if (!g?.changes?.length) return graphName(id);
+  const change = g.changes.filter((c) => Date.parse(at) >= Date.parse(c.at)).at(-1);
+  return `${g.name}, ${change ? change.label : "as generated"}`;
+}

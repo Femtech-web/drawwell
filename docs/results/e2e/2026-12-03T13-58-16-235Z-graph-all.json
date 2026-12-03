@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-03T13:58:16.235Z",
+  "engine": "graph",
+  "model": {
+    "lineGraph": "gr_8d692c9a4dd18d9b",
+    "justifyGraph": "gr_9261ec0d2d37014e"
+  },
+  "features": null,
+  "results": [
+    {
+      "request": "upward-bound",
+      "lines": 10,
+      "blockedByCode": 2,
+      "reviewMs": 17990,
+      "justifyMs": 3739,
+      "totalMs": 21729,
+      "reviewTokens": {
+        "calls": 10,
+        "prompt": 133637,
+        "completion": 8206
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 4038,
+        "completion": 346
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "graph",
+        "graphSource": "draft",
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "community-schools",
+      "lines": 9,
+      "blockedByCode": 2,
+      "reviewMs": 16158,
+      "justifyMs": 3544,
+      "totalMs": 19702,
+      "reviewTokens": {
+        "calls": 9,
+        "prompt": 119199,
+        "completion": 5686
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 3993,
+        "completion": 240
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "graph",
+        "graphSource": "draft",
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "talent-search",
+      "lines": 6,
+      "blockedByCode": 0,
+      "reviewMs": 10959,
+      "justifyMs": 2362,
+      "totalMs": 13321,
+      "reviewTokens": {
+        "calls": 6,
+        "prompt": 79380,
+        "completion": 4143
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 3951,
+        "completion": 163
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "graph",
+        "graphSource": "draft",
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "harbor-charter",
+      "lines": 12,
+      "blockedByCode": 0,
+      "reviewMs": 18708,
+      "justifyMs": 3042,
+      "totalMs": 21750,
+      "reviewTokens": {
+        "calls": 12,
+        "prompt": 162715,
+        "completion": 7284
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 3990,
+        "completion": 232
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "graph",
+        "graphSource": "draft",
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "lakeshore-gearup",
+      "lines": 12,
+      "blockedByCode": 0,
+      "reviewMs": 22984,
+      "justifyMs": 3350,
+      "totalMs": 26334,
+      "reviewTokens": {
+        "calls": 12,
+        "prompt": 168255,
+        "completion": 11264
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 3998,
+        "completion": 303
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "graph",
+        "graphSource": "draft",
+        "passes": true,
+        "error": null
+      }
+    }
+  ]
+}

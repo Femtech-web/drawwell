@@ -15,16 +15,16 @@ The console API takes a browser session, not an API key, so graphs are created b
 
 1. New graph from a system prompt. Paste the prompt file.
 2. Paste the input schema and the output schema.
-3. Generate, then compare the steps SERV built with the prompt. SERV can restructure a prompt: from the first line-review prompt it built 15 steps instead of 8 and moved the allowability verdict into a decision step (see [`v1/STEPS.md`](v1/STEPS.md)). The current prompt pins the steps:
+3. Generate, then compare the steps SERV built with the prompt. A step's model can be changed afterwards by clicking the step in the console; the graph keeps its id. SERV can restructure a prompt: from the first line-review prompt it built 15 steps instead of 8 and moved the allowability verdict into a decision step (see [`v1/STEPS.md`](v1/STEPS.md)). The current prompt pins the steps:
 
    | Line review step | Kind | Model |
    |---|---|---|
    | inventory | script | none |
-   | read_document | agent | `gpt-6-luna`, low effort |
+   | read_document | agent | graph default |
    | check_document | script | none |
    | route | decision | Jev |
-   | quick_review | agent | `gpt-6-luna`, low effort |
-   | rule_review | agent | `gpt-5.4-mini`, medium effort |
+   | quick_review | agent | `gpt-5.4-mini`, set in the console after generation |
+   | rule_review | agent | `gpt-5.4-mini`, set in the console after generation |
    | verify | script | none |
    | assemble | script | none |
 
@@ -50,7 +50,7 @@ The console API takes a browser session, not an API key, so graphs are created b
 | Graph | Id | Status |
 |---|---|---|
 | Line review v1 | `gr_82f072a298a234f3` | Retired: answered needs_review on all 49 benchmark lines |
-| Line review v2 | `gr_8d692c9a4dd18d9b` | In use: 8 steps as written, one routing decision |
+| Line review v2 | `gr_8d692c9a4dd18d9b` | In use: 8 steps as written, one routing decision. As generated, its review steps held all 30 clean benchmark lines; at 2026-12-03 13:52 UTC `quick_review` and `rule_review` were set to `gpt-5.4-mini` in the console (same id), and runs after that clear most of them |
 | Line review v2, generated again | `gr_086d64fcac5…` | Not used: the same prompt generated again with `gpt-5.4-mini` as the default model came back as 13 steps with the verdict in decision steps, as in v1. Generation is not deterministic, so check the steps after every Generate |
 | Justification | `gr_9261ec0d2d37014e` | In use: 7 steps as written; draft, revision and template paths all ran live |
 
