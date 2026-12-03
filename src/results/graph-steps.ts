@@ -1,6 +1,6 @@
 // What SERV generated for each graph, copied from the console (step names, kinds, and times from one console run).
 export type StepKind = "script" | "agent" | "decision";
-export interface GraphStep { name: string; kind: StepKind; ms: number | null; does: string; addedBySERV?: boolean; branch?: string }
+export interface GraphStep { name: string; kind: StepKind; ms: number | null; does: string; addedBySERV?: boolean; branch?: string; model?: string }
 export interface GraphVersion {
   id: string;
   name: string;
@@ -68,12 +68,12 @@ export const GRAPH_VERSIONS: GraphVersion[] = [
     consoleRun: null,
     verdict: "In use. v2 with one change: the review steps also read the document text, with instruction-like lines withheld. Review steps on gpt-5.4-mini. Cleared 46 of 60 clean-line answers with no unsafe answer, chosen by the rule written before its results were read.",
     steps: [
-      { name: "inventory", kind: "script", ms: null, does: "As v2, plus review_text: the document with instruction-like lines withheld" },
-      { name: "read_document", kind: "agent", ms: null, does: "Copy the printed total and priced lines from the receipt" },
+      { name: "inventory", kind: "script", ms: null, does: "Document present, instruction-like lines, keyword flags, equipment threshold; the document with instruction-like lines withheld" },
+      { name: "read_document", kind: "agent", ms: null, does: "Copy the printed total and priced lines from the receipt", model: "graph default" },
       { name: "check_document", kind: "script", ms: null, does: "Keep only quotes found in the document; matches, mismatch or unverified" },
-      { name: "route", kind: "decision", ms: null, does: "routine or read_rules" },
-      { name: "quick_review", kind: "agent", ms: null, does: "Ordinary costs, reading review_text and the checked lines. gpt-5.4-mini", branch: "routine" },
-      { name: "rule_review", kind: "agent", ms: null, does: "Reads the rules, terms and review_text; partial only from a checked line. gpt-5.4-mini", branch: "read_rules" },
+      { name: "route", kind: "decision", ms: null, does: "routine or read_rules", model: "Jev" },
+      { name: "quick_review", kind: "agent", ms: null, does: "Ordinary costs: reads the document and the checked receipt lines", branch: "routine", model: "gpt-5.4-mini" },
+      { name: "rule_review", kind: "agent", ms: null, does: "Reads the rules, award terms and document; a partial only from a checked line", branch: "read_rules", model: "gpt-5.4-mini" },
       { name: "verify", kind: "script", ms: null, does: "Citation, term and partial checks; downgrades; route override" },
       { name: "assemble", kind: "script", ms: null, does: "Final answer, authority NONE" },
     ],
@@ -110,10 +110,10 @@ export const GRAPH_VERSIONS: GraphVersion[] = [
     verdict: "In use. Generated as written; draft, revision and template paths all ran live.",
     steps: [
       { name: "prepare", kind: "script", ms: 9, does: "Total and the exact \"Category $amount\" phrases" },
-      { name: "draft", kind: "agent", ms: 8200, does: "Write up to 255 characters" },
+      { name: "draft", kind: "agent", ms: 8200, does: "Write up to 255 characters", model: "gpt-6-luna" },
       { name: "check_draft", kind: "script", ms: 16, does: "Length, program, every category and amount, no extra categories, dates, no personal data" },
-      { name: "route", kind: "decision", ms: 215, does: "accept or revise" },
-      { name: "revise", kind: "agent", ms: null, does: "Fix exactly the failed checks", branch: "revise" },
+      { name: "route", kind: "decision", ms: 215, does: "accept or revise", model: "Jev" },
+      { name: "revise", kind: "agent", ms: null, does: "Fix exactly the failed checks", branch: "revise", model: "gpt-6-luna" },
       { name: "check_revision", kind: "script", ms: null, does: "The same six checks", branch: "revise" },
       { name: "finalize", kind: "script", ms: 23, does: "Draft, else revision, else template; review-ready, not approved" },
     ],

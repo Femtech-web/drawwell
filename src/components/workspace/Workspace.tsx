@@ -277,7 +277,7 @@ export function Workspace() {
                 review={review} excluded={excluded} reviewedRows={reviewedRows}
               />
               <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-3">
-                <button className="btn btn-primary" disabled={reviewing || !selected.size || status?.servConfigured === false} onClick={runReview}>
+                <button className="btn btn-primary whitespace-nowrap shrink-0" disabled={reviewing || !selected.size || status?.servConfigured === false} onClick={runReview}>
                   {reviewing ? `Reviewing… ${elapsed}s` : review ? "Run the review again" : "Run the review"}
                 </button>
                 <span className="text-sm text-ink-faint">
@@ -349,14 +349,17 @@ export function Workspace() {
               )}
             </div>
             {review?.calls.length ? (
-              <div className="card p-5 text-xs text-ink-soft space-y-1.5">
+              <div className="card p-5 text-xs text-ink-soft">
                 <div className="eyebrow mb-2">SERV calls</div>
-                {[...review.calls, ...(justification?.calls ?? [])].map((c, i) => (
-                  <div key={i} className="flex justify-between gap-2">
-                    <span className="font-mono truncate" title={`${c.modelId}${c.features.promptGuard ? " + prompt guard" : ""}${c.features.shadowAgent ? " + shadow agent" : ""}`}>
-                      {c.purpose}{c.outcome === "empty" ? " · empty, retried" : c.outcome === "error" ? " · failed, retried" : ""} · {c.modelId}{c.features.promptGuard ? " +guard" : ""}
-                    </span>
-                    <span className="tabular shrink-0">{(c.latencyMs / 1000).toFixed(1)}s</span>
+                {groupCalls([...review.calls, ...(justification?.calls ?? [])]).map((g) => (
+                  <div key={g.key} className="py-1 border-b border-rule/60 last:border-b-0">
+                    <div className="flex justify-between gap-2">
+                      <span className="font-medium text-ink">
+                        {g.purpose}{g.outcome === "empty" ? " · empty, retried" : g.outcome === "error" ? " · failed, retried" : ""}{g.count > 1 ? ` × ${g.count}` : ""}
+                      </span>
+                      <span className="tabular shrink-0">{g.min === g.max ? `${g.min.toFixed(1)}s` : `${g.min.toFixed(1)}–${g.max.toFixed(1)}s`}</span>
+                    </div>
+                    <div className="font-mono text-[0.68rem] text-ink-faint truncate" title={g.modelId}>{g.modelId}{g.guard ? " + prompt guard" : ""}{g.shadow ? " + shadow agent" : ""}</div>
                   </div>
                 ))}
                 {review.stats && (
@@ -421,6 +424,19 @@ const GRAPH_STEPS = [
   "One line-review graph run per line, four at a time: read the receipt, route, review against 2 CFR 200 and the award terms, verify",
   "Drawwell re-checks every answer: citations and document quotes word for word",
 ];
+
+/** One row per kind of SERV call, so ten line-review runs read as one entry with a time range. */
+function groupCalls(calls: ReviewResult["calls"]) {
+  const groups = new Map<string, { key: string; purpose: string; modelId: string; outcome: string; guard: boolean; shadow: boolean; count: number; min: number; max: number }>();
+  for (const c of calls) {
+    const key = `${c.purpose}|${c.modelId}|${c.outcome}|${c.features.promptGuard}|${c.features.shadowAgent}`;
+    const s = c.latencyMs / 1000;
+    const g = groups.get(key);
+    if (g) Object.assign(g, { count: g.count + 1, min: Math.min(g.min, s), max: Math.max(g.max, s) });
+    else groups.set(key, { key, purpose: c.purpose, modelId: c.modelId, outcome: c.outcome, guard: !!c.features.promptGuard, shadow: !!c.features.shadowAgent, count: 1, min: s, max: s });
+  }
+  return [...groups.values()];
+}
 
 function ReviewProgress({ elapsed, graph }: { elapsed: number; graph: boolean }) {
   return (
