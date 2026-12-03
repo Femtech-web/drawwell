@@ -1,0 +1,81 @@
+{
+  "graphId": "gr_8d692c9a4dd18d9b",
+  "kind": "line",
+  "input": "graphs/samples/line-review.business-class.json",
+  "at": "2026-12-03T13:08:34.841Z",
+  "status": "completed",
+  "responseId": "resp_09ebdeec-80fd-4614-9000-07f4033f33ef",
+  "requestId": "09ebdeec-80fd-4614-9000-07f4033f33ef",
+  "latencyMs": 6411,
+  "usage": {
+    "promptTokens": 13422,
+    "completionTokens": 554,
+    "totalTokens": 13976
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1108",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Travel",
+      "allowability": "needs_review",
+      "reason": "Airfare is a travel cost, but the record does not establish that it meets the award’s lowest-available-coach requirement or the recipient’s travel policy.",
+      "citations": [
+        {
+          "section": "200.475",
+          "quote": "The method used must be consistent with those normally allowed in like circumstances in the recipient's or subrecipient's other activities and in accordance with the recipient's or subrecipient's established written policies.",
+          "kept": true
+        },
+        {
+          "section": "200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "kept": true
+        }
+      ],
+      "term_refs": [
+        {
+          "term_id": "T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "kept": true
+        }
+      ],
+      "partial_quote": null,
+      "partial_cents": null,
+      "partial_reason": null,
+      "partial_kept": false,
+      "missing_information": "The fare class and evidence that the ticket complied with the written travel policy, including any documented medical need, would settle allowability.",
+      "would_change": "Evidence that the fare met the lowest-available-coach limit or qualified for the documented medical-need exception would support allowability."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "matches",
+      "document_total_cents": 68420,
+      "document_total_quote": "Total charged                                        $684.20",
+      "document_difference_cents": null,
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": true,
+      "citations_kept": 2,
+      "citations_dropped": 0,
+      "kept_lines": [
+        {
+          "quote": "Fare                                                 612.00",
+          "amount_cents": 61200,
+          "item": "Fare"
+        },
+        {
+          "quote": "Taxes and fees                                        72.20",
+          "amount_cents": 7220,
+          "item": "Taxes and fees"
+        }
+      ]
+    },
+    "authority": "NONE"
+  }
+}

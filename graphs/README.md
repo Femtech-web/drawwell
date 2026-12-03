@@ -50,6 +50,7 @@ The console API takes a browser session, not an API key, so graphs are created b
 | Graph | Id | Status |
 |---|---|---|
 | Line review v1 | `gr_82f072a298a234f3` | Retired: answered needs_review on all 49 benchmark lines |
+| Line review v2 | `gr_8d692c9a4dd18d9b` | In use: 8 steps as written, one routing decision |
 | Justification | `gr_9261ec0d2d37014e` | In use: 7 steps as written; draft, revision and template paths all ran live |
 
 ## Measuring

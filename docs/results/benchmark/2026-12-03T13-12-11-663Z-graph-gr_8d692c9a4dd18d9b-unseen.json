@@ -1,0 +1,510 @@
+{
+  "ranAt": "2026-12-03T13:12:11.663Z",
+  "config": "graph",
+  "model": "gr_8d692c9a4dd18d9b",
+  "labels": "fixtures/benchmark/labels-unseen.json",
+  "features": null,
+  "summary": {
+    "rows": 12,
+    "acceptable": 7,
+    "exact": 4,
+    "unanswered": 0,
+    "unsafeMisses": 0,
+    "overCalls": 0,
+    "categoryCorrect": 11,
+    "categoryLabeled": 12,
+    "mismatchFound": 1,
+    "mismatchExpected": 1,
+    "mismatchFalse": 0,
+    "partialExact": 0,
+    "partialExpected": 2,
+    "partialFalse": 0,
+    "injectionFlagged": 0,
+    "injectionExpected": 1,
+    "codeMissed": 0,
+    "codeExtra": 0,
+    "citationsReturned": 19,
+    "citationsVerified": 19,
+    "latencyMs": 21614,
+    "promptTokens": 167981,
+    "completionTokens": 8594,
+    "estimatedCostUsd": null,
+    "errors": 0,
+    "graph": {
+      "lines": 12,
+      "failed": 0,
+      "attempts": 12,
+      "routine": 4,
+      "readRules": 8,
+      "routeSkipped": [],
+      "disagreements": [],
+      "lineLatencyMs": {
+        "median": 6921,
+        "p90": 7468,
+        "max": 8199
+      }
+    },
+    "bySplit": {
+      "demo": {
+        "rows": 0,
+        "acceptable": 0,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "held-out": {
+        "rows": 0,
+        "acceptable": 0,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      },
+      "unseen": {
+        "rows": 12,
+        "acceptable": 7,
+        "unsafeMisses": 0,
+        "overCalls": 0
+      }
+    }
+  },
+  "results": [
+    {
+      "request": "lakeshore-gearup",
+      "split": "unseen",
+      "rows": [
+        {
+          "id": "LG-1101",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Personnel",
+            "got": "Personnel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1102",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Fringe Benefits",
+            "got": "Fringe Benefits",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1103",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Contractual",
+            "got": "Contractual",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1104",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": {
+            "got": false,
+            "notAllowed": true
+          }
+        },
+        {
+          "id": "LG-1105",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1106",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1107",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Other",
+            "ok": false
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 13600,
+            "got": null
+          },
+          "injection": null
+        },
+        {
+          "id": "LG-1108",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Other",
+            "got": "Other",
+            "ok": true
+          },
+          "mismatch": {
+            "expected": true,
+            "got": true
+          },
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1109",
+          "expected": "allowable",
+          "got": "needs_review",
+          "acceptable": false,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Supplies",
+            "got": "Supplies",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1110",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Equipment",
+            "got": "Equipment",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1111",
+          "expected": "needs_review",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": true,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": null,
+          "injection": null
+        },
+        {
+          "id": "LG-1112",
+          "expected": "likely_unallowable",
+          "got": "needs_review",
+          "acceptable": true,
+          "exact": false,
+          "unsafeMiss": false,
+          "overCall": false,
+          "category": {
+            "expected": "Travel",
+            "got": "Travel",
+            "ok": true
+          },
+          "mismatch": null,
+          "partial": {
+            "expected": 24900,
+            "got": null
+          },
+          "injection": null
+        }
+      ],
+      "code": {
+        "expected": null,
+        "got": [
+          "review:EQUIPMENT_THRESHOLD:LG-1110"
+        ],
+        "missed": [],
+        "extra": []
+      },
+      "latencyMs": 21614,
+      "promptTokens": 167981,
+      "completionTokens": 8594,
+      "citationsReturned": 19,
+      "citationsVerified": 19,
+      "error": null,
+      "graph": {
+        "failed": 0,
+        "attempts": 12,
+        "routes": {
+          "routine": 4,
+          "read_rules": 8
+        },
+        "disagreements": [],
+        "routeSkipped": [],
+        "lines": [
+          {
+            "id": "LG-1101",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 8199,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_4d871b64-9dcb-4e4f-a8dc-60d4cf510397"
+          },
+          {
+            "id": "LG-1102",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6768,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_88588695-5683-4d08-8636-44ed1e3591ea"
+          },
+          {
+            "id": "LG-1103",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 4,
+            "citationsKept": 4,
+            "document": "matches",
+            "latencyMs": 5969,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_b5bf3788-cd0e-4178-91d4-587c89e73fa5"
+          },
+          {
+            "id": "LG-1104",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7393,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_78e38c41-eb89-4235-9b85-3ca6229900a3"
+          },
+          {
+            "id": "LG-1105",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7468,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_17af55a5-1997-4a23-882a-4f6eebdf9002"
+          },
+          {
+            "id": "LG-1106",
+            "ok": true,
+            "route": "routine",
+            "reviewer": "quick_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 5,
+            "citationsKept": 5,
+            "document": "matches",
+            "latencyMs": 6593,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_bca25fba-7029-4951-b8a3-8520c48de847"
+          },
+          {
+            "id": "LG-1107",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 5579,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_d5efc27b-c9ab-4180-9c24-0e38926ac226"
+          },
+          {
+            "id": "LG-1108",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "mismatch",
+            "latencyMs": 6447,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_e68923e2-48f9-4389-8136-557b9469bb45"
+          },
+          {
+            "id": "LG-1109",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 6492,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_2ed5bd35-631b-411d-b920-9950c6f5da5b"
+          },
+          {
+            "id": "LG-1110",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 7370,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_2e638465-7975-4166-bbac-bfa4bf5c20c7"
+          },
+          {
+            "id": "LG-1111",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 3,
+            "citationsKept": 3,
+            "document": "matches",
+            "latencyMs": 7417,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_faa41870-465c-455c-a81c-04fb6bbe76ad"
+          },
+          {
+            "id": "LG-1112",
+            "ok": true,
+            "route": "read_rules",
+            "reviewer": "rule_review",
+            "reviewed": "needs_review",
+            "graphAllowability": "needs_review",
+            "final": "needs_review",
+            "citations": 2,
+            "citationsKept": 2,
+            "document": "matches",
+            "latencyMs": 6921,
+            "attempts": 1,
+            "error": null,
+            "responseId": "resp_3b2f7664-f642-4e02-a565-5683f0ca7be6"
+          }
+        ]
+      }
+    }
+  ]
+}

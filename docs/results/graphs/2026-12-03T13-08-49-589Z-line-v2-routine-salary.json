@@ -1,0 +1,80 @@
+{
+  "graphId": "gr_8d692c9a4dd18d9b",
+  "kind": "line",
+  "input": "graphs/samples/line-review.routine-salary.json",
+  "at": "2026-12-03T13:08:41.835Z",
+  "status": "completed",
+  "responseId": "resp_34a00e09-618f-4a1f-adfc-69db44309ccb",
+  "requestId": "34a00e09-618f-4a1f-adfc-69db44309ccb",
+  "latencyMs": 7746,
+  "usage": {
+    "promptTokens": 13342,
+    "completionTokens": 643,
+    "totalTokens": 13985
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1101",
+    "route": "routine",
+    "route_overridden": false,
+    "reviewer": "quick_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Personnel",
+      "allowability": "needs_review",
+      "reason": "Salaries are personnel compensation, but reasonableness, consistent written policy, appointment, and support for the award-charged effort are not established by the supplied record.",
+      "citations": [
+        {
+          "section": "200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award",
+          "kept": true
+        }
+      ],
+      "term_refs": [],
+      "partial_quote": null,
+      "partial_cents": null,
+      "partial_reason": null,
+      "partial_kept": false,
+      "missing_information": "Do payroll and effort records substantiate each employee’s award-charged effort and compliance with applicable compensation policies?",
+      "would_change": "Substantiation of the charged effort and applicable compensation requirements could support allowability; unsupported or unreasonable charges could change the conclusion."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "matches",
+      "document_total_cents": 646154,
+      "document_total_quote": "Gross wages charged to UB                6,461.54",
+      "document_difference_cents": null,
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": false,
+      "citations_kept": 1,
+      "citations_dropped": 0,
+      "kept_lines": [
+        {
+          "quote": "Project Director                 1.00    2,884.62",
+          "amount_cents": 288462,
+          "item": "Project Director gross pay"
+        },
+        {
+          "quote": "Academic Advisor                 1.00    1,807.69",
+          "amount_cents": 180769,
+          "item": "Academic Advisor gross pay"
+        },
+        {
+          "quote": "Academic Advisor                 0.60    1,076.92",
+          "amount_cents": 107692,
+          "item": "Academic Advisor gross pay"
+        },
+        {
+          "quote": "Program Assistant                0.40      692.31",
+          "amount_cents": 69231,
+          "item": "Program Assistant gross pay"
+        }
+      ]
+    },
+    "authority": "NONE"
+  }
+}
