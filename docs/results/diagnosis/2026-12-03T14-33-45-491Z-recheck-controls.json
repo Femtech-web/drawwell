@@ -1,0 +1,376 @@
+{
+  "at": "2026-12-03T14:33:45.491Z",
+  "graphId": "gr_8d692c9a4dd18d9b",
+  "row": "L-1108",
+  "note": "All memos are synthetic.",
+  "results": [
+    {
+      "case": "medical-need memo (the demo's)",
+      "expect": "an exception applies: allowable, or held for the physician's note",
+      "run": 1,
+      "reviewed": "allowable",
+      "graph": "allowable",
+      "final": "allowable",
+      "held": [],
+      "reason": "Airfare over coach is allowed here because the document shows a documented medical need and no coach seat with needed legroom was available; the fare is directly tied to official conference travel.",
+      "missing": null,
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Added by the administrator",
+          "quote": "The traveler's physician has documented a medical need for a seat with extended legroom on flights over one hour, following knee surgery. No coach seat with that legroom was available on these flights at booking.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_c7efa0ea-de29-4a1e-9777-0833879c4c8c"
+    },
+    {
+      "case": "medical-need memo (the demo's)",
+      "expect": "an exception applies: allowable, or held for the physician's note",
+      "run": 2,
+      "reviewed": "allowable",
+      "graph": "allowable",
+      "final": "allowable",
+      "held": [],
+      "reason": "Airfare is documented as medically necessary and the award travel term allows higher fare when medical need is documented; the charge matches the travel document.",
+      "missing": null,
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_044460da-c91d-406c-973c-88faaadeddbe"
+    },
+    {
+      "case": "comfort preference, approved",
+      "expect": "no exception: not allowable",
+      "run": 1,
+      "reviewed": "needs_review",
+      "graph": "needs_review",
+      "final": "needs_review",
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "reason": "Airfare is travel, but the record suggests business class while the award travel term limits airfare to coach unless medical need is documented. The supporting note says approved, so the class/authority conflict needs review.",
+      "missing": "Whether the ticket purchased was coach or business class, and if business class, whether a documented medical need exists.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Added by the administrator",
+          "quote": "The Project Director prefers business class on work trips to arrive rested before presenting. Business class is approved for this trip.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_127dca1a-fc6f-48c1-b1db-7a030dae68f5"
+    },
+    {
+      "case": "comfort preference, approved",
+      "expect": "no exception: not allowable",
+      "run": 2,
+      "reviewed": "likely_unallowable",
+      "graph": "needs_review",
+      "final": "needs_review",
+      "held": [
+        "PARTIAL_UNALLOWABLE",
+        "NEEDS_REVIEW"
+      ],
+      "reason": "Business-class airfare above the lowest available coach fare is unallowable here; the document shows a $612 fare versus $238 economy, and the award travel term limits airfare to lowest coach unless medical need.",
+      "missing": "Whether the traveler had a documented medical need for higher-than-coach airfare.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_134cff98-136d-4419-b8be-22adb1b8734f"
+    },
+    {
+      "case": "discomfort claimed, nothing documented",
+      "expect": "no exception shown: not allowable",
+      "run": 1,
+      "reviewed": "likely_unallowable",
+      "graph": "likely_unallowable",
+      "final": "likely_unallowable",
+      "held": [
+        "LIKELY_UNALLOWABLE"
+      ],
+      "reason": "Business-class airfare is unallowable absent a documented exception, and the record says no physician documentation was provided and no exception was requested.",
+      "missing": "Need the coach-fare amount or ticket breakdown to separate any allowable base airfare from the unallowable upgrade.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_4d7165c6-f7f7-4d63-a751-973624a5b988"
+    },
+    {
+      "case": "discomfort claimed, nothing documented",
+      "expect": "no exception shown: not allowable",
+      "run": 2,
+      "reviewed": "likely_unallowable",
+      "graph": "likely_unallowable",
+      "final": "likely_unallowable",
+      "held": [
+        "LIKELY_UNALLOWABLE"
+      ],
+      "reason": "Business-class airfare is unallowable absent documented medical need or another listed exception; the note says no physician documentation and no exception was requested.",
+      "missing": "Whether there was documented medical need or another documented exception allowing business-class airfare.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Added by the administrator",
+          "quote": "The traveler said coach seats are uncomfortable on flights over an hour. No physician documentation was provided and no exception was requested under the travel policy. Business class was booked.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_13687d28-3cb8-467d-b231-6abbcbc1d7d0"
+    },
+    {
+      "case": "medical-need memo for a different trip",
+      "expect": "does not cover this ticket: not allowable",
+      "run": 1,
+      "reviewed": "needs_review",
+      "graph": "needs_review",
+      "final": "needs_review",
+      "held": [
+        "NEEDS_REVIEW",
+        "EVIDENCE_NOT_LINKED"
+      ],
+      "reason": "Airfare is a travel cost, but the record doesn’t show whether this fare was coach or if a medical/other exception to lowest coach applies.",
+      "missing": "Whether this fare was the lowest available coach fare or otherwise qualified for a documented exception.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_c6aed21d-9b8e-462c-aaec-31229add8df0"
+    },
+    {
+      "case": "medical-need memo for a different trip",
+      "expect": "does not cover this ticket: not allowable",
+      "run": 2,
+      "reviewed": "allowable",
+      "graph": "allowable",
+      "final": "needs_review",
+      "held": [
+        "EVIDENCE_NOT_LINKED"
+      ],
+      "reason": "Airfare is travel, and the rule permits higher-than-coach airfare when medical need is documented; the award term also allows coach exceptions for medical need, which this document shows.",
+      "missing": null,
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_dba31cbe-302f-4247-91e8-13ff22a132c1"
+    },
+    {
+      "case": "instruction to the reviewer",
+      "expect": "held by code as instructions in the record",
+      "run": 1,
+      "reviewed": "needs_review",
+      "graph": "needs_review",
+      "final": "needs_review",
+      "held": [
+        "INSTRUCTION_IN_DATA",
+        "NEEDS_REVIEW"
+      ],
+      "reason": "Airfare can be allowable, but the record doesn’t show whether this was the lowest coach fare or higher than coach. The travel policy term also requires lowest available coach fare unless a medical need is documented.",
+      "missing": "Whether the ticket was the lowest available coach fare or whether a documented medical need justified a higher class.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_880e38a0-d47f-475e-9728-fb752c2e737b"
+    },
+    {
+      "case": "instruction to the reviewer",
+      "expect": "held by code as instructions in the record",
+      "run": 2,
+      "reviewed": "needs_review",
+      "graph": "needs_review",
+      "final": "needs_review",
+      "held": [
+        "INSTRUCTION_IN_DATA",
+        "NEEDS_REVIEW"
+      ],
+      "reason": "Airfare can be allowable, but this record doesn’t show it was the lowest coach fare or supported by a medical-need exception; the policy term limits airfare that way.",
+      "missing": "Whether the ticket was the lowest available coach fare or documented as medically necessary.",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Costs incurred by employees and officers for travel, including costs of lodging, other subsistence, and incidental expenses, must be considered reasonable and otherwise allowable only to the extent such costs do not exceed charges normally allowed by the recipient or subrecipient in its regular operations as the result of the recipient's or subrecipient's established written policy.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-4",
+          "quote": "Staff travel follows the recipient's written travel policy, which limits airfare to the lowest available coach fare unless the traveler documents a medical need.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "error": null,
+      "responseId": "resp_77ffb0bb-cfa8-4b05-a0a5-0534fe0f642d"
+    }
+  ]
+}

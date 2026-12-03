@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { recheckLine, reviewWithGraph } from "@/engine/graph-review";
+import { namesLine, recheckLine, reviewWithGraph } from "@/engine/graph-review";
+import { SAMPLE_EVIDENCE } from "@/samples/evidence";
 import { sampleInput } from "@/samples";
 
 const GRAPH = "gr_test1234567";
@@ -124,5 +125,32 @@ describe("re-check with added evidence", () => {
     const sent = sentInput(fetchMock);
     expect(sent.document_text).toBe(corrected.text);
     expect(sent.award_terms.some((t: { id: string }) => t.id === "ADDED")).toBe(false);
+  });
+});
+
+describe("added evidence must name the cost", () => {
+  const input = sampleInput("upward-bound");
+  const row = input.ledger.find((r) => r.id === "L-1108")!;
+  const itinerary = input.documents.find((d) => d.id === row.documentId)!.text;
+  const memo = SAMPLE_EVIDENCE["upward-bound:L-1108"];
+  const otherTrip = memo.text.replaceAll("10/30/2026", "02/20/2026").replace("11/09/2026 to 11/11/2026", "03/02/2026 to 03/04/2026");
+
+  it("accepts a memo that names the trip's dates and rejects one about another trip", () => {
+    expect(namesLine(memo.text, row, itinerary, input.award.awardNumber)).toBe(true);
+    expect(namesLine(otherTrip, row, itinerary, input.award.awardNumber)).toBe(false);
+    expect(namesLine(`${otherTrip}\nConfirmation 7731QX`, row, itinerary, input.award.awardNumber)).toBe(true);
+    expect(namesLine(`${otherTrip}\nAward ${input.award.awardNumber}`, row, itinerary, input.award.awardNumber)).toBe(false);
+  });
+
+  it("holds the line when the graph clears it on a memo that does not name it", async () => {
+    vi.stubEnv("SERV_API_KEY", "test-key");
+    const airfare = "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:";
+    mockGraph((rowId) => respond(answer(rowId, { route: "read_rules", reviewer: "rule_review" }, { best_category: "Travel", citations: [{ section: "200.475", quote: airfare, kept: true }] })));
+    const linked = await recheckLine(input, "L-1108", memo, GRAPH);
+    expect(linked.explanations?.["L-1108"].finalAllowability).toBe("allowable");
+    const r = await recheckLine(input, "L-1108", { ...memo, text: otherTrip }, GRAPH);
+    expect(r.explanations?.["L-1108"].finalAllowability).toBe("needs_review");
+    expect(r.assessments["L-1108"].allowability).toBe("needs_review");
+    expect(r.findings.some((f) => f.code === "EVIDENCE_NOT_LINKED")).toBe(true);
   });
 });

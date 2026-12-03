@@ -263,6 +263,7 @@ function Comparison({ rowId, before, entry }: { rowId: string; before: LineExpla
   }
   const after = entry.result.explanations?.[rowId];
   const blocked = entry.result.findings.filter((f) => f.severity === "error" && f.rowIds.includes(rowId));
+  const unlinked = entry.result.findings.find((f) => f.code === "EVIDENCE_NOT_LINKED" && f.rowIds.includes(rowId));
   const a = before.finalAllowability;
   const b = after?.finalAllowability ?? null;
   const changed = a !== b;
@@ -294,6 +295,7 @@ function Comparison({ rowId, before, entry }: { rowId: string; before: LineExpla
         <p className="mt-2 text-sm text-amber">The conclusion moved without a new verified source. Treat it as a judgment call.</p>
       )}
       {blocked.length > 0 && <p className="mt-2 text-sm text-seal">Still blocked by code: {blocked.map((f) => f.title).join("; ")}.</p>}
+      {unlinked && <p className="mt-2 text-sm text-seal">{unlinked.title}. {unlinked.detail}</p>}
       {after?.agent?.missingInformation && <p className="mt-2 text-sm">Still missing: {after.agent.missingInformation}</p>}
       <p className="mt-2 text-xs text-ink-faint">The administrator added this evidence; Drawwell verified quotes against it but not where it came from. Your decision above still applies.</p>
     </div>

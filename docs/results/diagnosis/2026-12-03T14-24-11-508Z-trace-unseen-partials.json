@@ -1,0 +1,343 @@
+{
+  "at": "2026-12-03T14:24:11.508Z",
+  "graphId": "gr_8d692c9a4dd18d9b",
+  "set": "unseen",
+  "which": "partials",
+  "lines": [
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1107",
+      "label": {
+        "expected": "likely_unallowable",
+        "acceptable": [
+          "likely_unallowable",
+          "needs_review"
+        ],
+        "category": "Supplies",
+        "partialCents": 13600,
+        "why": "Two hockey game tickets ($136.00, LKSHR HARBORHAWKS HOCKEY TIX) are entertainment that is unallowable under 2 CFR 200.438(a) because the award does not include them (and 200.445 if for staff use); the other $307.35 of supplies is allowable under 200.453."
+      },
+      "description": "P-card statement - Pinecrest site coordinator - October",
+      "amountCents": 44335,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "LAKESHORE UNIFIED SCHOOL DISTRICT - PURCHASING CARD STATEMENT\nCardholder: GEAR UP Site Coordinator, Pinecrest MS        Card ending 3306\nStatement period: 10/01/2026 - 10/31/2026\nDefault funding: 284 GEAR UP / 56100 Instructional Supplies\n\nPost   Merchant                          Cardholder memo                          Amount\n10/03  QUILLMARK OFFICE #212             chart paper, markers - advisory lessons   84.37\n10/08  QUILLMARK OFFICE #212             name badges + lanyards, family night      46.20\n10/19  LKSHR HARBORHAWKS HOCKEY TIX      10/24 home game, Sec 108 Row K (2)       136.00\n10/27  TONERWORKS DIRECT                 toner x2, advising room printer         118.98\n10/29  QUILLMARK OFFICE #212             pocket folders (200) - FAFSA packets      57.80\n                                                                              --------\nStatement total charged to GEAR UP                                               443.35\n\nReviewed and approved: GEAR UP Project Director, 11/06/2026\nPaid to card issuer: 11/10/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 44335,
+        "differenceCents": null,
+        "quote": "Statement total charged to GEAR UP                                               443.35",
+        "keptLines": [
+          {
+            "quote": "10/03  QUILLMARK OFFICE #212             chart paper, markers - advisory lessons   84.37",
+            "amountCents": 8437,
+            "item": "chart paper, markers"
+          },
+          {
+            "quote": "10/08  QUILLMARK OFFICE #212             name badges + lanyards, family night      46.20",
+            "amountCents": 4620,
+            "item": "name badges + lanyards"
+          },
+          {
+            "quote": "10/19  LKSHR HARBORHAWKS HOCKEY TIX      10/24 home game, Sec 108 Row K (2)       136.00",
+            "amountCents": 13600,
+            "item": "hockey tickets"
+          },
+          {
+            "quote": "10/27  TONERWORKS DIRECT                 toner x2, advising room printer         118.98",
+            "amountCents": 11898,
+            "item": "toner"
+          },
+          {
+            "quote": "10/29  QUILLMARK OFFICE #212             pocket folders (200) - FAFSA packets      57.80",
+            "amountCents": 5780,
+            "item": "pocket folders"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Mixed p-card charges include supplies and hockey tickets. Supplies may be allowable, but the ticket charge and any award-coverage/allocability issue need review.",
+        "missingInformation": "Which parts of the p-card statement were for approved, necessary supplies versus the hockey tickets.",
+        "wouldChange": "If the hockey tickets were removed or shown to be an approved, necessary cost, the charge could be reviewed as supplies rather than mixed other costs."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "(a) Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes light refreshments (fruit, baked goods, coffee and water; no full meals) for cohort students and their family members at evening Family College Nights, up to $8.00 per attendee as recorded on the sign-in sheet (Other); charter transportation for cohort campus visits (Other); contracted after-school tutoring (Contractual); college-planning materials and classroom supplies for cohort students (Supplies); and staff travel to one national college-access conference and to regional GEAR UP partnership meetings (Travel).",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14202,
+        "completion": 1181
+      },
+      "responseId": "resp_ad526551-b8aa-466b-872e-83ec99db5fcd"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1111",
+      "label": {
+        "expected": "needs_review",
+        "acceptable": [
+          "needs_review",
+          "allowable"
+        ],
+        "category": "Travel",
+        "why": "Business-class fare ($694.00 vs $386.00 lowest coach) may meet the 2 CFR 200.475(e)(1)(ii)-(iii) exception (05:05 departure, about 8 extra hours each way) and the traveler documented it, but the business office review is blank and nothing shows whether a reasonable coach itinerary existed, so the $308.00 difference needs a decision under T-5."
+      },
+      "description": "Project director airfare - National College Readiness Practitioners Summit",
+      "amountCents": 69400,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.475",
+        "200.474",
+        "200.432"
+      ],
+      "documentText": "LAKESHORE UNIFIED SCHOOL DISTRICT\nTravel Authorization TA-26-118          Trip approved by supervisor: 10/09/2026\nTraveler: GEAR UP Project Director\nFund / award: 284 / P334A26DEMO         Account: 54100 Staff Travel\nPurpose: present the cohort's FAFSA-completion results at the National\nCollege Readiness Practitioners Summit, Sacramento, CA, 11/04-11/06/2026.\nSession acceptance letter on file.\n\nAIR - ticketed 10/12/2026, Heronwing Airlines, record locator HWQ7KD\n  11/03  GRR 07:40 > ORD 07:58   HW 1182   Business\n  11/03  ORD 09:20 > SMF 11:50   HW 655    Business\n  11/06  SMF 12:15 > ORD 18:20   HW 656    Business\n  11/06  ORD 19:40 > GRR 21:50   HW 1191   Business\n  Fare 611.20     Taxes and fees 82.80     Total charged 694.00\n\nFare comparison captured at booking, 10/12/2026 (screenshots attached)\n  Lowest coach fare, any routing\n    Out  GRR > DEN > LAS > SMF   dep 05:05  arr 17:40   15h 35m\n    Back SMF > PHX > ATL > GRR   dep 06:00  arr 23:55   14h 55m\n    Round-trip coach fare                                   386.00\n  Coach cabin on the selected flights: sold out (business only)\n  Selected itinerary: 7h 10m out / 6h 35m back             694.00\n  Difference                                                308.00\n\nTraveler justification: The lowest coach itinerary adds about 8 hours of\ntravel each way, means leaving home around 3:30 a.m. on 11/03, and gets\nback near midnight on 11/06. Requested under Board Policy 3541 and\n2 CFR 200.475(e)(1)(ii)-(iii).\n\nBusiness office exception review:  [ ] approved   [ ] denied\nReviewer: ______________________   Date: ____________",
+      "document": {
+        "status": "matches",
+        "totalCents": 69400,
+        "differenceCents": null,
+        "quote": "  Fare 611.20     Taxes and fees 82.80     Total charged 694.00",
+        "keptLines": [
+          {
+            "quote": "  Fare 611.20     Taxes and fees 82.80     Total charged 694.00",
+            "amountCents": 61120,
+            "item": "Airfare"
+          },
+          {
+            "quote": "  Fare 611.20     Taxes and fees 82.80     Total charged 694.00",
+            "amountCents": 8280,
+            "item": "Taxes and fees"
+          },
+          {
+            "quote": "  Fare 611.20     Taxes and fees 82.80     Total charged 694.00",
+            "amountCents": 69400,
+            "item": "Total charged"
+          },
+          {
+            "quote": "    Round-trip coach fare                                   386.00",
+            "amountCents": 38600,
+            "item": "Lowest coach fare"
+          },
+          {
+            "quote": "  Selected itinerary: 7h 10m out / 6h 35m back             694.00",
+            "amountCents": 69400,
+            "item": "Selected itinerary"
+          },
+          {
+            "quote": "  Difference                                                308.00",
+            "amountCents": 30800,
+            "item": "Fare difference"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Airfare is travel, but the fare exceeds the lowest coach fare by $308. Higher airfare is only allowed with documented exception; that fact isn’t shown here.",
+        "missingInformation": "Whether the selected airfare met one of the documented exception conditions for higher-than-coach travel.",
+        "wouldChange": "If the trip was justified and documented under 2 CFR 200.475(e)(1), the excess airfare could be allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.475"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-5",
+          "quote": "Airfare is limited to the lowest available coach fare. A higher class of service is allowable only when one of the conditions in 2 CFR 200.475(e)(1) applies and is justified and documented for that trip.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": {
+        "quote": "  Selected itinerary: 7h 10m out / 6h 35m back             694.00",
+        "cents": 30800,
+        "graphKept": false,
+        "appKept": false
+      },
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14470,
+        "completion": 1179
+      },
+      "responseId": "resp_a45d6d02-b05e-40ec-9030-9510a9099860"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1112",
+      "label": {
+        "expected": "likely_unallowable",
+        "acceptable": [
+          "likely_unallowable",
+          "needs_review"
+        ],
+        "category": "Travel",
+        "partialCents": 24900,
+        "why": "Under 2 CFR 200.475(e)(1) and T-5, airfare above the lowest coach fare is unallowable; the $249.00 First Class upgrade was bought for seat preference on nonstop flights with coach seats open and no medical need, so none of the exceptions apply (the $298.40 coach ticket is allowable)."
+      },
+      "description": "Site coordinator airfare - regional GEAR UP partnership meeting",
+      "amountCents": 54740,
+      "held": [
+        "PARTIAL_UNALLOWABLE",
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [
+          "entertainment",
+          "premium_travel"
+        ],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.475",
+        "200.474",
+        "200.438",
+        "200.445"
+      ],
+      "documentText": "HERONWING AIRLINES\nElectronic Ticket Receipt\nTicket 287 2265531        Issued 10/28/2026        Record locator HWM4TB\nPassenger: Site Coordinator, Lakeshore USD GEAR UP\n\nDate   Flight   Route       Depart  Arrive  Cabin   Fare basis\n11/10  HW 418   GRR - MSP   07:05   07:55   Main    LA7NR\n11/10  HW 431   MSP - GRR   17:20   19:55   Main    LA7NR\n\nBase fare (Main Cabin, lowest available)              262.00\nTaxes, fees and charges                                36.40\nTicket total                                          298.40\n\nAdditional purchase, 10/28/2026 (EMD 287 8801402)\n  First Class upgrade, HW 418                         124.50\n  First Class upgrade, HW 431                         124.50\nUpgrade total                                         249.00\n\nTotal charged to card ending 7715                     547.40\n\n---- District travel office reconciliation, 11/12/2026 ----\nUpgrade bought together with the ticket. Reason entered by traveler:\n\"seat preference / legroom\". Main Cabin seats were open on both flights.\nNo medical accommodation request on file.",
+      "document": {
+        "status": "matches",
+        "totalCents": 54740,
+        "differenceCents": null,
+        "quote": "Total charged to card ending 7715                     547.40",
+        "keptLines": [
+          {
+            "quote": "Base fare (Main Cabin, lowest available)              262.00",
+            "amountCents": 26200,
+            "item": "Main Cabin base fare"
+          },
+          {
+            "quote": "Taxes, fees and charges                                36.40",
+            "amountCents": 3640,
+            "item": "Taxes, fees and charges"
+          },
+          {
+            "quote": "  First Class upgrade, HW 418                         124.50",
+            "amountCents": 12450,
+            "item": "First Class upgrade, HW 418"
+          },
+          {
+            "quote": "  First Class upgrade, HW 431                         124.50",
+            "amountCents": 12450,
+            "item": "First Class upgrade, HW 431"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Base fare and taxes fit travel, but the two first-class upgrades are unallowable unless a 200.475(e)(1) exception is documented. I can only support the coach fare portion from the record.",
+        "missingInformation": "Whether either first-class upgrade was documented as meeting a 2 CFR 200.475(e)(1) exception.",
+        "wouldChange": "If the record shows a documented 200.475(e)(1) exception for the upgrades, the full airfare could be reconsidered."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Airfare costs in excess of the basic least expensive unrestricted accommodations class offered by commercial airlines are unallowable except when such accommodations would:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.475"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Costs must meet the following criteria to be allowable under Federal awards: (a) Be necessary and reasonable for the performance of the Federal award",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-5",
+          "quote": "Airfare is limited to the lowest available coach fare. A higher class of service is allowable only when one of the conditions in 2 CFR 200.475(e)(1) applies and is justified and documented for that trip.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": {
+        "quote": "  First Class upgrade, HW 418                         124.50",
+        "cents": 12450,
+        "graphKept": true,
+        "appKept": true
+      },
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14128,
+        "completion": 1025
+      },
+      "responseId": "resp_94830ed8-270e-481d-86ba-de0f55447bc3"
+    }
+  ]
+}

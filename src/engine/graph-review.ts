@@ -379,5 +379,47 @@ export async function recheckLine(input: ReviewInput, rowId: string, evidence: A
       terms: evidence.kind === "extra-document" ? [...input.terms, added] : input.terms,
     };
   }
-  return reviewWithGraph(next, graphId, { concurrency: 1, budgetMs: 150_000 });
+  const result = await reviewWithGraph(next, graphId, { concurrency: 1, budgetMs: 150_000 });
+  const original = input.documents.find((d) => d.id === row.documentId)?.text ?? "";
+  if (evidence.kind === "extra-document" && !namesLine(evidence.text, row, original, input.award.awardNumber)) holdUnlinked(result, row);
+  return result;
+}
+
+const DATE = /\b(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\b|\b(\d{4})-(\d{2})-(\d{2})\b/g;
+const REFERENCE = /\b(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])[A-Z0-9][A-Z0-9-]{4,}\b/g;
+
+function dates(text: string) {
+  return [...text.matchAll(DATE)].map((m) => {
+    const [mm, dd, yy] = m[4] ? [m[5], m[6], m[4]] : [m[1], m[2], m[3].length === 2 ? `20${m[3]}` : m[3]];
+    return `${yy}-${mm.padStart(2, "0")}-${dd.padStart(2, "0")}`;
+  });
+}
+
+/**
+ * Whether an added document names this line: one of its dates, a date or reference number from its receipt, its document
+ * number or its amount. A memo that names none of them may be about another cost, so it cannot clear this one. The award number
+ * names the award, not the cost, so it does not count.
+ */
+export function namesLine(evidence: string, row: LedgerRow, documentText: string, awardNumber = ""): boolean {
+  const found = new Set(dates(evidence));
+  if ([row.incurredDate, row.paymentDate, ...dates(documentText)].some((d) => found.has(d))) return true;
+  const upper = evidence.toUpperCase();
+  const refs = [row.documentId, ...(documentText.toUpperCase().match(REFERENCE) ?? [])].filter((r) => r && r.length >= 5 && r !== awardNumber.toUpperCase());
+  if (refs.some((r) => upper.includes(r.toUpperCase()))) return true;
+  return [formatMoney(row.amountCents, { forceCents: true }).replace("$", ""), (row.amountCents / 100).toFixed(2)].some((a) => evidence.includes(a));
+}
+
+function holdUnlinked(result: ReviewResult, row: LedgerRow) {
+  result.findings.push({
+    id: `EVIDENCE_NOT_LINKED:${row.id}`, code: "EVIDENCE_NOT_LINKED", severity: "review", source: "code", rowIds: [row.id],
+    title: "Added evidence doesn't name this cost",
+    detail: "The added document mentions none of this line's dates, its receipt's dates or reference numbers, its document number or its amount, so it may be about another cost. It cannot clear this line; check it by hand.",
+    citations: [],
+  });
+  const e = result.explanations?.[row.id];
+  if (e?.finalAllowability === "allowable") {
+    e.finalAllowability = "needs_review";
+    e.disagreements.push("Allowable on the graph's reading, held by code: the added document does not name this cost");
+  }
+  if (result.assessments[row.id]?.allowability === "allowable") result.assessments[row.id].allowability = "needs_review";
 }

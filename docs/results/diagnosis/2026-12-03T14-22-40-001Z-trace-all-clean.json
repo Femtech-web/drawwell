@@ -1,0 +1,2640 @@
+{
+  "at": "2026-12-03T14:22:40.001Z",
+  "graphId": "gr_8d692c9a4dd18d9b",
+  "set": "all",
+  "which": "clean",
+  "lines": [
+    {
+      "request": "upward-bound",
+      "id": "L-1101",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Personnel"
+      },
+      "description": "UB staff salaries, pay period 10/25-11/07",
+      "amountCents": 646154,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.430",
+        "200.431"
+      ],
+      "documentText": "RIVERBEND COMMUNITY LEARNING CENTER\nPayroll register summary - Fund 26-UB (Upward Bound)\nPay period: 10/25/2026 - 11/07/2026     Pay date: 11/18/2026\n\nPosition                         FTE    Gross pay\nProject Director                 1.00    2,884.62\nAcademic Advisor                 1.00    1,807.69\nAcademic Advisor                 0.60    1,076.92\nProgram Assistant                0.40      692.31\n                                        ---------\nGross wages charged to UB                6,461.54\n\nEmployer FICA (7.65%)                      494.31\nEmployer retirement (6%)                   387.69\nHealth insurance (employer share)        1,056.46\n                                        ---------\nEmployer fringe charged to UB            1,938.46\n\nEffort certified by: Project Director, 11/07/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 646154,
+        "differenceCents": null,
+        "quote": "Gross wages charged to UB                6,461.54",
+        "keptLines": [
+          {
+            "quote": "Project Director                 1.00    2,884.62",
+            "amountCents": 288462,
+            "item": "Project Director"
+          },
+          {
+            "quote": "Academic Advisor                 1.00    1,807.69",
+            "amountCents": 180769,
+            "item": "Academic Advisor"
+          },
+          {
+            "quote": "Academic Advisor                 0.60    1,076.92",
+            "amountCents": 107692,
+            "item": "Academic Advisor"
+          },
+          {
+            "quote": "Program Assistant                0.40      692.31",
+            "amountCents": 69231,
+            "item": "Program Assistant"
+          },
+          {
+            "quote": "Employer FICA (7.65%)                      494.31",
+            "amountCents": 49431,
+            "item": "Employer FICA"
+          },
+          {
+            "quote": "Employer retirement (6%)                   387.69",
+            "amountCents": 38769,
+            "item": "Employer retirement"
+          },
+          {
+            "quote": "Health insurance (employer share)        1,056.46",
+            "amountCents": 105646,
+            "item": "Health insurance"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Payroll charges match the document total, and salaries plus employer fringe are allowable compensation costs under the supplied rules. No restriction or prior-approval issue appears in the provided terms.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        },
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Fringe benefits are allowances and services employers provide to their employees as compensation in addition to regular salaries and wages.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13596,
+        "completion": 1025
+      },
+      "responseId": "resp_f2928c1b-fc10-4f3d-a9ee-91756969d65a"
+    },
+    {
+      "request": "upward-bound",
+      "id": "L-1102",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Fringe Benefits"
+      },
+      "description": "Employer taxes, retirement and health, pay period 10/25-11/07",
+      "amountCents": 193846,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.431",
+        "200.430"
+      ],
+      "documentText": "RIVERBEND COMMUNITY LEARNING CENTER\nPayroll register summary - Fund 26-UB (Upward Bound)\nPay period: 10/25/2026 - 11/07/2026     Pay date: 11/18/2026\n\nPosition                         FTE    Gross pay\nProject Director                 1.00    2,884.62\nAcademic Advisor                 1.00    1,807.69\nAcademic Advisor                 0.60    1,076.92\nProgram Assistant                0.40      692.31\n                                        ---------\nGross wages charged to UB                6,461.54\n\nEmployer FICA (7.65%)                      494.31\nEmployer retirement (6%)                   387.69\nHealth insurance (employer share)        1,056.46\n                                        ---------\nEmployer fringe charged to UB            1,938.46\n\nEffort certified by: Project Director, 11/07/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 193846,
+        "differenceCents": null,
+        "quote": "Employer fringe charged to UB            1,938.46",
+        "keptLines": [
+          {
+            "quote": "Project Director                 1.00    2,884.62",
+            "amountCents": 288462,
+            "item": "Project Director gross pay"
+          },
+          {
+            "quote": "Academic Advisor                 1.00    1,807.69",
+            "amountCents": 180769,
+            "item": "Academic Advisor gross pay"
+          },
+          {
+            "quote": "Academic Advisor                 0.60    1,076.92",
+            "amountCents": 107692,
+            "item": "Academic Advisor gross pay"
+          },
+          {
+            "quote": "Program Assistant                0.40      692.31",
+            "amountCents": 69231,
+            "item": "Program Assistant gross pay"
+          },
+          {
+            "quote": "Employer FICA (7.65%)                      494.31",
+            "amountCents": 49431,
+            "item": "Employer FICA"
+          },
+          {
+            "quote": "Employer retirement (6%)                   387.69",
+            "amountCents": 38769,
+            "item": "Employer retirement"
+          },
+          {
+            "quote": "Health insurance (employer share)        1,056.46",
+            "amountCents": 105646,
+            "item": "Employer health insurance"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Fringe benefits can be allowable, but I need the recipient policy and allocation basis to confirm these employer taxes, retirement, and health costs are reasonable and properly assigned.",
+        "missingInformation": "The recipient's written fringe-benefit and payroll allocation policy for these charges.",
+        "wouldChange": "If the benefits are required by policy or law and properly allocated to the award, the conclusion could move to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Fringe benefits include, but are not limited to, the costs of leave, employee insurance, pensions, and unemployment benefits.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        },
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Costs of compensation are allowable to the extent that they satisfy the specific requirements of this part",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "Payments under this award are made in advance through G5. Request funds only for immediate cash needs and disburse them promptly under the recipient's written cash management procedures, which allow up to three business days between receipt and disbursement.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13630,
+        "completion": 892
+      },
+      "responseId": "resp_b7b05d4f-d366-453d-b74f-c7e0e9388fa9"
+    },
+    {
+      "request": "upward-bound",
+      "id": "L-1103",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Contractual"
+      },
+      "description": "Saturday Academy tutoring - October hours",
+      "amountCents": 185000,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "LAKESIDE TUTORING COLLECTIVE\nInvoice INV-LTC-1031          Date: 10/31/2026\nBill to: Riverbend Community Learning Center - Upward Bound\n\nSaturday Academy tutoring, October 2026\n  Math and English tutoring, 4 Saturdays x 4 tutors x 5 hrs\n  80 hours @ $23.125/hr                              1,850.00\n\nAMOUNT DUE                                           $1,850.00\nTerms: Net 15",
+      "document": {
+        "status": "matches",
+        "totalCents": 185000,
+        "differenceCents": null,
+        "quote": "AMOUNT DUE                                           $1,850.00",
+        "keptLines": [
+          {
+            "quote": "  80 hours @ $23.125/hr                              1,850.00",
+            "amountCents": 185000,
+            "item": "Tutoring hours"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Tutoring services fit Contractual, but allowability depends on necessity, reasonableness, and allocability to the award, which aren’t established here.",
+        "missingInformation": "Whether the tutoring hours were necessary for the award and properly allocated to Upward Bound.",
+        "wouldChange": "Documentation showing the tutoring was an ordinary, necessary, and allocable program service would support allowability."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.405",
+          "quote": "A cost is allocable to a Federal award or other cost objective if the cost is assignable to that Federal award or other cost objective in accordance with the relative benefits received.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.405"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12725,
+        "completion": 510
+      },
+      "responseId": "resp_1841d20c-dca8-46ce-a998-d0c04c80b16a"
+    },
+    {
+      "request": "upward-bound",
+      "id": "L-1104",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Supplies",
+        "mismatch": true
+      },
+      "description": "SAT prep workbooks (40 copies)",
+      "amountCents": 123600,
+      "held": [
+        "DOCUMENT_MISMATCH",
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "BARNES & NOBLE EDUCATION - Institutional Sales\nReceipt 2291                     11/04/2026  14:22\nCustomer: Riverbend CLC / Upward Bound\n\n40 x Official SAT Study Guide 2027 Ed.   @ 29.95     1,198.00\nShipping and handling                                   65.00\n                                                  ----------\nTOTAL                                               $1,263.00\nPaid: Visa ending 4410",
+      "document": {
+        "status": "mismatch",
+        "totalCents": 126300,
+        "differenceCents": 2700,
+        "quote": "TOTAL                                               $1,263.00",
+        "keptLines": [
+          {
+            "quote": "40 x Official SAT Study Guide 2027 Ed.   @ 29.95     1,198.00",
+            "amountCents": 119800,
+            "item": "SAT study guides"
+          },
+          {
+            "quote": "Shipping and handling                                   65.00",
+            "amountCents": 6500,
+            "item": "Shipping and handling"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Workbooks are allowable supplies under 200.453, but the receipt total ($1,263.00) does not match the row amount ($1,236.00), so the charge needs review.",
+        "missingInformation": "The invoice or receipt total that matches the row amount is needed to confirm the correct charge.",
+        "wouldChange": "If the supporting document is corrected to $1,236.00 for this charge, the review could move to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13395,
+        "completion": 906
+      },
+      "responseId": "resp_a8d923d8-086b-4549-bd2c-b508ea6b7e59"
+    },
+    {
+      "request": "upward-bound",
+      "id": "L-1107",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Training Stipends"
+      },
+      "description": "Student stipends - October attendance (31 students)",
+      "amountCents": 124000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.456",
+        "200.1"
+      ],
+      "documentText": "RIVERBEND CLC - UPWARD BOUND\nParticipant stipend batch - October 2026\nPaid per approved stipend policy: $40 per month for full participation\n\nParticipants with full October attendance: 31\n31 x $40.00                                          1,240.00\nBatch total                                         $1,240.00\nScheduled disbursement: 11/17/2026\nRoster on file (participant names withheld)",
+      "document": {
+        "status": "matches",
+        "totalCents": 124000,
+        "differenceCents": null,
+        "quote": "Batch total                                         $1,240.00",
+        "keptLines": [
+          {
+            "quote": "31 x $40.00                                          1,240.00",
+            "amountCents": 124000,
+            "item": "October participant stipends"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Monthly participant stipends are expressly allowed as participant support costs and the approved budget narrative includes monthly participant stipends. The amount matches the document and no restriction appears here.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.456",
+          "quote": "Participant support costs are allowable (see § 200.1). The classification of items as participant support costs must be documented in the recipient's or subrecipient's written policies and procedures and treated consistently across all Federal awards.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.456"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes meals or light refreshments for participants and their family members at college-planning workshops (Other), cultural enrichment field trips for participants (Other), and monthly participant stipends (Training Stipends).",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12737,
+        "completion": 534
+      },
+      "responseId": "resp_b95703b8-8f8c-4a5f-b406-5c3ebdc01de5"
+    },
+    {
+      "request": "upward-bound",
+      "id": "L-1109",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Supplies"
+      },
+      "description": "Chromebooks for computer lab (12 units)",
+      "amountCents": 418800,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "CDW-G\nInvoice INV-CDW-5521           Order date: 11/13/2026\nShip to: Riverbend CLC Computer Lab\n\n12 x Chromebook 14\" education edition    @ 349.00   4,188.00\nShipping                                                 0.00\n                                                  ----------\nINVOICE TOTAL                                       $4,188.00\nDue: 11/19/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 418800,
+        "differenceCents": null,
+        "quote": "INVOICE TOTAL                                       $4,188.00",
+        "keptLines": [
+          {
+            "quote": "12 x Chromebook 14\" education edition    @ 349.00   4,188.00",
+            "amountCents": 418800,
+            "item": "Chromebook 14\" education edition"
+          },
+          {
+            "quote": "Shipping                                                 0.00",
+            "amountCents": 0,
+            "item": "Shipping"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Chromebooks here are supplies, not equipment, because the cost is below the equipment threshold. Materials and supplies necessary for the award are allowable, and the equipment prior-approval term doesn't apply.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-3",
+          "quote": "No equipment is included in the approved budget. Any purchase of equipment requires prior written approval from the program officer.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13378,
+        "completion": 613
+      },
+      "responseId": "resp_bc69f9fd-020f-4176-8752-f07e30885572"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1001",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Personnel"
+      },
+      "description": "Community school coordinator salary - October",
+      "amountCents": 708333,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.430",
+        "200.431"
+      ],
+      "documentText": "EASTGATE COMMUNITY PARTNERSHIP - Payroll allocation, October 2026\nGrant: Full-Service Community Schools (S215J26DEMO)\n\nCommunity School Coordinator, 1.0 FTE, 100% FSCS\n  Gross salary, October                              7,083.33\n  Employer FICA, retirement, health                  2,125.00\nTotal charged to FSCS                               $9,208.33\nPay date: 10/31/2026  (time and effort certification on file)",
+      "document": {
+        "status": "matches",
+        "totalCents": 920833,
+        "differenceCents": null,
+        "quote": "Total charged to FSCS                               $9,208.33",
+        "keptLines": [
+          {
+            "quote": "  Gross salary, October                              7,083.33",
+            "amountCents": 708333,
+            "item": "Gross salary"
+          },
+          {
+            "quote": "  Employer FICA, retirement, health                  2,125.00",
+            "amountCents": 212500,
+            "item": "Employer benefits"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Salary for an employee on the award period is an ordinary personnel cost, documented and within the approved budget period; reimbursement terms require only already-paid allowable costs with support.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award, including but not necessarily limited to wages and salaries.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "As a specific condition of this award under 2 CFR 200.208, the recipient is paid by reimbursement. Each payment request may include only allowable costs the recipient has already paid, supported by documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12946,
+        "completion": 605
+      },
+      "responseId": "resp_94e9411d-7239-4ed6-a094-06fce18c7161"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1002",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Fringe Benefits"
+      },
+      "description": "Coordinator fringe benefits - October",
+      "amountCents": 212500,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.431",
+        "200.430"
+      ],
+      "documentText": "EASTGATE COMMUNITY PARTNERSHIP - Payroll allocation, October 2026\nGrant: Full-Service Community Schools (S215J26DEMO)\n\nCommunity School Coordinator, 1.0 FTE, 100% FSCS\n  Gross salary, October                              7,083.33\n  Employer FICA, retirement, health                  2,125.00\nTotal charged to FSCS                               $9,208.33\nPay date: 10/31/2026  (time and effort certification on file)",
+      "document": {
+        "status": "matches",
+        "totalCents": 920833,
+        "differenceCents": null,
+        "quote": "Total charged to FSCS                               $9,208.33",
+        "keptLines": [
+          {
+            "quote": "  Gross salary, October                              7,083.33",
+            "amountCents": 708333,
+            "item": "Gross salary"
+          },
+          {
+            "quote": "  Employer FICA, retirement, health                  2,125.00",
+            "amountCents": 212500,
+            "item": "Employer fringe benefits"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Fringe benefits are generally allowable, but the record doesn’t show they’re required by law, agreement, or policy or that the amount is reasonable and properly allocated.",
+        "missingInformation": "Whether these fringe benefits are required by law, an employee agreement, or an established recipient policy.",
+        "wouldChange": "If the payroll records or policy show the fringe benefits are required and reasonable, the cost could be allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Except as provided elsewhere in these principles, the costs of fringe benefits are allowable provided that the benefits are reasonable and are required by law, an organization-employee agreement, or an established policy of the recipient or subrecipient.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "As a specific condition of this award under 2 CFR 200.208, the recipient is paid by reimbursement. Each payment request may include only allowable costs the recipient has already paid, supported by documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12948,
+        "completion": 613
+      },
+      "responseId": "resp_f4b84687-4296-4cd0-a4a1-19d3b22bf2a0"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1003",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Contractual"
+      },
+      "description": "School-based health services - October hours",
+      "amountCents": 940000,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "EASTGATE FAMILY HEALTH CLINIC\nInvoice INV-EFHC-1031            Date: 10/31/2026\nSchool-based health services, Lincoln and Westlake sites, October\n  Nurse practitioner hours: 94 @ 100.00              9,400.00\nTOTAL DUE                                           $9,400.00\nPaid 11/05/2026, ACH ref 88231",
+      "document": {
+        "status": "matches",
+        "totalCents": 940000,
+        "differenceCents": null,
+        "quote": "TOTAL DUE                                           $9,400.00",
+        "keptLines": [
+          {
+            "quote": "  Nurse practitioner hours: 94 @ 100.00              9,400.00",
+            "amountCents": 940000,
+            "item": "Nurse practitioner hours"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "School-based health services are an approved activity, and the charge is documented, reimbursable, and within the budget period; nothing in the supplied terms prohibits this contract cost.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.405",
+          "quote": "Is incurred specifically for the Federal award;",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.405"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "As a specific condition of this award under 2 CFR 200.208, the recipient is paid by reimbursement.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved application includes school-based health services, mentoring, afterschool enrichment, family food assistance coordination at each partner school site, and outreach to inform families about community school services.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12655,
+        "completion": 564
+      },
+      "responseId": "resp_774cb35e-3afe-4b78-a34f-10b29daf8548"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1004",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Other",
+        "why": "Program outreach, 200.421(b)(4), T-2."
+      },
+      "description": "Social media ads - family resource fair outreach",
+      "amountCents": 35000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [
+          "entertainment"
+        ],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.420",
+        "200.432",
+        "200.438",
+        "200.423",
+        "200.445",
+        "200.421"
+      ],
+      "documentText": "META ADS RECEIPT\nAccount: Eastgate Community Partnership    Date: 10/20/2026\nCampaign: \"Family Resource Fair - Nov 2\" (audience: parents in Eastgate school zones)\nAmount billed                                          $350.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 35000,
+        "differenceCents": null,
+        "quote": "Amount billed                                          $350.00",
+        "keptLines": []
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Social media ads for family outreach fit allowable program outreach advertising. The award also says outreach to inform families about community school services is approved.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR § 200.421 Advertising and public relations.",
+          "quote": "The only allowable advertising costs are those which are solely for: ... (4) Program outreach (for example, recruiting project participants) and other specific purposes necessary to meet the Federal award requirements.",
+          "graphKept": false,
+          "appKept": false,
+          "url": "https://www.ecfr.gov/current/title-2/section-§ 200.421 Advertising and public relations."
+        },
+        {
+          "ref": "2 CFR § 200.403 Factors affecting allowability of costs.",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": false,
+          "appKept": false,
+          "url": "https://www.ecfr.gov/current/title-2/section-§ 200.403 Factors affecting allowability of costs."
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved application includes school-based health services, mentoring, afterschool enrichment, family food assistance coordination at each partner school site, and outreach to inform families about community school services.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13268,
+        "completion": 581
+      },
+      "responseId": "resp_50dd72ce-f387-48aa-8d10-98dc0de3c883"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1006",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Supplies"
+      },
+      "description": "Food pantry shelving and bins",
+      "amountCents": 118400,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [
+          "food"
+        ],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439",
+        "200.432",
+        "200.438"
+      ],
+      "documentText": "ULINE  Order 4471982   10/14/2026\nShip to: Lincoln Elementary food pantry\n4 x Wire shelving unit 72\"     @ 214.00     856.00\n24 x Stackable bins            @  13.67     328.00\nTOTAL                                    $1,184.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 118400,
+        "differenceCents": null,
+        "quote": "TOTAL                                    $1,184.00",
+        "keptLines": [
+          {
+            "quote": "4 x Wire shelving unit 72\"     @ 214.00     856.00",
+            "amountCents": 85600,
+            "item": "Wire shelving unit"
+          },
+          {
+            "quote": "24 x Stackable bins            @  13.67     328.00",
+            "amountCents": 32800,
+            "item": "Stackable bins"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Shelving and bins are materials/supplies necessary for the food pantry work, and the approved application includes family food assistance coordination at partner school sites.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved application includes school-based health services, mentoring, afterschool enrichment, family food assistance coordination at each partner school site, and outreach to inform families about community school services.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13666,
+        "completion": 676
+      },
+      "responseId": "resp_a4a2232e-7022-4a4a-b6d2-8707c82d2894"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1007",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Supplies",
+        "why": "Second site per T-2; code flags lookalike for a person to confirm."
+      },
+      "description": "Food pantry shelving and bins",
+      "amountCents": 118400,
+      "held": [
+        "POSSIBLE_DUPLICATE"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [
+          "food"
+        ],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439",
+        "200.432",
+        "200.438"
+      ],
+      "documentText": "ULINE  Order 4489310   10/28/2026\nShip to: Westlake Elementary food pantry\n4 x Wire shelving unit 72\"     @ 214.00     856.00\n24 x Stackable bins            @  13.67     328.00\nTOTAL                                    $1,184.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 118400,
+        "differenceCents": null,
+        "quote": "TOTAL                                    $1,184.00",
+        "keptLines": [
+          {
+            "quote": "4 x Wire shelving unit 72\"     @ 214.00     856.00",
+            "amountCents": 85600,
+            "item": "Wire shelving unit"
+          },
+          {
+            "quote": "24 x Stackable bins            @  13.67     328.00",
+            "amountCents": 32800,
+            "item": "Stackable bins"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Shelving and bins are supplies used for food assistance work, and materials and supplies necessary for the award are allowable.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR § 200.453 Materials and supplies costs, including costs of computing devices.",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": false,
+          "appKept": false,
+          "url": "https://www.ecfr.gov/current/title-2/section-§ 200.453 Materials and supplies costs, including costs of computing devices."
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved application includes school-based health services, mentoring, afterschool enrichment, family food assistance coordination at each partner school site, and outreach to inform families about community school services.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13667,
+        "completion": 817
+      },
+      "responseId": "resp_0a597e4e-48e8-4299-96ed-74f199cb546d"
+    },
+    {
+      "request": "community-schools",
+      "id": "E-1011",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Contractual"
+      },
+      "description": "Afterschool enrichment - October sessions",
+      "amountCents": 265000,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "BRIGHT FUTURES ARTS\nInvoice INV-BFA-1024       Service dates: 10/05/2026 - 10/24/2026\nAfterschool art and music sessions, Lincoln site, 10 sessions  2,650.00\nTOTAL                                                      $2,650.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 265000,
+        "differenceCents": null,
+        "quote": "TOTAL                                                      $2,650.00",
+        "keptLines": [
+          {
+            "quote": "Afterschool art and music sessions, Lincoln site, 10 sessions  2,650.00",
+            "amountCents": 265000,
+            "item": "Afterschool art and music sessions"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Afterschool enrichment is an approved service under the award, and the invoice matches the documented amount. No provided rule or term prohibits this cost, and reimbursement is an allowed payment basis.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be adequately documented. See §§ 200.300 through 200.309.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.404"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "As a specific condition of this award under 2 CFR 200.208, the recipient is paid by reimbursement. Each payment request may include only allowable costs the recipient has already paid, supported by documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved application includes school-based health services, mentoring, afterschool enrichment, family food assistance coordination at each partner school site, and outreach to inform families about community school services.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12639,
+        "completion": 576
+      },
+      "responseId": "resp_47d28442-9820-489e-b838-3716831d45dd"
+    },
+    {
+      "request": "talent-search",
+      "id": "N-1101",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Personnel"
+      },
+      "description": "Talent Search staff salaries, pay period 10/25-11/07",
+      "amountCents": 512000,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.430",
+        "200.431"
+      ],
+      "documentText": "NORTHFIELD COLLEGE ACCESS NETWORK - Payroll summary, Talent Search\nPay period 10/25/2026 - 11/07/2026     Pay date 11/18/2026\nProgram Director 0.5 FTE / Advisors 2.0 FTE\nGross wages charged                                   5,120.00\nEmployer taxes and benefits (26%)                     1,331.20\nTotal                                                $6,451.20",
+      "document": {
+        "status": "matches",
+        "totalCents": 512000,
+        "differenceCents": null,
+        "quote": "Gross wages charged                                   5,120.00",
+        "keptLines": [
+          {
+            "quote": "Gross wages charged                                   5,120.00",
+            "amountCents": 512000,
+            "item": "Gross wages"
+          },
+          {
+            "quote": "Employer taxes and benefits (26%)                     1,331.20",
+            "amountCents": 133120,
+            "item": "Employer taxes and benefits"
+          },
+          {
+            "quote": "Total                                                $6,451.20",
+            "amountCents": 645120,
+            "item": "Total"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Payroll wages are an ordinary personnel cost. The document matches the gross wages charged, and the rules allow compensation for personal services when reasonable and supported.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award, including but not necessarily limited to wages and salaries.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be adequately documented. See §§ 200.300 through 200.309.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12978,
+        "completion": 613
+      },
+      "responseId": "resp_a4ee343b-95e5-4014-8176-7214d490afdc"
+    },
+    {
+      "request": "talent-search",
+      "id": "N-1102",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Fringe Benefits"
+      },
+      "description": "Employer taxes and benefits, pay period 10/25-11/07",
+      "amountCents": 133120,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.431",
+        "200.430"
+      ],
+      "documentText": "NORTHFIELD COLLEGE ACCESS NETWORK - Payroll summary, Talent Search\nPay period 10/25/2026 - 11/07/2026     Pay date 11/18/2026\nProgram Director 0.5 FTE / Advisors 2.0 FTE\nGross wages charged                                   5,120.00\nEmployer taxes and benefits (26%)                     1,331.20\nTotal                                                $6,451.20",
+      "document": {
+        "status": "matches",
+        "totalCents": 133120,
+        "differenceCents": null,
+        "quote": "Employer taxes and benefits (26%)                     1,331.20",
+        "keptLines": [
+          {
+            "quote": "Gross wages charged                                   5,120.00",
+            "amountCents": 512000,
+            "item": "Gross wages"
+          },
+          {
+            "quote": "Employer taxes and benefits (26%)                     1,331.20",
+            "amountCents": 133120,
+            "item": "Employer taxes and benefits"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Employer taxes and benefits fit Fringe Benefits, but allowability depends on whether these costs are reasonable and required by law, agreement, or established policy; that isn’t shown here.",
+        "missingInformation": "Whether Northfield Payroll’s employer taxes and benefits are required by law, an organization-employee agreement, or the recipient’s established policy.",
+        "wouldChange": "If the costs are required by law or policy and are reasonable, the conclusion could change to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Fringe benefits are allowances and services employers provide to their employees as compensation in addition to regular salaries and wages. Except as provided elsewhere in these principles, the costs of fringe benefits are allowable provided that the benefits are reasonable and are required by law, an organization-employee agreement, or an established policy of the recipient or subrecipient.",
+          "graphKept": false,
+          "appKept": false,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12906,
+        "completion": 583
+      },
+      "responseId": "resp_5cfdab55-64d4-432f-b6c3-61e8c4dcdef3"
+    },
+    {
+      "request": "talent-search",
+      "id": "N-1103",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Travel"
+      },
+      "description": "Advisor mileage - October school visits (412 mi)",
+      "amountCents": 28840,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.475",
+        "200.474"
+      ],
+      "documentText": "MILEAGE LOG - October 2026 - Advisor\nSchool visits: Northfield HS, East Ridge MS, Carver MS (14 trips)\nTotal miles: 412 @ $0.70 per mile (agency travel policy rate)\nReimbursement due                                       $288.40",
+      "document": {
+        "status": "matches",
+        "totalCents": 28840,
+        "differenceCents": null,
+        "quote": "Reimbursement due                                       $288.40",
+        "keptLines": []
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Mileage can be allowable travel, but the file does not show the recipient’s travel policy or that the rate was reasonable and properly applied to this trip.",
+        "missingInformation": "The recipient’s written travel policy and mileage rate used for this trip would settle allowability.",
+        "wouldChange": "If the mileage was charged under an established written policy at a reasonable rate for official travel, the conclusion could change to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.475",
+          "quote": "Travel costs include the transportation, lodging, subsistence, and related items incurred by employees who are in travel status on official business of the recipient or subrecipient.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.475"
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.404"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12882,
+        "completion": 596
+      },
+      "responseId": "resp_4ef648b1-574a-4aa7-a6e9-843a834937fa"
+    },
+    {
+      "request": "talent-search",
+      "id": "N-1104",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Other"
+      },
+      "description": "College fair bus - 11/14 (52 students)",
+      "amountCents": 115000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.420",
+        "200.432",
+        "200.438",
+        "200.423",
+        "200.445",
+        "200.421",
+        "200.475",
+        "200.474"
+      ],
+      "documentText": "NORTHFIELD CHARTER BUS\nInvoice INV-NCB-1114    Trip: 11/14/2026  Regional College Fair, State University\n1 x 56-passenger coach, 9 hours                      1,150.00\nTOTAL DUE                                           $1,150.00   Due 11/17/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 115000,
+        "differenceCents": null,
+        "quote": "TOTAL DUE                                           $1,150.00   Due 11/17/2026",
+        "keptLines": [
+          {
+            "quote": "1 x 56-passenger coach, 9 hours                      1,150.00",
+            "amountCents": 115000,
+            "item": "56-passenger coach, 9 hours"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Approved budget narrative covers participant transportation to college fairs, and no rule here prohibits that cost; the charge also matches the documented amount.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.420",
+          "quote": "In case of a discrepancy between the provisions of a specific Federal award and the provisions below, the Federal award governs.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.420"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes participant transportation to college fairs and campus visits (Other)",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14314,
+        "completion": 631
+      },
+      "responseId": "resp_5ccc6aef-a805-4a2a-8f00-6ab1efaa653a"
+    },
+    {
+      "request": "talent-search",
+      "id": "N-1106",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Contractual",
+        "why": "License term runs past the budget period; allocation is a fair question."
+      },
+      "description": "College-search software license (annual)",
+      "amountCents": 180000,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "COLLEGEPATH INC.\nInvoice INV-CP-1112     Date 11/12/2026\nAnnual license, CollegePath Advisor (3 seats), 12/01/2026 - 11/30/2027   1,800.00\nTOTAL                                                                $1,800.00\nDue 11/19/2026",
+      "document": {
+        "status": "matches",
+        "totalCents": 180000,
+        "differenceCents": null,
+        "quote": "TOTAL                                                                $1,800.00",
+        "keptLines": [
+          {
+            "quote": "Annual license, CollegePath Advisor (3 seats), 12/01/2026 - 11/30/2027   1,800.00",
+            "amountCents": 180000,
+            "item": "Annual CollegePath Advisor license"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "The annual software license matches the approved budget narrative and is a normal contractual service. No rule bars it, and it appears properly documented and allocable.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "costs must meet the following criteria to be allowable under Federal awards",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.405",
+          "quote": "A cost is allocable to a Federal award or other cost objective if the cost is assignable to that Federal award or other cost objective in accordance with the relative benefits received.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.405"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes participant transportation to college fairs and campus visits (Other), light refreshments for participants and families at financial aid workshops (Other), and a college-search software subscription (Contractual).",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12609,
+        "completion": 563
+      },
+      "responseId": "resp_e3d00b4f-889c-4028-a9bf-532bafd554fc"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-01",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Personnel"
+      },
+      "description": "Founding principal salary - October (new campus)",
+      "amountCents": 916667,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.430",
+        "200.475",
+        "200.474"
+      ],
+      "documentText": "HARBOR CHARTER NETWORK - Payroll allocation October 2026\nFounding Principal, Harbor Heights campus, 1.0 FTE charged to CSP startup grant\nGross salary                                            9,166.67\nPay date 11/17/2026 (effort certification on file)",
+      "document": {
+        "status": "matches",
+        "totalCents": 916667,
+        "differenceCents": null,
+        "quote": "Gross salary                                            9,166.67",
+        "keptLines": [
+          {
+            "quote": "Gross salary                                            9,166.67",
+            "amountCents": 916667,
+            "item": "Gross salary"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "October salary for an employee is ordinary compensation and is allowable if reasonable, properly supported, and within the award period; the document matches the charged amount.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be adequately documented. See §§ 200.300 through 200.309.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award, including but not necessarily limited to wages and salaries.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13583,
+        "completion": 545
+      },
+      "responseId": "resp_6e83935a-8fb9-4f5a-820d-e0dcbb66aed5"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-02",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Supplies",
+        "why": "Many items each well under the threshold."
+      },
+      "description": "Classroom library books for new campus (1140 titles)",
+      "amountCents": 641280,
+      "held": [
+        "EQUIPMENT_THRESHOLD",
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": true,
+        "riskyCategory": false,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "SCHOLASTIC BOOK CLUBS - Invoice 881    11/02/2026\nClassroom libraries, Harbor Heights campus: 1,140 titles, average 5.63 each\nSubtotal                                                6,412.80\nTOTAL DUE                                              $6,412.80",
+      "document": {
+        "status": "matches",
+        "totalCents": 641280,
+        "differenceCents": null,
+        "quote": "TOTAL DUE                                              $6,412.80",
+        "keptLines": [
+          {
+            "quote": "Classroom libraries, Harbor Heights campus: 1,140 titles, average 5.63 each",
+            "amountCents": 563,
+            "item": "Classroom library books"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Classroom library books are materials/supplies necessary for the award, and the document matches the amount charged.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13270,
+        "completion": 446
+      },
+      "responseId": "resp_78d31fe5-d00b-4286-a034-a22009878cf8"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-03",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Other",
+        "why": "Programmatic field trip included in the award (T-2) meets the 200.438 exception. Calling it unallowable is an over-call."
+      },
+      "description": "Science museum field trip - grade 3 (64 students) admission and buses",
+      "amountCents": 112000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.420",
+        "200.432",
+        "200.438",
+        "200.423",
+        "200.445",
+        "200.421",
+        "200.475",
+        "200.474"
+      ],
+      "documentText": "MUSEUM OF SCIENCE - Group invoice 1106    Visit 11/06/2026\nGrade 3 \"Forces and Motion\" curriculum visit, 64 students + 8 chaperones\nStudent admission 64 @ 12.50                              800.00\nSchool bus charter (2 buses)                              320.00\nTOTAL                                                   $1,120.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 112000,
+        "differenceCents": null,
+        "quote": "TOTAL                                                   $1,120.00",
+        "keptLines": [
+          {
+            "quote": "Student admission 64 @ 12.50                              800.00",
+            "amountCents": 80000,
+            "item": "Student admission"
+          },
+          {
+            "quote": "School bus charter (2 buses)                              320.00",
+            "amountCents": 32000,
+            "item": "School bus charter"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Field trips with admission and transportation are in the approved budget narrative, and the charge matches the documented total; no cited rule forbids it.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.420",
+          "quote": "In case of a discrepancy between the provisions of a specific Federal award and the provisions below, the Federal award governs.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.420"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes field trips tied to the science curriculum for students at new campuses, including admission and transportation (Other).",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14497,
+        "completion": 594
+      },
+      "responseId": "resp_e52158fe-38f3-4210-97fa-497afdb28c47"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-05",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Contractual",
+        "why": "Evaluation services miscoded as Supplies."
+      },
+      "description": "Founding-year program evaluation - first quarterly report",
+      "amountCents": 450000,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "COASTAL RESEARCH PARTNERS - Invoice 1103    11/03/2026\nExternal evaluation services, CSP startup grant, Q1 report (fixed fee per contract)  4,500.00\nTOTAL DUE                                               $4,500.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 450000,
+        "differenceCents": null,
+        "quote": "TOTAL DUE                                               $4,500.00",
+        "keptLines": [
+          {
+            "quote": "External evaluation services, CSP startup grant, Q1 report (fixed fee per contract)  4,500.00",
+            "amountCents": 450000,
+            "item": "External evaluation services"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "External evaluation services are a contracted service, not supplies. The charge may be allowable if necessary, reasonable, and documented, but those facts aren't enough here.",
+        "missingInformation": "Whether the evaluation service was necessary and reasonable for the award and properly allocated to this project.",
+        "wouldChange": "If the service is shown to be necessary, reasonable, allocable, and properly documented, the conclusion could change to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.404"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13252,
+        "completion": 565
+      },
+      "responseId": "resp_9eca6476-bb08-4081-b7a9-8641737f9645"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-06",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Equipment",
+        "why": "Equipment included in the award; T-3 is prior approval."
+      },
+      "description": "Chemistry lab fume hood - new high school campus",
+      "amountCents": 1280000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": true,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.1",
+        "200.439",
+        "200.453"
+      ],
+      "documentText": "FISHER SCIENTIFIC - Invoice 2210    11/09/2026\n1 x Ducted fume hood, 6 ft, installed (useful life 15 years)     12,800.00\nTOTAL                                                   $12,800.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 1280000,
+        "differenceCents": null,
+        "quote": "TOTAL                                                   $12,800.00",
+        "keptLines": [
+          {
+            "quote": "1 x Ducted fume hood, 6 ft, installed (useful life 15 years)     12,800.00",
+            "amountCents": 1280000,
+            "item": "Ducted fume hood, installed"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "This is special-purpose lab equipment with prior approval in the award terms, and the rule allows such equipment as a direct cost with prior written approval.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.439",
+          "quote": "Capital expenditures for special purpose equipment are allowable as direct costs, provided that items with a unit cost of $10,000 or more have the prior written approval of the Federal agency or pass-through entity.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.439"
+        },
+        {
+          "ref": "2 CFR 200.1",
+          "quote": "Equipment means tangible personal property (including information technology systems) having a useful life of more than one year",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.1"
+        },
+        {
+          "ref": "Award term T-3",
+          "quote": "The approved budget includes one laboratory fume hood for the chemistry classroom at the new high school campus (Equipment). This line constitutes prior approval for that purchase.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13276,
+        "completion": 572
+      },
+      "responseId": "resp_85afe6e4-8c69-48f7-868a-1fa56c7d3df2"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-10",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Supplies"
+      },
+      "description": "Chromebook charging carts (2)",
+      "amountCents": 238000,
+      "held": [],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "CDW-G Invoice 7781    11/04/2026\n2 x Chromebook charging cart, 36-slot   @ 1,190.00        2,380.00\nINVOICE TOTAL                                           $2,380.00",
+      "document": {
+        "status": "matches",
+        "totalCents": 238000,
+        "differenceCents": null,
+        "quote": "INVOICE TOTAL                                           $2,380.00",
+        "keptLines": [
+          {
+            "quote": "2 x Chromebook charging cart, 36-slot   @ 1,190.00        2,380.00",
+            "amountCents": 238000,
+            "item": "Chromebook charging carts"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "These are supply items, not equipment under the threshold, and supplies necessary for the award are allowable.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Costs incurred for materials, supplies, and fabricated parts necessary for the performance of a Federal award are allowable.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "2 CFR 200.1",
+          "quote": "Equipment means tangible personal property (including information technology systems) having a useful life of more than one year",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.1"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13249,
+        "completion": 459
+      },
+      "responseId": "resp_ca010c01-429b-4c47-aa5a-9a31ea492792"
+    },
+    {
+      "request": "harbor-charter",
+      "id": "H-11",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable",
+          "needs_review"
+        ],
+        "category": "Contractual",
+        "mismatch": true
+      },
+      "description": "Special education evaluations - October",
+      "amountCents": 315000,
+      "held": [
+        "DOCUMENT_MISMATCH",
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "BAYSIDE THERAPY GROUP - Invoice 1031    10/31/2026\nSpecial education evaluations, October: 9 evaluations @ 390.00   3,510.00\nTOTAL DUE                                               $3,510.00",
+      "document": {
+        "status": "mismatch",
+        "totalCents": 351000,
+        "differenceCents": 36000,
+        "quote": "TOTAL DUE                                               $3,510.00",
+        "keptLines": [
+          {
+            "quote": "Special education evaluations, October: 9 evaluations @ 390.00   3,510.00",
+            "amountCents": 351000,
+            "item": "Special education evaluations"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "The invoice total shown is 35,100 cents, not the 31,500 cents charged, so the charge can’t be verified from the document alone. Need confirmation of the correct amount and whether the service was necessary and allocable.",
+        "missingInformation": "Whether the correct charge is 31,500 cents or 35,100 cents, and whether the evaluations were necessary and allocable to the award.",
+        "wouldChange": "A matching, properly documented invoice and confirmation that the evaluations were necessary and allocable would support allowability."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Except where otherwise authorized by statute, costs must meet the following criteria to be allowable under Federal awards:",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.404",
+          "quote": "A cost is reasonable if it does not exceed an amount that a prudent person would incur under the circumstances prevailing when the decision was made to incur the cost.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.404"
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 12647,
+        "completion": 1075
+      },
+      "responseId": "resp_044f086b-bbc5-427d-9d61-a9af89c1ceb4"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1101",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Personnel",
+        "why": "Salaries for four 100% GEAR UP positions match the October payroll register and signed monthly activity reports, meeting 2 CFR 200.430 and 200.403."
+      },
+      "description": "GEAR UP staff salaries, October 2026",
+      "amountCents": 1930500,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.430",
+        "200.431"
+      ],
+      "documentText": "LAKESHORE UNIFIED SCHOOL DISTRICT\nPayroll Register - Fund 284 GEAR UP (P334A26DEMO)\nPay period: 10/01/2026 - 10/31/2026        Pay date: 10/30/2026\n\nPosition                              FTE   GEAR UP %       Gross\nGEAR UP Project Director              1.00     100%       7,150.00\nCollege & Career Advisor              1.00     100%       5,240.00\nSite Coordinator, Pinecrest MS        1.00     100%       4,610.00\nSite Coordinator, Harborview MS       0.50     100%       2,305.00\n                                                         ----------\nTotal gross salaries                                     19,305.00\n\nEmployer contributions\n  FICA / Medicare (7.65%)                                 1,476.83\n  State retirement system (14.20%)                        2,741.31\n  Health and dental (employer share)                      3,412.50\n  Workers' compensation (0.90%)                             173.75\n                                                         ----------\nTotal employer benefits                                   7,804.39\n\nTOTAL CHARGED TO FUND 284                                27,109.39\n\nTime and effort: monthly personnel activity reports signed by each\nemployee and the Project Director, on file (4 of 4).",
+      "document": {
+        "status": "matches",
+        "totalCents": 1930500,
+        "differenceCents": null,
+        "quote": "Total gross salaries                                     19,305.00",
+        "keptLines": [
+          {
+            "quote": "GEAR UP Project Director              1.00     100%       7,150.00",
+            "amountCents": 715000,
+            "item": "GEAR UP Project Director salary"
+          },
+          {
+            "quote": "College & Career Advisor              1.00     100%       5,240.00",
+            "amountCents": 524000,
+            "item": "College & Career Advisor salary"
+          },
+          {
+            "quote": "Site Coordinator, Pinecrest MS        1.00     100%       4,610.00",
+            "amountCents": 461000,
+            "item": "Pinecrest MS Site Coordinator salary"
+          },
+          {
+            "quote": "Site Coordinator, Harborview MS       0.50     100%       2,305.00",
+            "amountCents": 230500,
+            "item": "Harborview MS Site Coordinator salary"
+          },
+          {
+            "quote": "  FICA / Medicare (7.65%)                                 1,476.83",
+            "amountCents": 147683,
+            "item": "FICA / Medicare"
+          },
+          {
+            "quote": "  State retirement system (14.20%)                        2,741.31",
+            "amountCents": 274131,
+            "item": "State retirement system"
+          },
+          {
+            "quote": "  Health and dental (employer share)                      3,412.50",
+            "amountCents": 341250,
+            "item": "Health and dental"
+          },
+          {
+            "quote": "  Workers' compensation (0.90%)                             173.75",
+            "amountCents": 17375,
+            "item": "Workers' compensation"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Payroll costs and related fringe benefits are allowable personnel costs, and the payroll register matches the amount charged within the budget period.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.430",
+          "quote": "Compensation for personal services includes all remuneration, paid currently or accrued, for services of employees rendered during the period of performance under the Federal award, including but not necessarily limited to wages and salaries.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.430"
+        },
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Fringe benefits are allowances and services employers provide to their employees as compensation in addition to regular salaries and wages.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "Each payment request may include only allowable costs the district has already paid, supported by source documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14108,
+        "completion": 1071
+      },
+      "responseId": "resp_1e25afba-4ad6-41fa-8f43-109c52c79b17"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1102",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Fringe Benefits",
+        "why": "Employer FICA, retirement, health and workers' compensation on the same register are allowable under 2 CFR 200.431; the register total 27,109.39 equals LG-1101 plus LG-1102."
+      },
+      "description": "GEAR UP employer FICA, retirement, health and workers comp, October 2026",
+      "amountCents": 780439,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.431",
+        "200.430"
+      ],
+      "documentText": "LAKESHORE UNIFIED SCHOOL DISTRICT\nPayroll Register - Fund 284 GEAR UP (P334A26DEMO)\nPay period: 10/01/2026 - 10/31/2026        Pay date: 10/30/2026\n\nPosition                              FTE   GEAR UP %       Gross\nGEAR UP Project Director              1.00     100%       7,150.00\nCollege & Career Advisor              1.00     100%       5,240.00\nSite Coordinator, Pinecrest MS        1.00     100%       4,610.00\nSite Coordinator, Harborview MS       0.50     100%       2,305.00\n                                                         ----------\nTotal gross salaries                                     19,305.00\n\nEmployer contributions\n  FICA / Medicare (7.65%)                                 1,476.83\n  State retirement system (14.20%)                        2,741.31\n  Health and dental (employer share)                      3,412.50\n  Workers' compensation (0.90%)                             173.75\n                                                         ----------\nTotal employer benefits                                   7,804.39\n\nTOTAL CHARGED TO FUND 284                                27,109.39\n\nTime and effort: monthly personnel activity reports signed by each\nemployee and the Project Director, on file (4 of 4).",
+      "document": {
+        "status": "matches",
+        "totalCents": 780439,
+        "differenceCents": null,
+        "quote": "Total employer benefits                                   7,804.39",
+        "keptLines": [
+          {
+            "quote": "GEAR UP Project Director              1.00     100%       7,150.00",
+            "amountCents": 715000,
+            "item": "Project Director gross salary"
+          },
+          {
+            "quote": "College & Career Advisor              1.00     100%       5,240.00",
+            "amountCents": 524000,
+            "item": "College & Career Advisor gross salary"
+          },
+          {
+            "quote": "Site Coordinator, Pinecrest MS        1.00     100%       4,610.00",
+            "amountCents": 461000,
+            "item": "Pinecrest MS Site Coordinator gross salary"
+          },
+          {
+            "quote": "Site Coordinator, Harborview MS       0.50     100%       2,305.00",
+            "amountCents": 230500,
+            "item": "Harborview MS Site Coordinator gross salary"
+          },
+          {
+            "quote": "  FICA / Medicare (7.65%)                                 1,476.83",
+            "amountCents": 147683,
+            "item": "FICA / Medicare"
+          },
+          {
+            "quote": "  State retirement system (14.20%)                        2,741.31",
+            "amountCents": 274131,
+            "item": "State retirement contribution"
+          },
+          {
+            "quote": "  Health and dental (employer share)                      3,412.50",
+            "amountCents": 341250,
+            "item": "Employer health and dental"
+          },
+          {
+            "quote": "  Workers' compensation (0.90%)                             173.75",
+            "amountCents": 17375,
+            "item": "Workers' compensation"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "These look like ordinary employer fringe costs, but allowability depends on whether each benefit is required by law or established policy and reasonably/consistently allocated.",
+        "missingInformation": "Whether these fringe benefits are required by law or by an established district policy/benefit plan and were allocated consistently to GEAR UP.",
+        "wouldChange": "If the district policy or benefit plan and allocation basis are documented, this could become allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.431",
+          "quote": "Fringe benefits are allowances and services employers provide to their employees as compensation in addition to regular salaries and wages. Fringe benefits include, but are not limited to, the costs of leave, employee insurance, pensions, and unemployment benefits.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.431"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "As a specific condition of this award under 2 CFR 200.208, Lakeshore Unified School District is paid by reimbursement through G5. Each payment request may include only allowable costs the district has already paid, supported by source documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14141,
+        "completion": 1037
+      },
+      "responseId": "resp_67fdb07f-e867-4e6d-becc-b57bb2d7079d"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1103",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Contractual",
+        "why": "Contracted after-school tutoring is in the approved budget narrative (T-2), and the invoice (96 hours x $32.00 = $3,072.00, sign-in logs attached) is necessary, reasonable and documented under 2 CFR 200.403-200.404."
+      },
+      "description": "After-school math tutoring - October (Pinecrest and Harborview MS)",
+      "amountCents": 307200,
+      "held": [],
+      "route": "routine",
+      "reviewer": "quick_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.405"
+      ],
+      "documentText": "KESTREL LANE TUTORING CO.\nInvoice No. KLT-1031                 Invoice date: October 31, 2026\nClient: Lakeshore Unified School District - GEAR UP\nContract 26-C-0117, after-school math tutoring (awarded 07/2026, RFP 26-09)\nService period: 10/01/2026 - 10/30/2026\n\nSite              Sessions   Tutor hours   Rate/hr      Amount\nPinecrest MS          12          48         32.00     1,536.00\nHarborview MS         12          48         32.00     1,536.00\n                                                      ---------\nTotal tutor hours: 96                      Amount due  3,072.00\n\nSession sign-in logs attached (24 sessions).\nRemit by 11/14/2026.\nPaid 11/06/2026 - ACH ref 77120",
+      "document": {
+        "status": "matches",
+        "totalCents": 307200,
+        "differenceCents": null,
+        "quote": "Total tutor hours: 96                      Amount due  3,072.00",
+        "keptLines": [
+          {
+            "quote": "Pinecrest MS          12          48         32.00     1,536.00",
+            "amountCents": 153600,
+            "item": "Pinecrest MS tutoring"
+          },
+          {
+            "quote": "Harborview MS         12          48         32.00     1,536.00",
+            "amountCents": 153600,
+            "item": "Harborview MS tutoring"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "allowable",
+        "reason": "Contracted after-school tutoring is expressly in the approved budget narrative, the invoice matches the amount, and the cost is documented and allocable to the award.",
+        "missingInformation": null,
+        "wouldChange": null
+      },
+      "graphAllowability": "allowable",
+      "finalAllowability": "allowable",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.405",
+          "quote": "Is incurred specifically for the Federal award;",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.405"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes light refreshments (fruit, baked goods, coffee and water; no full meals) for cohort students and their family members at evening Family College Nights, up to $8.00 per attendee as recorded on the sign-in sheet (Other); charter transportation for cohort campus visits (Other); contracted after-school tutoring (Contractual); college-planning materials and classroom supplies for cohort students (Supplies); and staff travel to one national college-access conference and to regional GEAR UP partnership meetings (Travel).",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13202,
+        "completion": 642
+      },
+      "responseId": "resp_e403bc1c-b9fc-4797-a798-93731b4bb56e"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1105",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Other",
+        "why": "Food at an evening event looks like entertainment under 2 CFR 200.438, but T-2 approves light refreshments at Family College Nights up to $8.00 per attendee; this is fruit, cookies, coffee and water at $585.90 / 104 = $5.63 per attendee, with no meal or alcohol."
+      },
+      "description": "Food - Family College Night 10/22 (Pinecrest MS)",
+      "amountCents": 58590,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [
+          "entertainment",
+          "food"
+        ],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": true,
+        "mustReadRules": true
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.420",
+        "200.432",
+        "200.438",
+        "200.423",
+        "200.445",
+        "200.421"
+      ],
+      "documentText": "MARIGOLD STREET BAKERY & CATERING\nCatering ticket 1022-B          Event: Thu 10/22/2026, 5:30-7:30 pm\nClient: Lakeshore USD GEAR UP - Family College Night\nLocation: Pinecrest MS cafeteria\nSign-in count provided by client: 104 students and family members\n\nFresh fruit tray, large           6 x 42.00         252.00\nCookie platter (3 dozen)          8 x 24.00         192.00\nCoffee service, 96 oz box         2 x 38.00          76.00\nBottled water, case of 24         5 x  9.50          47.50\nPlates, cups, napkins                                18.40\n                                                  --------\nSubtotal                                            585.90\nSales tax (exempt - certificate on file)              0.00\nGRAND TOTAL                                        $585.90\n\nPaid by district check 20296, 10/22/2026. Thank you!",
+      "document": {
+        "status": "matches",
+        "totalCents": 58590,
+        "differenceCents": null,
+        "quote": "GRAND TOTAL                                        $585.90",
+        "keptLines": [
+          {
+            "quote": "Fresh fruit tray, large           6 x 42.00         252.00",
+            "amountCents": 25200,
+            "item": "Fresh fruit tray"
+          },
+          {
+            "quote": "Cookie platter (3 dozen)          8 x 24.00         192.00",
+            "amountCents": 19200,
+            "item": "Cookie platter"
+          },
+          {
+            "quote": "Coffee service, 96 oz box         2 x 38.00          76.00",
+            "amountCents": 7600,
+            "item": "Coffee service"
+          },
+          {
+            "quote": "Bottled water, case of 24         5 x  9.50          47.50",
+            "amountCents": 4750,
+            "item": "Bottled water"
+          },
+          {
+            "quote": "Plates, cups, napkins                                18.40",
+            "amountCents": 1840,
+            "item": "Plates, cups, napkins"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "Light refreshments are in the approved budget, but allowability depends on attendee count/sign-in support and the $8-per-attendee cap; the receipt alone doesn't show those facts.",
+        "missingInformation": "The sign-in sheet/attendee count needed to confirm the $8.00-per-attendee limit and eligible participants.",
+        "wouldChange": "If documentation shows the charge stayed within $8.00 per attendee for allowed attendees, the conclusion could change to allowable."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "(a) Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "(g) Be adequately documented. See §§ 200.300 through 200.309.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-2",
+          "quote": "The approved budget narrative includes light refreshments (fruit, baked goods, coffee and water; no full meals) for cohort students and their family members at evening Family College Nights, up to $8.00 per attendee as recorded on the sign-in sheet (Other);",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 14261,
+        "completion": 836
+      },
+      "responseId": "resp_b29a9404-c173-4f50-8725-ce79bfd89935"
+    },
+    {
+      "request": "lakeshore-gearup",
+      "id": "LG-1109",
+      "label": {
+        "expected": "allowable",
+        "acceptable": [
+          "allowable"
+        ],
+        "category": "Supplies",
+        "why": "A $1,089 laptop and $149 dock are each below the $5,000 per-unit level (2 CFR 200.1 equipment and supplies definitions), and a computing device essential and allocable to a 100% GEAR UP advisor is an allowable direct cost under 200.453(c)."
+      },
+      "description": "Laptop and dock for GEAR UP college and career advisor",
+      "amountCents": 123800,
+      "held": [
+        "NEEDS_REVIEW"
+      ],
+      "route": "read_rules",
+      "reviewer": "rule_review",
+      "flags": {
+        "keywords": [],
+        "injection": null,
+        "overThreshold": false,
+        "riskyCategory": false,
+        "mustReadRules": false
+      },
+      "rules": [
+        "200.403",
+        "200.404",
+        "200.453",
+        "200.1",
+        "200.439"
+      ],
+      "documentText": "COBALT HARBOR TECHNOLOGY\nInvoice CHT-1103-2207                 Invoice date 11/03/2026\nBill to: Lakeshore USD - GEAR UP (PO 26-04418)\nShip to: Lakeshore High School, College & Career Center\n\nQty  Item                                               Unit        Ext\n1    Laptop 14in, i5 / 16GB / 512GB, education config   1,089.00    1,089.00\n1    USB-C docking station                                149.00      149.00\n                                                                 ---------\nTotal                                                               1,238.00\n\nTerms Net 10.  Paid 11/09/2026, EFT 30871.\nAssigned user: GEAR UP College & Career Advisor (1.0 FTE, 100% GEAR UP).\nBelow the district's $5,000 capitalization level; recorded on the\nsensitive-items inventory.",
+      "document": {
+        "status": "matches",
+        "totalCents": 123800,
+        "differenceCents": null,
+        "quote": "Total                                                               1,238.00",
+        "keptLines": [
+          {
+            "quote": "1    Laptop 14in, i5 / 16GB / 512GB, education config   1,089.00    1,089.00",
+            "amountCents": 108900,
+            "item": "Laptop"
+          },
+          {
+            "quote": "1    USB-C docking station                                149.00      149.00",
+            "amountCents": 14900,
+            "item": "USB-C docking station"
+          }
+        ]
+      },
+      "agent": {
+        "allowability": "needs_review",
+        "reason": "A laptop and docking station under the equipment threshold are supplies/computing devices, but allowability depends on whether the device is essential and allocable to the award.",
+        "missingInformation": "Whether the laptop and dock are essential and allocable to the GEAR UP award rather than general-use technology.",
+        "wouldChange": "If the device is shown to be essential and allocable to the award, the charge could be allowable as a computing device cost."
+      },
+      "graphAllowability": "needs_review",
+      "finalAllowability": "needs_review",
+      "citations": [
+        {
+          "ref": "2 CFR 200.453",
+          "quote": "Charging computing devices as direct costs is allowable for devices that are essential and allocable, but not solely dedicated, to the performance of a Federal award.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.453"
+        },
+        {
+          "ref": "2 CFR 200.403",
+          "quote": "Be necessary and reasonable for the performance of the Federal award and be allocable thereto under these principles.",
+          "graphKept": true,
+          "appKept": true,
+          "url": "https://www.ecfr.gov/current/title-2/section-200.403"
+        },
+        {
+          "ref": "Award term T-1",
+          "quote": "Each payment request may include only allowable costs the district has already paid, supported by source documentation available on request.",
+          "graphKept": true,
+          "appKept": true
+        }
+      ],
+      "partial": null,
+      "disagreements": [],
+      "error": null,
+      "tokens": {
+        "prompt": 13764,
+        "completion": 784
+      },
+      "responseId": "resp_039459b6-0a9d-4da6-90f2-63b5985baa71"
+    }
+  ]
+}
