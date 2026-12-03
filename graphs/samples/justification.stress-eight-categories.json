@@ -1,0 +1,77 @@
+{
+  "program_name": "Upward Bound",
+  "award_number": "P047A26DEMO",
+  "payment_basis": "advance",
+  "categories": [
+    {
+      "category": "Personnel",
+      "amount_cents": 1234567
+    },
+    {
+      "category": "Fringe Benefits",
+      "amount_cents": 345678
+    },
+    {
+      "category": "Travel",
+      "amount_cents": 98765
+    },
+    {
+      "category": "Equipment",
+      "amount_cents": 612345
+    },
+    {
+      "category": "Supplies",
+      "amount_cents": 45678
+    },
+    {
+      "category": "Contractual",
+      "amount_cents": 234561
+    },
+    {
+      "category": "Other",
+      "amount_cents": 12399
+    },
+    {
+      "category": "Training Stipends",
+      "amount_cents": 88850
+    }
+  ],
+  "expense_start": "10/25/26",
+  "expense_end": "11/13/26",
+  "purposes": [
+    {
+      "category": "Personnel",
+      "examples": []
+    },
+    {
+      "category": "Fringe Benefits",
+      "examples": []
+    },
+    {
+      "category": "Travel",
+      "examples": []
+    },
+    {
+      "category": "Equipment",
+      "examples": []
+    },
+    {
+      "category": "Supplies",
+      "examples": []
+    },
+    {
+      "category": "Contractual",
+      "examples": []
+    },
+    {
+      "category": "Other",
+      "examples": []
+    },
+    {
+      "category": "Training Stipends",
+      "examples": []
+    }
+  ],
+  "personal_names": [],
+  "limit": 255
+}

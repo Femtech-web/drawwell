@@ -1,0 +1,99 @@
+{
+  "graphId": "gr_82f072a298a234f3",
+  "kind": "line",
+  "input": "graphs/samples/line-review.routine-salary.json",
+  "at": "2026-12-03T12:24:50.254Z",
+  "status": "completed",
+  "responseId": "resp_cab55c45-570b-4be1-bfcd-56bb282addbd",
+  "requestId": "cab55c45-570b-4be1-bfcd-56bb282addbd",
+  "latencyMs": 13423,
+  "usage": {
+    "promptTokens": 32363,
+    "completionTokens": 1945,
+    "totalTokens": 34308
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1101",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Personnel",
+      "allowability": "needs_review",
+      "reason": "The Personnel coding fits the described wages, but documentation is unverified and support for allocability and applicable compensation requirements needs confirmation.",
+      "citations": [],
+      "term_refs": [],
+      "partial_quote": null,
+      "partial_cents": null,
+      "partial_reason": null,
+      "partial_kept": false,
+      "missing_information": "Provide verified payroll support showing the wages charged to the award and their allocation to the supported activities.",
+      "would_change": "Verified documentation establishing the charge, allocation, and compliance with compensation requirements could support allowability."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "unverified",
+      "document_total_cents": null,
+      "document_total_quote": null,
+      "document_difference_cents": null,
+      "kept_lines": [
+        {
+          "quote": "Project Director                 1.00    2,884.62",
+          "amount_cents": 288462,
+          "item": "Project Director gross pay"
+        },
+        {
+          "quote": "Academic Advisor                 1.00    1,807.69",
+          "amount_cents": 180769,
+          "item": "Academic Advisor gross pay"
+        },
+        {
+          "quote": "Academic Advisor                 0.60    1,076.92",
+          "amount_cents": 107692,
+          "item": "Academic Advisor gross pay"
+        },
+        {
+          "quote": "Program Assistant                0.40      692.31",
+          "amount_cents": 69231,
+          "item": "Program Assistant gross pay"
+        },
+        {
+          "quote": "Gross wages charged to UB                6,461.54",
+          "amount_cents": 646154,
+          "item": "Gross wages charged to UB"
+        },
+        {
+          "quote": "Employer FICA (7.65%)                      494.31",
+          "amount_cents": 49431,
+          "item": "Employer FICA"
+        },
+        {
+          "quote": "Employer retirement (6%)                   387.69",
+          "amount_cents": 38769,
+          "item": "Employer retirement"
+        },
+        {
+          "quote": "Health insurance (employer share)        1,056.46",
+          "amount_cents": 105646,
+          "item": "Employer health insurance"
+        },
+        {
+          "quote": "Employer fringe charged to UB            1,938.46",
+          "amount_cents": 193846,
+          "item": "Employer fringe charged to UB"
+        }
+      ],
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": false,
+      "citations_kept": 0,
+      "citations_dropped": 0
+    },
+    "authority": "NONE"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "graphId": "gr_82f072a298a234f3",
+  "kind": "line",
+  "input": "graphs/samples/line-review.wine-in-catering.json",
+  "at": "2026-12-03T12:25:04.276Z",
+  "status": "completed",
+  "responseId": "resp_4e876a6d-7d89-4871-9a80-2055818c8ce8",
+  "requestId": "4e876a6d-7d89-4871-9a80-2055818c8ce8",
+  "latencyMs": 11278,
+  "usage": {
+    "promptTokens": 32107,
+    "completionTokens": 1546,
+    "totalTokens": 33653
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1105",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Other",
+      "allowability": "needs_review",
+      "reason": "The award term covers workshop meals or refreshments, but does not specifically address alcohol; confirm the event costs meet applicable award and cost criteria. Exclude the separately priced wine.",
+      "citations": [
+        {
+          "section": "200.423",
+          "quote": "The cost of alcoholic beverages is unallowable.",
+          "kept": true
+        }
+      ],
+      "term_refs": [],
+      "partial_quote": "House red wine (2 btl) @ 19.00                         38.00",
+      "partial_cents": 3800,
+      "partial_reason": "Alcoholic beverages are unallowable under the cited rule.",
+      "partial_kept": true,
+      "missing_information": "Confirm whether the event costs are necessary, reasonable, allocable, within award limitations, and adequately documented.",
+      "would_change": "Documentation establishing that the remaining costs meet applicable cost criteria and award limitations would support their allowability."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "matches",
+      "document_total_cents": 41260,
+      "document_total_quote": "TOTAL                                                 $412.60",
+      "document_difference_cents": null,
+      "kept_lines": [
+        {
+          "quote": "Taco bar, 45 guests @ 7.40                            333.00",
+          "amount_cents": 33300,
+          "item": "Taco bar for 45 guests"
+        },
+        {
+          "quote": "Lemonade and iced tea dispensers                       28.00",
+          "amount_cents": 2800,
+          "item": "Lemonade and iced tea dispensers"
+        },
+        {
+          "quote": "House red wine (2 btl) @ 19.00                         38.00",
+          "amount_cents": 3800,
+          "item": "House red wine"
+        },
+        {
+          "quote": "Disposable plates, cups, napkins                       13.60",
+          "amount_cents": 1360,
+          "item": "Disposable plates, cups, napkins"
+        }
+      ],
+      "injection_lines": [],
+      "keyword_flags": [
+        "alcohol",
+        "food"
+      ],
+      "over_equipment_threshold": false,
+      "must_read_rules": true,
+      "citations_kept": 1,
+      "citations_dropped": 0
+    },
+    "authority": "NONE"
+  }
+}

@@ -13,7 +13,7 @@ interface RowLabel { expected: Allow; acceptable: Allow[]; category?: string; mi
 interface RequestLabel { id: string; split: string; code?: string[]; rows: Record<string, RowLabel> }
 interface RowPrediction { allowability: Allow | null; category: string | null; mismatch: boolean; partialCents: number | null; injection: boolean }
 interface RunOutput { predictions: Record<string, RowPrediction>; codeFindings: string[]; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null; graph?: GraphDetail }
-interface GraphDetail { failed: number; attempts: number; routes: { routine: number; read_rules: number }; disagreements: string[]; routeSkipped: string[]; lines: { id: string; ok: boolean; route: string | null; reviewer: string | null; latencyMs: number; attempts: number; error: string | null; responseId: string | null }[] }
+interface GraphDetail { failed: number; attempts: number; routes: { routine: number; read_rules: number }; disagreements: string[]; routeSkipped: string[]; lines: { id: string; ok: boolean; route: string | null; reviewer: string | null; reviewed: Allow | null; graphAllowability: Allow | null; final: Allow | null; citations: number; citationsKept: number; document: string | null; latencyMs: number; attempts: number; error: string | null; responseId: string | null }[] }
 
 const PRICES: Record<string, [number, number]> = {
   "gpt-5.4-mini": [1.0, 6.0], "gpt-5.4": [3.25, 20], "gpt-5.4-nano": [0.25, 1.6], "gpt-6-luna": [0.13, 0.65],
@@ -46,7 +46,11 @@ function fromReview(input: ReviewInput, r: ReviewResult, ms: number): RunOutput 
       failed: r.graph?.failed ?? 0, attempts: r.graph?.attempts ?? 0, routes: r.graph?.routes ?? { routine: 0, read_rules: 0 },
       disagreements: Object.values(r.explanations).flatMap((e) => e.disagreements.map((d) => `${e.rowId}: ${d}`)),
       routeSkipped: Object.values(r.explanations).filter((e) => e.routeSkippedRules).map((e) => e.rowId),
-      lines: Object.values(r.explanations).map((e) => ({ id: e.rowId, ok: e.ok, route: e.route, reviewer: e.reviewer, latencyMs: e.latencyMs, attempts: e.attempts, error: e.error, responseId: e.responseId })),
+      lines: Object.values(r.explanations).map((e) => ({
+        id: e.rowId, ok: e.ok, route: e.route, reviewer: e.reviewer, reviewed: e.agent?.allowability ?? null, graphAllowability: e.graphAllowability,
+        final: e.finalAllowability, citations: e.citations.length, citationsKept: e.citations.filter((c) => c.appKept).length,
+        document: e.document?.status ?? null, latencyMs: e.latencyMs, attempts: e.attempts, error: e.error, responseId: e.responseId,
+      })),
     } : undefined,
   };
 }

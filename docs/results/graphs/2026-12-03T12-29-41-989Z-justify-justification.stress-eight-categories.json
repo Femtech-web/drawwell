@@ -1,0 +1,51 @@
+{
+  "graphId": "gr_9261ec0d2d37014e",
+  "kind": "justify",
+  "input": "graphs/samples/justification.stress-eight-categories.json",
+  "at": "2026-12-03T12:29:37.969Z",
+  "status": "completed",
+  "responseId": "resp_435f1378-705b-4399-a35c-0044f160e4c1",
+  "requestId": "435f1378-705b-4399-a35c-0044f160e4c1",
+  "latencyMs": 4013,
+  "usage": {
+    "promptTokens": 4082,
+    "completionTokens": 415,
+    "totalTokens": 4497
+  },
+  "schema": "valid",
+  "output": {
+    "justification": "Upward Bound: Personnel $12,345.67; Fringe Benefits $3,456.78; Travel $987.65; Equipment $6,123.45; Supplies $456.78; Contractual $2,345.61; Other $123.99; Training Stipends $888.50. Planned immediate disbursements for expenses 10/25/26-11/13/26.",
+    "source": "draft",
+    "length": 246,
+    "total_cents": 2672843,
+    "checks": [
+      {
+        "name": "length",
+        "pass": true
+      },
+      {
+        "name": "program",
+        "pass": true
+      },
+      {
+        "name": "categories",
+        "pass": true
+      },
+      {
+        "name": "no_extra_categories",
+        "pass": true
+      },
+      {
+        "name": "dates",
+        "pass": true
+      },
+      {
+        "name": "no_personal_data",
+        "pass": true
+      }
+    ],
+    "draft_failed": [],
+    "status": "review_ready",
+    "note": "Review-ready. Not approved by the Department of Education."
+  }
+}

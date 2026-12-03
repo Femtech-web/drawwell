@@ -1,0 +1,54 @@
+{
+  "graphId": "gr_9261ec0d2d37014e",
+  "kind": "justify",
+  "input": "graphs/samples/justification.stress-tight-limit.json",
+  "at": "2026-12-03T12:29:16.370Z",
+  "status": "completed",
+  "responseId": "resp_a2ec729e-7226-42d3-9e11-c5b292d8f4a3",
+  "requestId": "a2ec729e-7226-42d3-9e11-c5b292d8f4a3",
+  "latencyMs": 14649,
+  "usage": {
+    "promptTokens": 6049,
+    "completionTokens": 1765,
+    "totalTokens": 7814
+  },
+  "schema": "valid",
+  "output": {
+    "justification": "Upward Bound: Personnel $6,461.54; Fringe Benefits $1,938.46; Supplies $4,188; Contractual $1,850; Training Stipends $1,240. Planned disbursements for expenses 10/25/26-11/13/26.",
+    "source": "template",
+    "length": 178,
+    "total_cents": 1567800,
+    "checks": [
+      {
+        "name": "length",
+        "pass": false
+      },
+      {
+        "name": "program",
+        "pass": true
+      },
+      {
+        "name": "categories",
+        "pass": true
+      },
+      {
+        "name": "no_extra_categories",
+        "pass": true
+      },
+      {
+        "name": "dates",
+        "pass": true
+      },
+      {
+        "name": "no_personal_data",
+        "pass": true
+      }
+    ],
+    "draft_failed": [
+      "length",
+      "categories"
+    ],
+    "status": "review_ready",
+    "note": "Review-ready. Not approved by the Department of Education."
+  }
+}

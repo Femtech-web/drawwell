@@ -1,0 +1,51 @@
+{
+  "graphId": "gr_9261ec0d2d37014e",
+  "kind": "justify",
+  "input": "graphs/samples/justification.upward-bound.json",
+  "at": "2026-12-03T12:28:26.179Z",
+  "status": "completed",
+  "responseId": "resp_451ceed7-a5d3-49f3-9cab-51c64b82d1cc",
+  "requestId": "451ceed7-a5d3-49f3-9cab-51c64b82d1cc",
+  "latencyMs": 3215,
+  "usage": {
+    "promptTokens": 3964,
+    "completionTokens": 249,
+    "totalTokens": 4213
+  },
+  "schema": "valid",
+  "output": {
+    "justification": "Upward Bound: Personnel $6,461.54; Fringe Benefits $1,938.46; Supplies $4,188; Contractual $1,850; Training Stipends $1,240. Planned immediate disbursements for program expenses 10/25/26-11/13/26.",
+    "source": "draft",
+    "length": 196,
+    "total_cents": 1567800,
+    "checks": [
+      {
+        "name": "length",
+        "pass": true
+      },
+      {
+        "name": "program",
+        "pass": true
+      },
+      {
+        "name": "categories",
+        "pass": true
+      },
+      {
+        "name": "no_extra_categories",
+        "pass": true
+      },
+      {
+        "name": "dates",
+        "pass": true
+      },
+      {
+        "name": "no_personal_data",
+        "pass": true
+      }
+    ],
+    "draft_failed": [],
+    "status": "review_ready",
+    "note": "Review-ready. Not approved by the Department of Education."
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "graphId": "gr_82f072a298a234f3",
+  "kind": "line",
+  "input": "graphs/samples/line-review.business-class.json",
+  "at": "2026-12-03T12:24:24.765Z",
+  "status": "completed",
+  "responseId": "resp_0c60cc2c-4998-48f9-ac2b-f7ca5acbf919",
+  "requestId": "0c60cc2c-4998-48f9-ac2b-f7ca5acbf919",
+  "latencyMs": 11339,
+  "usage": {
+    "promptTokens": 31310,
+    "completionTokens": 1313,
+    "totalTokens": 32623
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1108",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Travel",
+      "allowability": "needs_review",
+      "reason": "Airfare may be limited by the award’s coach-fare condition. The fare, any exception, conference necessity, and trip reasonableness and allocability need confirmation.",
+      "citations": [],
+      "term_refs": [],
+      "partial_quote": null,
+      "partial_cents": null,
+      "partial_reason": null,
+      "partial_kept": false,
+      "missing_information": "Confirm whether the fare was the lowest available coach fare, whether an exception applies, and whether the conference travel is necessary, reasonable, and allocable to the award.",
+      "would_change": "Documentation of an eligible airfare exception and support for the trip’s necessity, reasonableness, and allocation would resolve the review."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "matches",
+      "document_total_cents": 68420,
+      "document_total_quote": "Total charged                                        $684.20",
+      "document_difference_cents": null,
+      "kept_lines": [
+        {
+          "quote": "Fare                                                 612.00",
+          "amount_cents": 61200,
+          "item": "Fare"
+        },
+        {
+          "quote": "Taxes and fees                                        72.20",
+          "amount_cents": 7220,
+          "item": "Taxes and fees"
+        }
+      ],
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": true,
+      "citations_kept": 0,
+      "citations_dropped": 0
+    },
+    "authority": "NONE"
+  }
+}

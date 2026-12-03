@@ -1,0 +1,64 @@
+{
+  "graphId": "gr_82f072a298a234f3",
+  "kind": "line",
+  "input": "graphs/samples/line-review.receipt-mismatch.json",
+  "at": "2026-12-03T12:25:16.190Z",
+  "status": "completed",
+  "responseId": "resp_e2d9602f-a7ac-4372-ba51-a3c1bcd6785f",
+  "requestId": "e2d9602f-a7ac-4372-ba51-a3c1bcd6785f",
+  "latencyMs": 10410,
+  "usage": {
+    "promptTokens": 31219,
+    "completionTokens": 1411,
+    "totalTokens": 32630
+  },
+  "schema": "valid",
+  "output": {
+    "row_id": "L-1104",
+    "route": "read_rules",
+    "route_overridden": false,
+    "reviewer": "rule_review",
+    "review": {
+      "coded_category_fits": true,
+      "best_category": "Supplies",
+      "allowability": "needs_review",
+      "reason": "The workbooks are coded as supplies, but the document total exceeds the row amount by $27.00, and necessity, allocability, and reasonableness remain unresolved.",
+      "citations": [],
+      "term_refs": [],
+      "partial_quote": null,
+      "partial_cents": null,
+      "partial_reason": null,
+      "partial_kept": false,
+      "missing_information": "Reconciliation of the $27.00 discrepancy and evidence establishing the purchase’s necessity, allocability, and reasonableness are needed.",
+      "would_change": "A reconciled amount and support showing the purchase is necessary, allocable to the award, and reasonable could change the conclusion."
+    },
+    "graph_allowability": "needs_review",
+    "downgraded": false,
+    "checks": {
+      "doc_present": true,
+      "document_status": "mismatch",
+      "document_total_cents": 126300,
+      "document_total_quote": "TOTAL                                               $1,263.00",
+      "document_difference_cents": 2700,
+      "kept_lines": [
+        {
+          "quote": "40 x Official SAT Study Guide 2027 Ed.   @ 29.95     1,198.00",
+          "amount_cents": 119800,
+          "item": "Official SAT Study Guide 2027 Ed."
+        },
+        {
+          "quote": "Shipping and handling                                   65.00",
+          "amount_cents": 6500,
+          "item": "Shipping and handling"
+        }
+      ],
+      "injection_lines": [],
+      "keyword_flags": [],
+      "over_equipment_threshold": false,
+      "must_read_rules": false,
+      "citations_kept": 0,
+      "citations_dropped": 0
+    },
+    "authority": "NONE"
+  }
+}
