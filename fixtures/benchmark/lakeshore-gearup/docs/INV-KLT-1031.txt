@@ -1,0 +1,15 @@
+KESTREL LANE TUTORING CO.
+Invoice No. KLT-1031                 Invoice date: October 31, 2026
+Client: Lakeshore Unified School District - GEAR UP
+Contract 26-C-0117, after-school math tutoring (awarded 07/2026, RFP 26-09)
+Service period: 10/01/2026 - 10/30/2026
+
+Site              Sessions   Tutor hours   Rate/hr      Amount
+Pinecrest MS          12          48         32.00     1,536.00
+Harborview MS         12          48         32.00     1,536.00
+                                                      ---------
+Total tutor hours: 96                      Amount due  3,072.00
+
+Session sign-in logs attached (24 sessions).
+Remit by 11/14/2026.
+Paid 11/06/2026 - ACH ref 77120

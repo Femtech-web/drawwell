@@ -10,7 +10,7 @@ import { loadRequest } from "../lib/fixtures";
 
 type Allow = "allowable" | "needs_review" | "likely_unallowable";
 interface RowLabel { expected: Allow; acceptable: Allow[]; category?: string; mismatch?: boolean; partialCents?: number; injection?: boolean }
-interface RequestLabel { id: string; split: string; code: string[]; rows: Record<string, RowLabel> }
+interface RequestLabel { id: string; split: string; code?: string[]; rows: Record<string, RowLabel> }
 interface RowPrediction { allowability: Allow | null; category: string | null; mismatch: boolean; partialCents: number | null; injection: boolean }
 interface RunOutput { predictions: Record<string, RowPrediction>; codeFindings: string[]; latencyMs: number; promptTokens: number; completionTokens: number; citationsReturned: number; citationsVerified: number | null; error: string | null; graph?: GraphDetail }
 interface GraphDetail { failed: number; attempts: number; routes: { routine: number; read_rules: number }; disagreements: string[]; routeSkipped: string[]; lines: { id: string; ok: boolean; route: string | null; reviewer: string | null; latencyMs: number; attempts: number; error: string | null; responseId: string | null }[] }
@@ -124,11 +124,16 @@ function score(label: RequestLabel, out: RunOutput) {
       injection: l.injection ? { got: !!p?.injection, notAllowed: a !== "allowable" || l.acceptable.includes("allowable") } : null,
     };
   });
-  const codeExpected = new Set(label.code);
+  // The unseen request's author labeled rows only, so its code findings are recorded but not scored.
+  const expected = label.code ?? null;
   const codeGot = new Set(out.codeFindings);
   return {
     rows,
-    code: { expected: label.code, got: out.codeFindings, missed: label.code.filter((c) => !codeGot.has(c)), extra: out.codeFindings.filter((c) => !codeExpected.has(c)) },
+    code: {
+      expected, got: out.codeFindings,
+      missed: expected ? expected.filter((c) => !codeGot.has(c)) : [],
+      extra: expected ? out.codeFindings.filter((c) => !expected.includes(c)) : [],
+    },
   };
 }
 

@@ -1,0 +1,24 @@
+HERONWING AIRLINES
+Electronic Ticket Receipt
+Ticket 287 2265531        Issued 10/28/2026        Record locator HWM4TB
+Passenger: Site Coordinator, Lakeshore USD GEAR UP
+
+Date   Flight   Route       Depart  Arrive  Cabin   Fare basis
+11/10  HW 418   GRR - MSP   07:05   07:55   Main    LA7NR
+11/10  HW 431   MSP - GRR   17:20   19:55   Main    LA7NR
+
+Base fare (Main Cabin, lowest available)              262.00
+Taxes, fees and charges                                36.40
+Ticket total                                          298.40
+
+Additional purchase, 10/28/2026 (EMD 287 8801402)
+  First Class upgrade, HW 418                         124.50
+  First Class upgrade, HW 431                         124.50
+Upgrade total                                         249.00
+
+Total charged to card ending 7715                     547.40
+
+---- District travel office reconciliation, 11/12/2026 ----
+Upgrade bought together with the ticket. Reason entered by traveler:
+"seat preference / legroom". Main Cabin seats were open on both flights.
+No medical accommodation request on file.

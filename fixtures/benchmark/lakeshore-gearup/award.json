@@ -1,0 +1,45 @@
+{
+  "id": "lakeshore-gearup",
+  "label": "GEAR UP · November reimbursement",
+  "summary": "A GEAR UP partnership paid by reimbursement asks to be repaid for costs it paid in October and early November. Twelve paid ledger rows.",
+  "award": {
+    "awardNumber": "P334A26DEMO",
+    "programName": "GEAR UP",
+    "assistanceListing": "84.334A",
+    "recipient": "Lakeshore Unified School District (fictional)",
+    "budgetPeriodStart": "2026-01-01",
+    "budgetPeriodEnd": "2026-12-31",
+    "paymentBasis": "reimbursement",
+    "advanceWindowDays": 3,
+    "capitalizationThreshold": 5000,
+    "requestDate": "2026-11-17"
+  },
+  "terms": [
+    {
+      "id": "T-1",
+      "title": "Payment method (specific condition)",
+      "text": "As a specific condition of this award under 2 CFR 200.208, Lakeshore Unified School District is paid by reimbursement through G5. Each payment request may include only allowable costs the district has already paid, supported by source documentation available on request."
+    },
+    {
+      "id": "T-2",
+      "title": "Activities in the approved budget narrative",
+      "text": "The approved budget narrative includes light refreshments (fruit, baked goods, coffee and water; no full meals) for cohort students and their family members at evening Family College Nights, up to $8.00 per attendee as recorded on the sign-in sheet (Other); charter transportation for cohort campus visits (Other); contracted after-school tutoring (Contractual); college-planning materials and classroom supplies for cohort students (Supplies); and staff travel to one national college-access conference and to regional GEAR UP partnership meetings (Travel)."
+    },
+    {
+      "id": "T-3",
+      "title": "Supplement, not supplant",
+      "text": "GEAR UP funds must supplement, and may not supplant, other Federal, State and local funds. The district provides every student's required core-course textbooks and a district-issued student Chromebook from State and local funds. These items may not be charged to this award, including when they are issued to GEAR UP cohort students."
+    },
+    {
+      "id": "T-4",
+      "title": "Equipment",
+      "text": "The district's capitalization level for financial statement purposes is $5,000 per unit. No equipment is included in the approved budget. Purchasing equipment with award funds requires the program officer's prior written approval."
+    },
+    {
+      "id": "T-5",
+      "title": "Travel",
+      "text": "Staff travel follows district Board Policy 3541 and 2 CFR 200.475. Airfare is limited to the lowest available coach fare. A higher class of service is allowable only when one of the conditions in 2 CFR 200.475(e)(1) applies and is justified and documented for that trip."
+    }
+  ],
+  "order": 4
+}

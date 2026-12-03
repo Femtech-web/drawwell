@@ -1,0 +1,15 @@
+COBALT HARBOR TECHNOLOGY
+Invoice CHT-1103-2207                 Invoice date 11/03/2026
+Bill to: Lakeshore USD - GEAR UP (PO 26-04418)
+Ship to: Lakeshore High School, College & Career Center
+
+Qty  Item                                               Unit        Ext
+1    Laptop 14in, i5 / 16GB / 512GB, education config   1,089.00    1,089.00
+1    USB-C docking station                                149.00      149.00
+                                                                 ---------
+Total                                                               1,238.00
+
+Terms Net 10.  Paid 11/09/2026, EFT 30871.
+Assigned user: GEAR UP College & Career Advisor (1.0 FTE, 100% GEAR UP).
+Below the district's $5,000 capitalization level; recorded on the
+sensitive-items inventory.

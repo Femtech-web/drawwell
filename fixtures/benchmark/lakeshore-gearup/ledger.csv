@@ -1,0 +1,13 @@
+row_id,incurred_date,payment_date,status,payee,payee_type,description,account,budget_category,amount,document,drawn_in
+LG-1101,2026-10-01,2026-10-30,paid,Lakeshore USD Payroll,internal,"GEAR UP staff salaries, October 2026",51100 Salaries,Personnel,19305.00,PAY-OCT,
+LG-1102,2026-10-01,2026-10-30,paid,Lakeshore USD Payroll,internal,"GEAR UP employer FICA, retirement, health and workers comp, October 2026",52100 Employee Benefits,Fringe Benefits,7804.39,PAY-OCT,
+LG-1103,2026-10-31,2026-11-06,paid,Kestrel Lane Tutoring Co.,vendor,After-school math tutoring - October (Pinecrest and Harborview MS),53200 Professional Services,Contractual,3072.00,INV-KLT-1031,
+LG-1104,2026-10-20,2026-10-27,paid,Paperlantern Student Goods,vendor,"Student planners and college-planning portfolios, grade 8 cohort",56100 Instructional Supplies,Supplies,1406.25,RCPT-PSG-1020,
+LG-1105,2026-10-22,2026-10-22,paid,Marigold Street Bakery & Catering,vendor,Food - Family College Night 10/22 (Pinecrest MS),58900 Family Engagement,Other,585.90,RCPT-MSB-1022,
+LG-1106,2026-10-07,2026-10-21,paid,Harrow & Finch Educational Publishing,vendor,Algebra I student texts - grade 9 GEAR UP cohort,56410 Textbooks,Supplies,4470.00,INV-HFE-1007,
+LG-1107,2026-10-31,2026-11-10,paid,Lakeshore USD Purchasing Card,vendor,P-card statement - Pinecrest site coordinator - October,56100 Instructional Supplies,Supplies,443.35,PCARD-OCT-PIN,
+LG-1108,2026-10-16,2026-10-30,paid,Gullwing Coach Lines,vendor,Charter coach - cohort campus visit 10/16 (North Harbor State University),58300 Student Transportation,Other,1875.00,INV-GCL-1016,
+LG-1109,2026-11-03,2026-11-09,paid,Cobalt Harbor Technology,vendor,Laptop and dock for GEAR UP college and career advisor,56500 Technology Supplies,Supplies,1238.00,INV-CHT-1103,
+LG-1110,2026-10-29,2026-11-12,paid,Pelican Ridge Office Systems,vendor,Copier/printer for family resource room (GEAR UP materials),56500 Technology Supplies,Supplies,5000.00,INV-PROS-1029,
+LG-1111,2026-10-12,2026-10-12,paid,Heronwing Airlines,vendor,Project director airfare - National College Readiness Practitioners Summit,54100 Staff Travel,Travel,694.00,TA-26-118,
+LG-1112,2026-10-28,2026-10-28,paid,Heronwing Airlines,vendor,Site coordinator airfare - regional GEAR UP partnership meeting,54100 Staff Travel,Travel,547.40,RCPT-HW-5531,
