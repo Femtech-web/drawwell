@@ -15,6 +15,18 @@ Everything below can be checked on the live site (no account) or from a clone wi
 7. **For state reviewers.** A queue of eight fictional district justifications: three ready, five needing follow-up, each with its exact gap. Click the "payroll" row.
 8. **Optional, PDFs.** Review a drawdown → Use your own files: the templates plus the [sample receipts as PDFs](public/templates/receipts-pdf.zip). The review finds the same mismatch and wine line in the PDF text.
 
+## Graph Sharding (Expansion Round)
+
+With `SERV_GRAPH_LINE_REVIEW_ID` and `SERV_GRAPH_JUSTIFY_ID` set, as on the live site, reviews run through two SERV graphs instead of one call. Claims 1, 2 and 12 below describe the single call, which `REVIEW_ENGINE=single` brings back.
+
+1. **Graphs page.** What SERV built from each prompt, including the version it restructured; the benchmark against the single call; complete requests; failure paths run live.
+2. **Review a drawdown → Upward Bound → Run the review.** About 20 seconds. The sidebar lists one line-review graph run per line with its time.
+3. **Show me why** on any line: the record, what code checked, how the graph routed it, the model's proposal, each source with whether it was verified, what is missing, and the graph run id.
+4. **L-1108 (business class) → Add evidence and re-check → Fill in sample evidence → Re-check this line.** A synthetic travel exception memo goes through the graph again; the answer and its citation appear beside the original finding, which stays.
+5. **Step 4 → Draft with SERV.** The justification graph drafts, checks and, if needed, revises; Drawwell checks the result again.
+
+Write-up: [`docs/graph-sharding.md`](docs/graph-sharding.md).
+
 ## Claims
 
 | # | Claim | How to check | Expected | Evidence |
