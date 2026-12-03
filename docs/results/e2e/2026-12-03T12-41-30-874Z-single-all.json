@@ -1,0 +1,147 @@
+{
+  "at": "2026-12-03T12:41:30.874Z",
+  "engine": "single",
+  "model": "gpt-5.4-mini",
+  "features": {
+    "model": "gpt-5.4-mini",
+    "multipath": true,
+    "kronos": false,
+    "promptGuard": true,
+    "shadow": {
+      "hint": "Every request row id appears exactly once. Every citation quote is copied word for word from the provided rule excerpts or award terms. No row is likely_unallowable when the cited rule contains an exception that could apply. document_total_quote is copied exactly from the document.",
+      "maxIterations": 2
+    }
+  },
+  "results": [
+    {
+      "request": "upward-bound",
+      "lines": 10,
+      "blockedByCode": 2,
+      "reviewMs": 59177,
+      "justifyMs": 6448,
+      "totalMs": 65625,
+      "reviewTokens": {
+        "calls": 1,
+        "prompt": 12375,
+        "completion": 1720
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 693,
+        "completion": 91
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "serv",
+        "graphSource": null,
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "community-schools",
+      "lines": 9,
+      "blockedByCode": 2,
+      "reviewMs": 45786,
+      "justifyMs": 8181,
+      "totalMs": 53967,
+      "reviewTokens": {
+        "calls": 2,
+        "prompt": 11753,
+        "completion": 1609
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 666,
+        "completion": 84
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "serv",
+        "graphSource": null,
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "talent-search",
+      "lines": 6,
+      "blockedByCode": 0,
+      "reviewMs": 43824,
+      "justifyMs": 9698,
+      "totalMs": 53522,
+      "reviewTokens": {
+        "calls": 2,
+        "prompt": 11268,
+        "completion": 1357
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 650,
+        "completion": 84
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "serv",
+        "graphSource": null,
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "harbor-charter",
+      "lines": 12,
+      "blockedByCode": 0,
+      "reviewMs": 64518,
+      "justifyMs": 9013,
+      "totalMs": 73531,
+      "reviewTokens": {
+        "calls": 1,
+        "prompt": 12217,
+        "completion": 1712
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 670,
+        "completion": 89
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "serv",
+        "graphSource": null,
+        "passes": true,
+        "error": null
+      }
+    },
+    {
+      "request": "lakeshore-gearup",
+      "lines": 12,
+      "blockedByCode": 0,
+      "reviewMs": 52692,
+      "justifyMs": 9825,
+      "totalMs": 62517,
+      "reviewTokens": {
+        "calls": 2,
+        "prompt": 14549,
+        "completion": 2333
+      },
+      "justifyTokens": {
+        "calls": 1,
+        "prompt": 671,
+        "completion": 93
+      },
+      "failedLines": 0,
+      "reviewError": null,
+      "justification": {
+        "source": "serv",
+        "graphSource": null,
+        "passes": true,
+        "error": null
+      }
+    }
+  ]
+}

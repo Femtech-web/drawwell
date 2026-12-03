@@ -15,7 +15,7 @@ The console API takes a browser session, not an API key, so graphs are created b
 
 1. New graph from a system prompt. Paste the prompt file.
 2. Paste the input schema and the output schema.
-3. Generate, then check the steps against the prompt (names may differ slightly):
+3. Generate, then compare the steps SERV built with the prompt. SERV can restructure a prompt: from the first line-review prompt it built 15 steps instead of 8 and moved the allowability verdict into a decision step (see [`v1/STEPS.md`](v1/STEPS.md)). The current prompt pins the steps:
 
    | Line review step | Kind | Model |
    |---|---|---|
@@ -38,12 +38,30 @@ The console API takes a browser session, not an API key, so graphs are created b
    | check_revision | script | none |
    | finalize | script | none |
 
-4. Run it once on a sample input, then copy its `gr_` id into `.env`:
+4. Run it once on a sample input (`pnpm graph:run line graphs/samples/line-review.business-class.json`), then copy its `gr_` id into `.env`:
 
    ```
    SERV_GRAPH_LINE_REVIEW_ID=gr_...
    SERV_GRAPH_JUSTIFY_ID=gr_...
    ```
+
+## Graphs in use
+
+| Graph | Id | Status |
+|---|---|---|
+| Line review v1 | `gr_82f072a298a234f3` | Retired: answered needs_review on all 49 benchmark lines |
+| Justification | `gr_9261ec0d2d37014e` | In use: 7 steps as written; draft, revision and template paths all ran live |
+
+## Measuring
+
+| Command | What it records |
+|---|---|
+| `pnpm bench graph x all frozen` / `unseen` | Benchmark through the graph, scored like the single-call version, with each line's route and verdicts |
+| `pnpm graph:e2e graph all` / `single all` | Complete requests: review every line, then the justification |
+| `pnpm graph:failures` | Missing graph, wrong graph, exhausted time budget, transport timeout, justification fallbacks |
+| `pnpm graph:run justify graphs/samples/justification.stress-*.json` | Forces the revise and template branches |
+
+Results land in `docs/results/` and appear on the app's `/graphs` page. The API returns no per-step trace and no cost: step timings and per-run cost come from the console.
 
 A `gr_` id only works with the workspace's API key, so it is safe to publish; the key is not.
 
