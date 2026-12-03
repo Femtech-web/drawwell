@@ -8,6 +8,7 @@ import type { JustifyResult, ReviewResult } from "@/engine/review";
 import { summarizeRequest, type Adjustment } from "@/engine/totals";
 import type { Award, AwardTerm, BudgetLine, Finding, LedgerRow, SupportingDocument } from "@/engine/types";
 import { SAMPLE_SOURCES } from "@/samples/data.generated";
+import { SAMPLE_EVIDENCE } from "@/samples/evidence";
 import { Money, SectionHeader, Stamp } from "../parts";
 import { ExpenseTable } from "./ExpenseTable";
 import { FindingsPanel, type Resolution } from "./FindingsPanel";
@@ -20,6 +21,7 @@ import { UploadPanel, type UploadResult } from "./UploadPanel";
 export interface Loaded {
   sourceLabel: string;
   sample: boolean;
+  sampleId?: string;
   award: Award;
   budgetCsv: string;
   ledgerCsv: string;
@@ -40,7 +42,7 @@ interface Status {
 function loadSample(id: string): Loaded {
   const s = SAMPLE_SOURCES.find((x) => x.id === id)!;
   return {
-    sourceLabel: s.label, sample: true, award: s.award, budgetCsv: s.budgetCsv, ledgerCsv: s.ledgerCsv,
+    sourceLabel: s.label, sample: true, sampleId: s.id, award: s.award, budgetCsv: s.budgetCsv, ledgerCsv: s.ledgerCsv,
     budget: parseBudgetCsv(s.budgetCsv).rows, ledger: parseLedgerCsv(s.ledgerCsv).rows, terms: s.terms, documents: s.documents,
   };
 }
@@ -88,6 +90,10 @@ export function Workspace() {
     start({ sourceLabel: "Your files", sample: false, ...u });
   }
 
+  const sampleEvidence = useMemo(() => {
+    const prefix = data?.sampleId ? `${data.sampleId}:` : null;
+    return prefix ? Object.fromEntries(Object.entries(SAMPLE_EVIDENCE).filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k.slice(prefix.length), v])) : {};
+  }, [data]);
   const reviewedRows = useMemo(() => new Set(review ? [...review.servRowIds, ...review.findings.flatMap((f) => f.rowIds)] : []), [review]);
 
   const blockedRows = useMemo(() => {
@@ -293,7 +299,7 @@ export function Workspace() {
               <section id="findings" className="scroll-mt-20">
                 <FindingsPanel
                   review={review} data={data} resolutions={resolutions} excluded={excluded} onResolve={resolve}
-                  recheck={review.engine === "graph" ? { rechecks, recheckingRow, onRecheck: recheck } : undefined}
+                  recheck={review.engine === "graph" ? { rechecks, recheckingRow, onRecheck: recheck, samples: sampleEvidence } : undefined}
                 />
               </section>
             )}

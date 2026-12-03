@@ -183,13 +183,14 @@ const KIND_LABEL: Record<AddedEvidence["kind"], string> = {
 
 /** Lets the administrator add evidence and re-run this one line; the original finding stays as it was. */
 export function RecheckPanel({
-  rowId, before, entries, busy, onRecheck,
+  rowId, before, entries, busy, onRecheck, sample,
 }: {
   rowId: string;
   before: LineExplanation;
   entries: RecheckEntry[];
   busy: boolean;
   onRecheck: (rowId: string, evidence: AddedEvidence) => void;
+  sample?: AddedEvidence;
 }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<AddedEvidence["kind"]>("term");
@@ -206,6 +207,17 @@ export function RecheckPanel({
       {(open || entries.length > 0) && (
         <div className="rounded border border-rule bg-paper-deep/30 p-3 sm:p-4">
           <div className="eyebrow mb-2">Reconsider with new evidence</div>
+          {sample && (
+            <p className="mb-2 text-xs text-ink-soft">
+              <button
+                className="underline decoration-rule underline-offset-2 hover:decoration-ink"
+                onClick={() => { setKind(sample.kind); setTitle(sample.title); setText(sample.text); }}
+              >
+                Fill in sample evidence
+              </button>{" "}
+              (synthetic, written for this demo: {sample.title.toLowerCase()})
+            </p>
+          )}
           <div className="flex flex-wrap gap-2 text-sm">
             {(Object.keys(KIND_LABEL) as AddedEvidence["kind"][]).map((k) => (
               <label key={k} className={`px-2.5 py-1 rounded border cursor-pointer ${kind === k ? "border-ink bg-paper" : "border-rule"}`}>

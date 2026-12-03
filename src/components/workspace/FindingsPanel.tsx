@@ -12,6 +12,7 @@ export interface RecheckProps {
   rechecks: Record<string, RecheckEntry[]>;
   recheckingRow: string | null;
   onRecheck: (rowId: string, evidence: AddedEvidence) => void;
+  samples?: Record<string, AddedEvidence>;
 }
 
 export type Resolution = "exclude" | "keep" | "accept";
@@ -27,7 +28,7 @@ function LineTrace({ rowId, review, data, recheck }: { rowId: string; review: Re
     <>
       <WhyPanel e={e} row={row} codeFindings={codeFindings} />
       {recheck && e.ok && (
-        <RecheckPanel rowId={rowId} before={e} entries={recheck.rechecks[rowId] ?? []} busy={recheck.recheckingRow === rowId} onRecheck={recheck.onRecheck} />
+        <RecheckPanel rowId={rowId} before={e} entries={recheck.rechecks[rowId] ?? []} busy={recheck.recheckingRow === rowId} onRecheck={recheck.onRecheck} sample={recheck.samples?.[rowId]} />
       )}
     </>
   );
