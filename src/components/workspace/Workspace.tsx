@@ -291,7 +291,7 @@ export function Workspace() {
                   )}
                 </span>
               </div>
-              {reviewing && <ReviewProgress elapsed={elapsed} />}
+              {reviewing && <ReviewProgress elapsed={elapsed} graph={status?.engine === "graph" && !!status.graphs} />}
               {reviewError && <p className="mt-4 text-sm text-seal">{reviewError}</p>}
             </section>
 
@@ -416,14 +416,19 @@ const STEPS = [
   "Shadow Agent: SERV validates its draft against the rules before answering",
   "Drawwell verifies every citation and document quote word for word",
 ];
+const GRAPH_STEPS = [
+  "Code checks: duplicates, budget period, payment method, budget lines",
+  "One line-review graph run per line, four at a time: read the receipt, route, review against 2 CFR 200 and the award terms, verify",
+  "Drawwell re-checks every answer: citations and document quotes word for word",
+];
 
-function ReviewProgress({ elapsed }: { elapsed: number }) {
+function ReviewProgress({ elapsed, graph }: { elapsed: number; graph: boolean }) {
   return (
     <div className="mt-5 card p-5">
       <div className="h-1 bg-paper-deep rounded scanbar" />
       <div className="mt-4 text-sm font-semibold">Running · {elapsed}s</div>
       <ol className="mt-2 space-y-1.5 text-sm text-ink-soft">
-        {STEPS.map((s, i) => (
+        {(graph ? GRAPH_STEPS : STEPS).map((s, i) => (
           <li key={s}><span className="font-mono text-xs mr-2 text-ink-faint">{i + 1}</span>{s}</li>
         ))}
       </ol>

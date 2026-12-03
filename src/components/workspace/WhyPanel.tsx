@@ -283,6 +283,9 @@ function Comparison({ rowId, before, entry }: { rowId: string; before: LineExpla
         <div className="card p-3">
           <div className="eyebrow mb-1">After the new evidence</div>
           <Verdict a={b} />
+          {after?.agent?.allowability && after.agent.allowability !== b && (
+            <p className="mt-1.5 text-xs text-seal">The graph answered {VERDICT[after.agent.allowability].label.toLowerCase()}; Drawwell&apos;s checks did not confirm it.</p>
+          )}
           <p className="mt-1.5">{after?.agent?.reason ?? after?.error ?? "No graph run: the line is blocked by code."}</p>
         </div>
       </div>
