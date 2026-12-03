@@ -81,7 +81,7 @@ export function verifyServReview(
       const term = terms.find((x) => x.id === t.term_id);
       if (term && quoteAppearsIn(t.quote, term.text)) {
         stats.termRefsVerified++;
-        citations.push({ kind: "term", ref: `Award term ${term.id}: ${term.title}`, quote: t.quote.trim() });
+        citations.push({ kind: "term", ref: term.id === "ADDED" ? term.title : `Award term ${term.id}: ${term.title}`, quote: t.quote.trim() });
       } else rejected++;
     }
 

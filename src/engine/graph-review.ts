@@ -302,7 +302,7 @@ export async function reviewWithGraph(input: ReviewInput, graphId: string, opts:
         const appKept = appKeepsCitation(c.section, c.quote);
         return { ref: `2 CFR ${c.section}`, quote: c.quote, graphKept: c.kept ?? null, appKept, url: cfrUrl(c.section) };
       }),
-      ...out.review.term_refs.map((t) => ({ ref: `Award term ${t.term_id}`, quote: t.quote, graphKept: t.kept ?? null, appKept: appKeepsTerm(input.terms, t.term_id, t.quote) })),
+      ...out.review.term_refs.map((t) => ({ ref: t.term_id === ADDED_TERM_ID ? "Added by the administrator" : `Award term ${t.term_id}`, quote: t.quote, graphKept: t.kept ?? null, appKept: appKeepsTerm(input.terms, t.term_id, t.quote) })),
     ];
     const appPartial = verified.proposedAdjustments.find((a) => a.rowId === row.id);
     const partial = out.review.partial_quote && out.review.partial_cents !== null
@@ -358,13 +358,17 @@ export const ADDED_TERM_ID = "ADDED";
  * Re-runs one line through the graph with evidence the administrator supplied. An added award condition joins the
  * award terms; a corrected document replaces the line's document and an extra one is appended to it, for this run only. The code checks
  * run again too, so new evidence can never clear a code-proven error.
+ *
+ * The graph's review steps see only a document's checked priced lines, so an extra document such as a memo is also passed
+ * with the terms, labeled as added by the administrator; otherwise text without prices would never reach the review.
  */
 export async function recheckLine(input: ReviewInput, rowId: string, evidence: AddedEvidence, graphId: string): Promise<ReviewResult> {
   const row = input.ledger.find((r) => r.id === rowId);
   if (!row) throw new Error(`Unknown row ${rowId}`);
+  const added = { id: ADDED_TERM_ID, title: `Added by the administrator: ${evidence.title}`, text: evidence.text };
   let next: ReviewInput = { ...input, selectedRowIds: [rowId] };
   if (evidence.kind === "term") {
-    next = { ...next, terms: [...input.terms, { id: ADDED_TERM_ID, title: `Added by the administrator: ${evidence.title}`, text: evidence.text }] };
+    next = { ...next, terms: [...input.terms, added] };
   } else {
     const docId = `${row.documentId || row.id}-ADDED`;
     const existing = input.documents.find((d) => d.id === row.documentId)?.text ?? "";
@@ -372,6 +376,7 @@ export async function recheckLine(input: ReviewInput, rowId: string, evidence: A
       ...next,
       ledger: input.ledger.map((r) => (r.id === rowId ? { ...r, documentId: docId } : r)),
       documents: [...input.documents, { id: docId, text: evidence.kind === "corrected-document" || !existing ? evidence.text : `${existing}\n\n${evidence.text}` }],
+      terms: evidence.kind === "extra-document" ? [...input.terms, added] : input.terms,
     };
   }
   return reviewWithGraph(next, graphId, { concurrency: 1, budgetMs: 150_000 });

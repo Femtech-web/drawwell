@@ -101,9 +101,9 @@ export function WhyPanel({ e, row, codeFindings }: { e: LineExplanation; row: Le
 
         <Step n={3} title="How the graph routed it">
           {e.route === "read_rules" ? (
-            <p>Sent to <strong>rule review</strong>, the larger model, because the line needs the rules read.</p>
+            <p>Sent to <strong>rule review</strong>, which reads the rules and award terms closely.</p>
           ) : e.route === "routine" ? (
-            <p>Sent to <strong>quick review</strong>, the small model, as an ordinary cost.</p>
+            <p>Sent to <strong>quick review</strong>, for ordinary costs.</p>
           ) : (
             <p className="text-seal">The graph did not finish: {e.error}</p>
           )}

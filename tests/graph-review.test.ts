@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { reviewWithGraph } from "@/engine/graph-review";
+import { recheckLine, reviewWithGraph } from "@/engine/graph-review";
 import { sampleInput } from "@/samples";
 
 const GRAPH = "gr_test1234567";
@@ -100,5 +100,29 @@ describe("line-review graph", () => {
     expect([...counts.values()].every((n) => n === 1)).toBe(true);
     expect(r.servError).toMatch(/balance/);
     expect(r.findings.filter((f) => f.code === "GRAPH_FAILED")).toHaveLength(r.servRowIds.length);
+  });
+});
+
+describe("re-check with added evidence", () => {
+  const sentInput = (fetchMock: ReturnType<typeof mockGraph>["fetchMock"]) => JSON.parse(JSON.parse(String(fetchMock.mock.calls[0][1].body)).instructions);
+
+  it("gives an added document to the review with the terms, labeled as added by the administrator", async () => {
+    vi.stubEnv("SERV_API_KEY", "test-key");
+    const memo = { kind: "extra-document" as const, title: "Travel exception memo", text: "The traveler's physician has documented a medical need." };
+    const { fetchMock } = mockGraph((rowId) => respond(answer(rowId)));
+    await recheckLine(sampleInput("upward-bound"), "L-1108", memo, GRAPH);
+    const sent = sentInput(fetchMock);
+    expect(sent.document_text).toContain(memo.text);
+    expect(sent.award_terms.at(-1)).toEqual({ id: "ADDED", title: "Added by the administrator: Travel exception memo", text: memo.text });
+  });
+
+  it("replaces the document with a corrected one and adds nothing to the terms", async () => {
+    vi.stubEnv("SERV_API_KEY", "test-key");
+    const corrected = { kind: "corrected-document" as const, title: "Corrected receipt", text: "TOTAL $1,236.00" };
+    const { fetchMock } = mockGraph((rowId) => respond(answer(rowId)));
+    await recheckLine(sampleInput("upward-bound"), "L-1104", corrected, GRAPH);
+    const sent = sentInput(fetchMock);
+    expect(sent.document_text).toBe(corrected.text);
+    expect(sent.award_terms.some((t: { id: string }) => t.id === "ADDED")).toBe(false);
   });
 });

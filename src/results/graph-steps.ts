@@ -47,7 +47,7 @@ export const GRAPH_VERSIONS: GraphVersion[] = [
     consoleRun: { sample: "business-class airfare (L-1108)", steps: 7, seconds: 5.8, usd: 0.002 },
     verdict: "In use. Generated as written: eight steps, one routing decision, and the review agent makes the whole judgment. As generated, its review steps held every clean line; with both review steps on gpt-5.4-mini they clear most of them.",
     changes: [
-      { at: "2026-12-03T13:52:25Z", label: "review steps on gpt-5.4-mini", what: "quick_review and rule_review set to gpt-5.4-mini in the console" },
+      { at: "2026-12-03T13:52:25Z", label: "review steps on gpt-5.4-mini", what: "quick_review and rule_review set to gpt-5.4-mini" },
     ],
     steps: [
       { name: "inventory", kind: "script", ms: 12, does: "Document presence, instruction-like lines, keyword flags, equipment threshold, must-read-rules flag" },

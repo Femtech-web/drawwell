@@ -104,6 +104,7 @@ Malformed answers cannot be produced on demand from a live graph; unit tests cov
 
 - 49 labeled lines across five synthetic requests: behavior on known traps, not performance on real ledgers.
 - Step traces exist only in the SERV console; the API returns the answer and token counts. Every line's response id is recorded.
+- The review steps see a document only as the priced lines the code has checked, so untrusted text cannot steer them. Browser testing showed the cost: a travel exception memo added in a re-check never reached the review, which answered "no medical need is documented". A re-check now also passes an added document with the award terms, labeled as added by the administrator, and the same re-check then changed the answer to allowable, citing 2 CFR 200.475. The original finding stays either way.
 - The prompt files are the text the graphs were generated from. The model change on the two review steps was made in the console afterwards and is recorded here, in [`graphs/README.md`](../graphs/README.md) and on `/graphs`.
 - Nothing here is approved by the Department of Education. Every output is review-ready for a grant administrator.
 

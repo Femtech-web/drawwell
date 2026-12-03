@@ -172,7 +172,7 @@ export default function GraphsPage() {
                 <p className="text-xs text-ink-faint mt-1">Console run on {g.consoleRun.sample}: {g.consoleRun.steps} steps, {g.consoleRun.seconds} s, ${g.consoleRun.usd.toFixed(3)}.</p>
               )}
               {g.changes?.map((c) => (
-                <p key={c.at} className="text-xs text-amber mt-1">Changed in the console at {c.at}: {c.what}. Same graph id; runs are labeled by time.</p>
+                <p key={c.at} className="text-xs text-amber mt-1">Changed in the console at {c.at.replace("T", " ").slice(0, 16)} UTC: {c.what}. Same graph id; runs are labeled by time.</p>
               ))}
               <table className="w-full text-sm mt-3">
                 <tbody>
